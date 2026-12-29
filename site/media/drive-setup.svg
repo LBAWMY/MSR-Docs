@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" fill="none">
+  <title>Illustrative five-axis drive setup interface</title>
+  <defs>
+    <linearGradient id="body" x2=".8" y2="1">
+      <stop stop-color="#384049"/><stop offset="1" stop-color="#181d24"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#ffda00" stop-opacity=".32"/><stop offset="1" stop-color="#ffda00" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="37" height="26" patternUnits="userSpaceOnUse">
+      <path d="M37 0H0V26" stroke="#414953" stroke-width="2"/>
+    </pattern>
+    <g id="axis">
+      <circle cx="0" r="9" stroke="#aebac3" stroke-width="3"/>
+      <circle r="3" fill="#aebac3"/>
+      <path d="M20 -3H59M20 5H44" stroke="#aebac3" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="85" r="5" fill="#55d7b1"/>
+    </g>
+  </defs>
+  <g transform="matrix(1 .045 -.07 1 30 10)">
+    <rect width="458" height="280" y="6" rx="18" fill="#11151a"/>
+    <rect width="458" height="280" rx="18" fill="url(#body)" stroke="#525862" stroke-width="2"/>
+    <path d="M1 43H457M132 44V279" stroke="#11161c" stroke-width="2"/>
+    <path d="M17 23H25L31 11L39 33L45 22H54" stroke="#ffd600" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="67" y="29" fill="#fafafa" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="1">Drive setup</text>
+    <g fill="#97a1ab"><circle cx="399" cy="22" r="5"/><circle cx="417" cy="22" r="5"/><circle cx="435" cy="22" r="5"/></g>
+    <rect x="10" y="57" width="111" height="38" rx="8" fill="#ffda00"/>
+    <g stroke="#22262a" stroke-width="4" stroke-linecap="round">
+      <circle cx="29" cy="76" r="9"/><path d="M48 73H87M48 81H72"/>
+    </g>
+    <circle cx="29" cy="76" r="3" fill="#22262a"/>
+    <circle cx="108" cy="76" r="5" fill="#22262a"/>
+    <use href="#axis" x="26" y="120"/><use href="#axis" x="26" y="162"/>
+    <use href="#axis" x="26" y="204"/><use href="#axis" x="26" y="246"/>
+    <g transform="translate(147 58)">
+      <rect width="296" height="143" rx="9" fill="#10161d"/>
+      <rect width="296" height="143" rx="9" fill="url(#grid)"/>
+      <path d="M7 116H68C92 116 94 23 132 23S159 59 192 59S224 46 251 46H289V139H7Z" fill="url(#area)"/>
+      <path d="M7 116H68V47H289" stroke="#9aa7b3" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M7 116H68C95 116 104 61 137 61S175 100 204 100S235 80 257 80H289" stroke="#59d4c2" stroke-width="5" stroke-linecap="round"/>
+      <path d="M7 116H68C92 116 94 23 132 23S159 59 192 59S224 46 251 46H289" stroke="#ffda00" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="132" cy="23" r="7" fill="#ffda00"/>
+    </g>
+    <g stroke-linecap="round" stroke-width="7">
+      <path d="M155 225H363M155 253H363" stroke="#59616a"/>
+      <path d="M155 225H295M155 253H218" stroke="#ffda00"/>
+    </g>
+    <g fill="white"><circle cx="295" cy="225" r="10"/><circle cx="218" cy="253" r="10"/></g>
+    <rect x="389" y="215" width="54" height="48" rx="10" fill="#ffda00"/>
+    <path d="M410 227L429 239L410 251Z" fill="#191e23"/>
+  </g>
+</svg>
