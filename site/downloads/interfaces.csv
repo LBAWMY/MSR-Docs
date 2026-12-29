@@ -1,0 +1,21 @@
+﻿ID,Interface,Related items,Source basis,Documented behavior or gap,Check ID
+M01,Robot flange,M003 to M046,Assembly p. 11,UR5 adapter on screw mounting base. Robot-side coupling unspecified.,V-M01
+M02,Linear transmission,"C009, C005, C001, C003, C004, C008, M045, M046",Assembly p. 2–4,Stage motor drives the screw through the coupling. C004 reads F606ZZ in CAD and F6066ZZ in cost records.,V-M02
+M03,Carriage and carrier,"M047, M048, M037, A006","Assembly p. 2, 5",Adapter 1 mates with ball nut and carrier. Adapter 2 mounts on carriage with two threaded pins. Carrier has 19 links and two ends.,V-M03
+M04,Drive mounts,"C010, M034, C007, M030, M046",Assembly p. 6,One stage bracket and two instrument board brackets. Board revisions and mounting fit unconfirmed.,V-M04
+M05,Instrument transmission,"A003, M048, C006, M050, M049, M035","Assembly p. 7, 10","Four motor, shaft, nut and slider sets share the carriage. Source describes welded nut and slider pairs.",V-M05
+M06,Adapter and contacts,"A004, M007, M006, M004, M005, M022",Assembly p. 8,Four flange pairs and two copper plates. Front and rear names differ between languages.,V-M06
+M07,Buckle and trocar,"A005, M001, M051, M052, M038–040",Assembly p. 9–11,Model uses M051. M052 is an alternative. Pin types require confirmation.,V-M07
+M08,Enclosures and illumination,"M020, M025–029, M033, M032",Assembly p. 10–11,Two light panels. LED board appears in A002 but is absent by name from A001.,V-M08
+E01,DC distribution,"C010, C007, M032, C011","Harness W1-4,16,20","24 V branches to stage, driver A and lighting. A feeds B. Sensor uses 5 V. Supply ratings and returns incomplete.",V-E01
+E02,EtherCAT chain,"Controller, C010, C007",Harness W5-7,"PC to Denali P3, P4 to A J4, A J5 to B J4. Board order does not establish slave count.",V-E02
+E03,Emergency stop,"Stop circuit, C010, C007",Harness W8,"Only Denali STO is drawn. Instrument drive coverage, reset and restart behavior are unknown.",V-E03
+E04,Stage feedback,"C009, C010, C002",Harness W9-11,"P6 motor, P5 incremental ENX 32 and absolute SGUI020. Absolute protocol unspecified.",V-E04
+E05,Limits and sensor,"M041, M042, C012, M021, M023, C011","Harness W12-13,17","Positive and negative limits use IN1 and IN2. Sensor Output1 uses IN2+. Two slots modeled, three priced.",V-E05
+E06,Instrument seating,"M043, C012, C013, M022, C007",Harness W14-15,Seat checks target IO1_U1 and IO2_U1. Exposed marks IO0–IO2 have different net names.,V-E06
+E07,RGB indication,"M032, M033, RGB strip","Harness W18-19,21",OUT1 and OUT2 drive RLED and GLED. P1 also has BLED. The drawing omits blue control.,V-E07
+E08,Instrument channels,"C007, C006, A003",Harness W22-29,A and B each have U1 and U2 motor and feedback pairs. B/U2 serves MOTOR4 via W28 and W29.,V-E08
+C01,Stage configuration,"C010, C009, C002",Electronics p. 8,DEN-XCR-E XCF identifies firmware 2.5.0. Saved values are reference data.,V-C01
+C02,Instrument configuration,"C007, PCB-001","Electronics p. 3, 8","TMCT0120, TMCT0X20, TMCF0120 and MiniDiver V20 require a revision crosswalk.",V-C02
+C03,Controller and timing,"Controller, five logical axes",Electronics p. 9,TwinCAT source provides a download reference only. No confirmed PDO or cycle settings.,V-C03
+C04,Calibration and release,A001 and connected robot,Electronics p. 9,"Offsets, limits, reference datums, acceptance limits and test results are absent.",V-C04

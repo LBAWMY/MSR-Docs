@@ -1,0 +1,139 @@
+﻿Line ID,Item,Group,Parent or basis,Design qty,Status,Interface,Specification
+MSR-MEC-001,Trocar mounting bracket,Machined,ASM-001 × 1,1,Matched,M07,7075-T6
+MSR-MEC-024,Elastic sheet,Machined,ASM-004 × 2,2,Matched,M06,7075-T6
+MSR-MEC-002,Motor flange,Machined,ASM-003 × 1,1,Matched,M05,7075-T6
+MSR-MEC-036,Motor mounting bracket,Machined,ASM-003 × 1,1,Matched,M05,7075-T6
+MSR-MEC-047,Slide rail adapter flange-1,Machined,ASM-002 × 1,1,Matched,M03,7075-T6
+MSR-MEC-048,Slide rail adapter flange-2,Machined,ASM-002 × 1,1,Matched,"M03, M05",7075-T6
+MSR-MEC-045,Screw motor mounting bracket,Machined,ASM-002 × 1,1,Matched,M02,7075-T6
+MSR-MEC-046,Screw mounting base,Machined,ASM-002 × 1,1,Matched,"M01, M02, M04",7075-T6
+MSR-MEC-006,Aseptic transfer - back plate,Machined,ASM-004 × 1,1,Check,M06,7075-T6
+MSR-MEC-007,Aseptic transfer - front panel,Machined,ASM-004 × 1,1,Check,M06,7075-T6
+MSR-MEC-008,Bearing cover plate,Machined,ASM-002 × 1,1,Matched,M02,7075-T6
+MSR-MEC-004,Adapter flange-1,Machined,ASM-004 × 4,4,Matched,M06,7075-T6
+MSR-MEC-005,Adapter flange-2,Machined,ASM-004 × 4,4,Matched,M06,7075-T6
+MSR-MEC-003,Adapter flange-UR5,Machined,ASM-001 × 1,1,Matched,M01,7075-T6
+MSR-MEC-050,Spline shaft,Machined,ASM-003 × 4,4,Matched,M05,7075-T6
+MSR-MEC-049,Spline nut,Machined,ASM-003 × 4,4,Check,M05,7075-T6
+MSR-MEC-035,Machining slider,Machined,ASM-003 × 4,4,Check,M05,7075-T6
+MSR-MEC-030,Instrument drive bracket,Machined,ASM-002 × 2,2,Matched,M04,7075-T6
+MSR-MEC-034,Linear slider drive bracket,Machined,ASM-002 × 1,1,Matched,M04,7075-T6
+MSR-MEC-009,Buckle-1,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-010,Buckle-2,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-011,Buckle-3,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-012,Buckle base plate,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-013,Buckle cover-1,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-014,Buckle cover-2,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-016,Buckle mounting base,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-015,Buckle cover-3,Machined,ASM-005 × 1,1,Matched,M07,7075-T6
+MSR-MEC-051,Trocar-1-1,Machined,ASM-001 × 1,1,Variant,M07,304
+MSR-MEC-052,Trocar-1-2,Machined,Alternate,0,Variant,M07,304
+MSR-MEC-026,Equipment casing - screw motor,Printed,ASM-001 × 1,1,Matched,M08,LY600
+MSR-MEC-025,Equipment casing - screw base,Printed,ASM-001 × 1,1,Matched,M08,LY600
+MSR-MEC-020,Equipment casing - instrument motor,Printed,ASM-001 × 1,1,Matched,M08,LY600
+MSR-MEC-027,Equipment casing - trocar-1,Printed,ASM-001 × 1,1,Matched,M08,LY600
+MSR-MEC-028,Equipment casing - trocar-2,Printed,ASM-001 × 1,1,Matched,M08,LY600
+MSR-MEC-029,Equipment casing - trocar-3,Printed,ASM-001 × 1,1,Matched,M08,LY600
+MSR-MEC-033,LED strip light-transmitting panel,Printed,ASM-001 × 2,2,Check,"M08, E07",transparent resin
+MSR-MEC-023,Copper plate mounting slot,Printed,ASM-002 × 2,2,Quantity,E05,resin-8600Pro
+COST-42,Cable management baffles-1,Printed,Cost record,,No CAD,M03,resin-8600Pro
+COST-43,Cable management baffles-2,Printed,Cost record,,No CAD,M03,resin-8600Pro
+MSR-MEC-044,Pressing shaft,Printed,ASM-004 × 1,1,Matched,M06,resin-8600Pro
+MSR-MEC-043,Pogopin base,Printed,ASM-003 × 2,2,Matched,E06,resin-8600Pro
+MSR-MEC-031,Insulating pad block,Printed,ASM-004 × 1,1,Matched,M06,resin-8600Pro
+MSR-MEC-041,Pogopin baffles-lower limit,Printed,ASM-002 × 1,1,Matched,E05,resin-8600Pro
+MSR-MEC-042,Pogopin baffles-upper limit,Printed,ASM-002 × 1,1,Matched,E05,resin-8600Pro
+COST-49,Linear slider baffles-1,Printed,Cost record,,No CAD,M03,resin-8600Pro
+COST-50,Linear slider baffles-2,Printed,Cost record,,No CAD,M03,resin-8600Pro
+MSR-COM-001,Ball screw,Purchased,ASM-002 × 1,1,Check,M02,BSHR00804-RC5-384.2-P1+N1N1
+MSR-COM-003,Ball screw support seat,Purchased,ASM-002 × 1,1,Matched,M02,BUPFK-6
+MSR-COM-008,Linear slider,Purchased,ASM-002 × 1,1,Check,M02,IKO ML9C1R301T1H-DF
+MSR-COM-004,Bearings,Purchased,ASM-002 × 1,1,Check,M02,NSK F6066ZZ
+MSR-COM-005,Coupling,Purchased,ASM-002 × 1,1,Matched,M02,CPJZA-D21-D4-E4
+MSR-COM-009,Linear slider motor,Purchased,ASM-002 × 1,1,Check,"M02, E04, C01",ECXFL32L KL A HTQ 24V + ENX 32 MILE 2048IMP
+MSR-COM-006,Instrument motor (x4),Purchased,ASM-003 × 4,4,Matched,"M05, E08",DCX16S GB SL 24V + GPX16 LZ 44:1 + ENX 32 MILE 2048IMP
+MSR-COM-010,Linear slider motor drive,Purchased,ASM-002 × 1,1,Matched,"M04, E01, E02, E03, E04, C01",DEN-XCR-E
+MSR-COM-007,Instrument motor drive (x2),Purchased,ASM-002 × 2,2,Check,"M04, E01, E02, E03, E06, E08, C02",MiniDiver V20
+MSR-MEC-032,LED drive,Purchased,ASM-002 × 1,0,Quantity,"M08, E01, E07",DIY
+COST-63,Beckhoff controller,Purchased,Cost record,,No CAD,C03,C6920-1150-0060
+MSR-COM-002,Encoder,Purchased,ASM-002 × 1,1,Matched,"E04, C01",SGUI020
+MSR-COM-014,Rubber pad,Purchased,ASM-004 × 1,1,Matched,M06,rubber
+MSR-COM-011,Opto-coupler,Purchased,ASM-002 × 1,1,Check,"E01, E05",DY-KIT3032S
+MSR-COM-013,Pogo pin 9 mm,Purchased,ASM-003 × 2,2,Pack,E06,
+MSR-COM-012,Pogo pin 11 mm,Purchased,"ASM-002 × 4, ASM-003 × 2",6,Pack,"E05, E06",
+COST-69,Hand-tightening screws,Purchased,Cost record,,Pack,M07,M3x6 (50 pcs)
+COST-70,RGB light strip,Purchased,Cost record,,No CAD,E07,"24V, 1m"
+MSR-MEC-038,Screw M2x8 (5 pcs),Purchased,ASM-005 × 2,2,Pack,M07,
+MSR-MEC-037,Screw M2.5x8 (5 pcs),Purchased,ASM-002 × 2,2,Pack,M03,
+MSR-MEC-039,Screw M2.5x12 (5 pcs),Purchased,ASM-005 × 2,2,Pack,M07,
+MSR-MEC-040,Screw M2.5x14 (5 pcs),Purchased,ASM-005 × 2,2,Pack,M07,
+COST-75,Screw M3x6 (10 pcs),Purchased,Cost record,,Pack,M07,
+COST-76,Printing supplies,Purchased,Cost record,,No CAD,M03,PLA
+MSR-MEC-017,Cable carrier 1,Unpriced,ASM-006 × 19,19,No cost,M03,
+MSR-MEC-018,Cable carrier 2,Unpriced,ASM-006 × 1,1,No cost,M03,
+MSR-MEC-019,Cable carrier 3,Unpriced,ASM-006 × 1,1,No cost,M03,
+MSR-MEC-021,Copper plate 1,Unpriced,ASM-002 × 2,2,No cost,E05,
+MSR-MEC-022,Copper plate 2,Unpriced,ASM-004 × 2,2,No cost,"M06, E06",
+PCB-001-2,0402F104M500NT,TMCT0120,MSR-COM-007,92,Candidate,C02,C0402 0.1uF 50V
+PCB-001-3,GRM188R6YA106MA73D,TMCT0120,MSR-COM-007,28,Review,C02,C0603 10uF 50V
+PCB-001-4,CC0402KRX7R9BB103,TMCT0120,MSR-COM-007,4,Candidate,C02,C0402 10nF 50V
+PCB-001-5,CC0402KRX7R0BB102,TMCT0120,MSR-COM-007,12,Candidate,C02,C0402 1nF 100V
+PCB-001-6,0402B101K500NT,TMCT0120,MSR-COM-007,24,Candidate,C02,C0402 100pF 50V
+PCB-001-7,1210B475K101NT,TMCT0120,MSR-COM-007,24,Candidate,C02,C1210 4.7uF 100V
+PCB-001-8,C1206X5R226M350NT,TMCT0120,MSR-COM-007,10,Review,C02,"22uF/1206/50V, 22uF/1206/50V/X5R"
+PCB-001-9,0603B104K500NT,TMCT0120,MSR-COM-007,6,Review,C02,"0.1uF/0603/35V/X7R, 0.1uF/0603/50V, 0.1uF/0603/50V/X7R"
+PCB-001-10,FM18X273K101PBG,TMCT0120,MSR-COM-007,2,Candidate,C02,0.027uF/0603/100V/X7R
+PCB-001-11,1206B102K202NT,TMCT0120,MSR-COM-007,8,Candidate,C02,1000pF/2kV/1206
+PCB-001-12,ESD5431N,TMCT0120,MSR-COM-007,4,Candidate,C02,ESD5431N
+PCB-001-13,SS34F,TMCT0120,MSR-COM-007,2,Review,C02,SS34F
+PCB-001-14,F.0603.00025/P2-0603G1TS2-06T-002,TMCT0120,MSR-COM-007,2,Review,C02,LED
+PCB-001-15,TMC8462A-BA,TMCT0120,MSR-COM-007,4,Candidate,C02,TMC8462A-BA
+PCB-001-16,LMR14020SDDAR,TMCT0120,MSR-COM-007,2,Review,C02,LMR14020SDDA
+PCB-001-17,2053380002,TMCT0120,MSR-COM-007,4,Candidate,C02,205338-0002
+PCB-001-18,2053380003,TMCT0120,MSR-COM-007,4,Candidate,C02,205338-0003
+PCB-001-19,CF31101D0R0-05-NH,TMCT0120,MSR-COM-007,4,Review,C02,202396-1007
+PCB-001-20,2023960807,TMCT0120,MSR-COM-007,4,Review,C02,202396-0807
+PCB-001-21,BLM15PX601SN1D,TMCT0120,MSR-COM-007,8,Candidate,C02,BLM15PX601SN1D
+PCB-001-22,744311220,TMCT0120,MSR-COM-007,2,Candidate,C02,744311220
+PCB-001-23,ACM2012-900-2P-T001,TMCT0120,MSR-COM-007,8,Candidate,C02,ACM2012-900-2P-T001
+PCB-001-24,150060RV75240,TMCT0120,MSR-COM-007,8,Candidate,C02,150060RV75240
+PCB-001-25,BSC117N08NS5ATMA1,TMCT0120,MSR-COM-007,24,Candidate,C02,BSC117N08NS5ATMA1
+PCB-001-26,0402WGF100KTCE,TMCT0120,MSR-COM-007,4,Candidate,C02,R0402 1R 1%
+PCB-001-27,0402WGF4701TCE,TMCT0120,MSR-COM-007,24,Candidate,C02,R0402 4.7K 1%
+PCB-001-28,0402WGF1002TCE,TMCT0120,MSR-COM-007,12,Candidate,C02,R0402 10K 1%
+PCB-001-29,0402WGF4700TCE,TMCT0120,MSR-COM-007,16,Candidate,C02,R0402 470R 1%
+PCB-001-30,0402WGF4702TCE,TMCT0120,MSR-COM-007,4,Candidate,C02,R0402 47K 1%
+PCB-001-31,ERTJ1VG103FA,TMCT0120,MSR-COM-007,4,Candidate,C02,ERT-J1VG103FA
+PCB-001-32,0402WGF2201TCE,TMCT0120,MSR-COM-007,4,Candidate,C02,R0402 2.2K 1%
+PCB-001-33,0402WGF0000TCE,TMCT0120,MSR-COM-007,4,Candidate,C02,R0402 0R 1%
+PCB-001-34,0402WGF100JTCE,TMCT0120,MSR-COM-007,24,Candidate,C02,R0402 10R 1%
+PCB-001-35,0402WGF1000TCE,TMCT0120,MSR-COM-007,36,Candidate,C02,R0402 100R 1%
+PCB-001-36,HoLR2512-10mR-1%,TMCT0120,MSR-COM-007,12,Review,C02,HoLLR2512-10mR-1%
+PCB-001-37,RC0402FR-076K98L,TMCT0120,MSR-COM-007,2,Candidate,C02,R0402 6.98K 1%
+PCB-001-38,0402WGF1001TCE,TMCT0120,MSR-COM-007,8,Candidate,C02,R0402 1K 1%
+PCB-001-39,0402WGF1003TCE,TMCT0120,MSR-COM-007,4,Candidate,C02,100K\1%\0402
+PCB-001-40,0402WGF1582TCE,TMCT0120,MSR-COM-007,2,Candidate,C02,15.8K\1%\0402
+PCB-001-41,RC0402FR-0717K8L,TMCT0120,MSR-COM-007,2,Candidate,C02,17.8K\1%\0402
+PCB-001-42,0402WGF750JTCE,TMCT0120,MSR-COM-007,8,Candidate,C02,R0402 75R 1%
+PCB-001-43,TMCM-1690,TMCT0120,MSR-COM-007,4,Candidate,C02,TMCM-1690
+PCB-001-44,24LC128T-E/MNY,TMCT0120,MSR-COM-007,4,Candidate,C02,24LC128T-E/MNY
+PCB-001-45,AM26LV32EIPWR,TMCT0120,MSR-COM-007,4,Candidate,C02,AM26LV32EIPWR
+PCB-001-46,TLV76733DRVR,TMCT0120,MSR-COM-007,2,Candidate,C02,TLV76733DRVR
+PCB-001-47,ALT4532-171-T001,TMCT0120,MSR-COM-007,8,Candidate,C02,ALT4532-171-T001
+PCB-001-48,SIT5000AICGE-33E0-25.000000X,TMCT0120,MSR-COM-007,4,Candidate,C02,SIT5000AICGE-33E0-25.000000X
+PCB-001-P1,MHDR1X3,TMCT0120,MSR-COM-007,4,Review,C02,MHDR1X3
+PCB-002-2,53261-0471,ALED00110,MSR-MEC-032,1,By reference,E07,53261-0471
+PCB-002-3,53261-0571,ALED00110,MSR-MEC-032,1,By reference,E07,53261-0571
+PCB-002-4,PJM2324NSA,ALED00110,MSR-MEC-032,3,By reference,E07,PJM2324NSA
+PCB-002-5,100R/1%/0402,ALED00110,MSR-MEC-032,3,By reference,E07,100R/1%/0402
+PCB-002-6,10K/1%/0402,ALED00110,MSR-MEC-032,3,By reference,E07,10K/1%/0402
+PCB-003-2,330R 0.063W 5% 0402 (1005 Metric)  SMD,KIT3032S,MSR-COM-011,1,Review,E05,330R2J
+PCB-003-3,2K2 0.063W 5% 0402 (1005 Metric)  SMD,KIT3032S,MSR-COM-011,2,Review,E05,2D2KR2J
+PCB-003-4,KIT3032S,KIT3032S,MSR-COM-011,1,Review,E05,TCUT1350X01
+GAP-01,24 V supply and protection,Scope gap,Unconfirmed,,Unpriced,E01,
+GAP-02,5 V sensor supply,Scope gap,Unconfirmed,,Unpriced,E01,
+GAP-03,Stop circuit hardware,Scope gap,Unconfirmed,,Unpriced,E03,
+GAP-04,Harness and mating connectors,Scope gap,Unconfirmed,,Unpriced,E02,
+GAP-05,Adhesive and process supplies,Scope gap,Unconfirmed,,Unpriced,M06,
+GAP-06,Mounting and retention hardware,Scope gap,Unconfirmed,,Unpriced,M01,
+GAP-07,PCB fabrication and assembly,Scope gap,Unconfirmed,,Unpriced,C02,

@@ -1,0 +1,45 @@
+"""Validate only local assets. Deliberate inventory refresh requires --refresh."""
+import sys,hashlib,re,zipfile,gzip,base64,json,csv
+from pathlib import Path
+root=Path(sys.argv[1])
+def check(ok,message):
+ if not ok: raise SystemExit(message)
+check(not root.is_symlink(),'Linked site directory')
+paths={}
+for p in sorted(root.rglob('*')):
+ check(not p.is_symlink(),'Symlink in site')
+ if not p.is_file():continue
+ name=p.relative_to(root).as_posix()
+ check(not any(i.startswith('.') for i in Path(name).parts),'Hidden path')
+ check(p.suffix in ('.html','.js','.svg','.css','.webp','.xlsx','.pdf','.csv','.zip'),'Unexpected file type '+name)
+ paths[name]=hashlib.sha256(p.read_bytes()).hexdigest()
+html=(root/'index.html').read_text()
+for n in re.findall('(?:src|href)="([^"#]+)"',html):
+ check(n in paths,'Missing asset '+n)
+for k in range(2):
+ for i in range(32):check('media/white/%d-%d.webp'%(k,i) in paths,'Missing rotation frame')
+data=json.loads((root/'data.js').read_text().split('=',1)[1].strip().rstrip(';'))
+check(len(data['cad'])==72 and len(data['bom'])==138,'Unexpected design inventory')
+for r in data['cad']:
+ key=r[0]
+ check('media/'+key+'.webp' in paths,'Missing thumbnail')
+ m=re.fullmatch(r'MSRpreview\("'+re.escape(key)+r'","([\w+/=]+)"\);',(root/'models'/(key+'.js')).read_text().strip())
+ check(m and len(gzip.decompress(base64.b64decode(m[1],validate=True)))%18==0,'Invalid mesh '+key)
+for key in 'TMCT0120 ALED00110 KIT3032S DEN-XCR-E chain driverChain indicatorChain lightChain limitChain pedalChain powerChain sensorChain sliderChain stationChain stopChain'.split():
+ s=(root/'assemblies'/(key+'.js')).read_text()
+ raw=gzip.decompress(base64.b64decode(s.split('window.pcbaMeshes["'+key+'"]="')[1].split('"')[0],validate=True))
+ check(raw and len(raw)%21==0,'Invalid board scene '+key)
+folder=root/'downloads'
+check({p.name for p in folder.iterdir()}==set('MSR-engineering.xlsx MSR-guides.zip assembly.pdf electronics.pdf integration.pdf parts.csv interfaces.csv routes.csv axes.csv verification.csv'.split()),'Unexpected downloads')
+with zipfile.ZipFile(folder/'MSR-guides.zip') as z:
+ check(sorted(z.namelist())==['assembly.pdf','electronics.pdf','integration.pdf'],'Unexpected ZIP entries')
+ for n in z.namelist():check(z.read(n)==(folder/n).read_bytes(),'Guide mismatch')
+with zipfile.ZipFile(folder/'MSR-engineering.xlsx') as z:
+ check(not any(n.startswith(('docProps/','xl/media','xl/externalLinks')) or b'TargetMode="External"' in z.read(n) for n in z.namelist()),'Check workbook metadata')
+r=list(csv.reader((folder/'routes.csv').open(encoding='utf-8-sig')))
+check(len(r)==30 and r[28][4]=='MOTOR4 DCX16S' and r[29][3]=='MOTOR4 ENX 32' and r[24][4]=='MOTOR2 DCX16S','Check channel records')
+receipt=Path('site.sha256')
+expected=''.join(d+'  '+n+'\n' for n,d in paths.items())
+if sys.argv[2:]==['--refresh']:receipt.write_text(expected)
+check(receipt.read_text()==expected,'Review site changes and update receipt')
+print(len(paths),'files verified')
