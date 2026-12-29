@@ -28,10 +28,11 @@ const main=$('main'),detail=$('#detail'),find=$('#find')
 all('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
 function modal(html,wide=false){$('#inner').innerHTML=html;detail.className=wide?'wide':'';if(!detail.open)detail.showModal();detail.scrollTop=0}
 function viewer(){
- let current=0,ex=0,origin=null
+ let current=0,ex=2,origin=null
+ const captions={1:'Exploded Motorpack with the LND aligned to the drive through the transfer adapter',2:'Assembled Motorpack with a translucent Large Needle Driver (LND) passing through the trocar'}
  const el=$('.viewer'),im=el.querySelector('img')
  function paint(){
- im.src='media/white/'+ex+'-'+current+'.webp';im.alt=(ex?'Exploded':'Assembled')+' Motorpack CAD view'+(ex?' with the DEN-XCR-E slider drive and two populated instrument drivers':' with loose C09 leads omitted');im.title=im.alt;el.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===ex))}
+ im.src='media/white/'+ex+'-'+current+'.webp'+(ex===2?'?v=lnd-seat-74':'?v=lnd-exploded');im.alt=captions[ex];im.setAttribute('aria-label',im.alt+'. Drag or use left and right keys to rotate.');im.title=im.alt;el.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===ex))}
  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ex=+b.dataset.mode;paint()})
  im.onpointerdown=e=>{origin=[e.clientX,current];im.setPointerCapture(e.pointerId)}
  im.onpointermove=e=>{if(origin){let next=(origin[1]+Math.round((e.clientX-origin[0])/12)%32+32)%32;if(next!==current){current=next;paint()}}}
@@ -44,12 +45,12 @@ function viewer(){
 function home(){
  const cards=[['cad','Mechanical CAD','Rotate and inspect 72 CAD models of parts and assemblies.'],['assembly',guideLabels.assembly,'Follow illustrated instructions from the linear stage to the complete Motorpack.'],['electronics',guideLabels.electronics,'Rotate assembled boards and review PCB layouts, connector assignments and wiring.'],['integration',guideLabels.integration,'Set up motor drives, connect Beckhoff TwinCAT and verify the five axes.','drive-setup.svg','C6920 industrial PC beside an illustrative drive setup interface']]
  main.innerHTML=`<section class="hero"><div class="wrap heroIn"><div class="intro"><div class="eyebrow"><i></i>Hardware documentation</div>
- <h1>Modular Surgical<br>Research Platform</h1><p>Explore the MSR Motorpack, its linear stage and four instrument channels through design files and assembly guides.</p>
+ <h1>Modular Surgical<br>Research Platform</h1><p>Explore the MSR Motorpack with a Large Needle Driver (LND), then switch to Exploded to see how the instrument meets the drive through the transfer adapter.</p>
  <div class="actions">${a('assembly',icon('book')+'Start assembly','btn primary')}${a('cad',icon('cube')+'Browse CAD','btn')}</div></div>
- <div class="viewer"><div class="grid"></div><img draggable="false" tabindex="0" aria-label="Motorpack. Drag or use left and right keys to rotate."><div class="tools"><div class="switch"><button data-mode="1">Exploded</button><button data-mode="0">Assembled</button></div><button class="reset" title="Reset angle" aria-label="Reset angle">${icon('rotate')}</button><button class="full" title="Enlarge view" aria-label="Enlarge view">${icon('full')}</button></div><span class="hint">${icon('drag')}Drag to rotate</span></div></div></section>
+ <div class="viewer"><div class="grid"></div><img draggable="false" tabindex="0" aria-label="Motorpack. Drag or use left and right keys to rotate."><div class="tools"><div class="switch"><button data-mode="2">Assembled</button><button data-mode="1">Exploded</button></div><button class="reset" title="Reset angle" aria-label="Reset angle">${icon('rotate')}</button><button class="full" title="Enlarge view" aria-label="Enlarge view">${icon('full')}</button></div><span class="hint">${icon('drag')}Drag to rotate</span></div></div></section>
  <div class="wrap home"><div class="heading"><h2>Explore the documentation</h2></div><div class="cards">${cards.map(([k,t,p,image=k+'.webp',alt=''])=>a(k,`<div class="art">${k==="integration"?'<span class="drive-art"><img src="media/'+image+'" alt=""><img src="media/c6920.png?v=cad6920" alt="'+esc(alt)+'"></span>':'<img src="media/'+image+'" alt="">'}</div><h3>${t}</h3><p>${p}</p>`,'card')).join('')}</div>
  <div class="band"><div>${icon('sheet')}<h2>Parts &amp; costs</h2><p>Search the bill of materials and compare costs for three MSR configurations.</p></div>${a('bom','View parts &amp; costs','btn primary')}</div>
- <div class="scope"><h2>Before you build</h2><p>This research design is under engineering review. The assembled preview omits the loose ${a('assembly/4','C09 motor leads')}. Their installed route is unverified. Hardware tests, calibration and safety validation remain open. Review the ${a('integration/3','verification requirements')} before fabrication or commissioning. No open-source license has been approved for this draft.</p></div></div>`
+ <div class="scope"><h2>Before you build</h2><p>This research design is under engineering review. The LND view illustrates instrument placement. Its fit and travel have not been verified. The assembled preview omits the loose ${a('assembly/4','C09 motor leads')}. Their installed route is unverified. Hardware tests, calibration and safety validation remain open. Review the ${a('integration/3','verification requirements')} before fabrication or commissioning. No open-source license has been approved for this draft.</p></div></div>`
  viewer()
 }
 function boardDialog(name){
