@@ -10,7 +10,9 @@ Open `site/index.html` locally or serve the site directory. Local assets support
 
 The CAD library includes 72 interactive mesh previews. The illustrated assembly guide links to individual parts and populated boards. The TMCT0120 preview includes reconstructed TMCM-1690 modules and simplified EEPROMs. The project layout retains board dimensions, layers, pads, net names, reference designators and placement information. Driver and wiring diagrams are functional examples. The setup cards summarize workflows.
 
-The three PDFs are condensed guides. The technical workbook and CSV records exclude costs. Some source references point to full internal guides. Native hardware sources, third-party model libraries, vendor screenshots, firmware and configuration files are excluded. Product identifiers describe interfaces. No vendor endorsement is implied.
+The Downloads page provides three illustrated guides, six Excel BOMs, 72 STEP models and three Altium projects. Pricing is historical. Commercial names, models and application screenshots identify third-party products and remain subject to their respective terms.
+
+The distribution copies omit local paths and identifying metadata. STEP geometry is preserved. The board archives include the design sources and assembly records. Use the current site workbooks and setup guides in place of legacy office attachments. Relink external libraries and recompile in Altium before fabrication review. The modified projects have not been compiled or validated on hardware. Existing summary links under downloads/ are retained for compatibility.
 
 B/U2 identifies MOTOR4 on W28 and W29. Physical cable verification remains open. The E-stop circuit and photoelectric input allocation are unresolved. Keep motion disabled.
 

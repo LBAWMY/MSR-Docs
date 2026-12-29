@@ -169,7 +169,7 @@ td:has(.preview-item){cursor:pointer}
 .setup-control{display:flex;align-items:center;gap:16px;margin:15px 0}
 .setup-control p{margin:0;flex:1}
 .setup-control button{background:#f3f5f5;display:grid;place-items:center;border:1px solid #d6dbd8;border-radius:8px;width:248px;min-height:85px;cursor:zoom-in}
-.setup-control span{display:block;background:none no-repeat;background-size:1270px 887px}
+.setup-control span{display:block;background:url('media/setup/tmcl-6.png') no-repeat;background-size:1270px 887px}
 .setup-control .store-shot{width:233px;height:52px;background-position:-676px -818px}
 .setup-control .export-shot{width:210px;height:70px;background-position:-35px -333px}
 @media(max-width:700px){.setup-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-choices img{height:48px}.setup-control{align-items:start;flex-direction:column;gap:6px}.setup-gallery:not([data-group=tmcl]) .setup-choices{flex-wrap:wrap}.setup-gallery:not([data-group=tmcl]) .setup-choices button{min-width:112px}}
@@ -213,7 +213,7 @@ td:has(.preview-item){cursor:pointer}
 .parts-list td:last-child{font-weight:570}
 #price-export:disabled{opacity:.5;cursor:default}
 @media(max-width:950px){.cost-tiers button{padding:16px}.cost-detail{gap:24px}#cost-lines>div{gap:8px}.cost-tiers span{font-size:.93rem}}
-@media(max-width:780px){.cost-detail,.cost-tiers{grid-template-columns:1fr}.cost-tiers{gap:9px}.cost-tiers button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:14px}.cost-tiers span:after{display:none}.cost-tiers strong{font-size:1.55rem;grid-area:1/2/3/3}.cost-tiers small{font-size:.82rem}.cost-detail{margin-top:23px}.parts-head+.filters select{flex:1;min-width:0}.parts-head+.filters span{width:100%}.parts-list .item{min-width:0}.parts-list table,.parts-list tbody{display:block}.parts-list thead{display:none}.parts-list tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:14px;border-bottom:1px solid var(--line)}.parts-list td{border:0;padding:0}.parts-list td:nth-child(-n+2){grid-column:1/-1;max-width:none}.parts-list td:nth-child(n+3){white-space:normal;font-size:.88rem;text-align:left;margin-top:6px}.parts-list td:nth-child(n+3):before{display:block;font-weight:400;color:var(--text);font-size:.76rem}.parts-list td:nth-child(3):before{content:'Quantity'}.parts-list td:nth-child(4):before{content:'Unit'}.parts-list td:nth-child(5):before{content:'Subtotal'}}
+@media(max-width:780px){.cost-detail,.cost-tiers{grid-template-columns:1fr}.cost-tiers{gap:9px}.cost-tiers button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:14px}.cost-tiers span:after{display:none}.cost-tiers strong{font-size:1.55rem;grid-area:1/2/3/3}.cost-tiers small{font-size:.82rem}.cost-detail{margin-top:23px}.parts-head+.filters select{flex:1;min-width:0}.parts-head+.filters span{width:100%}.parts-list .item{min-width:0}.parts-list table,.parts-list tbody{display:block}.parts-list thead{display:none}.parts-list tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:14px;border-bottom:1px solid var(--line)}.parts-list td{border:0;padding:0}.parts-list td:nth-child(-n+2){grid-column:1/-1;max-width:none}.parts-list td:nth-child(n+3){white-space:normal;font-size:.88rem;text-align:left;margin-top:6px}.parts-list td:nth-child(n+3):before{display:block;font-weight:400;color:var(--text);font-size:.76rem}.parts-list td:nth-child(3):before{content:'Quantity'}.parts-list td:nth-child(4):before{content:'Unit (USD)'}.parts-list td:nth-child(5):before{content:'Subtotal (USD)'}}
 #routes .chain-stage canvas{height:clamp(340px,69vh,670px)}
 .chain-controls .ether-lines{grid-template-columns:repeat(4,1fr);padding:8px 12px}
 .chain-controls .wire-tabs{padding:10px 12px 0;margin:0}
@@ -263,8 +263,3 @@ td:has(.preview-item){cursor:pointer}
  #routes>.wiring-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  #routes>.wiring-tabs button:last-child:nth-child(odd){grid-column:1/-1}
 }
-
-article .parts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;cursor:auto;background:white}
-.parts-grid button{background:#f6f6f4;border:1px solid #deded9;border-radius:10px;padding:12px;font-size:13px}
-.parts-grid button:hover{border-color:#dac100;background:#fff9d5}
-.parts-grid button img{width:100%;height:85px;object-fit:contain;margin-bottom:8px}

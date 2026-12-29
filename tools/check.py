@@ -11,7 +11,7 @@ for p in sorted(root.rglob('*')):
  if not p.is_file():continue
  name=p.relative_to(root).as_posix()
  check(not any(i.startswith('.') for i in Path(name).parts),'Hidden path')
- check(p.suffix in ('.html','.js','.svg','.css','.webp','.xlsx','.pdf','.csv','.zip'),'Unexpected file type '+name)
+ check(p.suffix in ('.html','.js','.svg','.css','.webp','.stp','.png','.xlsx','.pdf','.csv','.zip'),'Unexpected file type '+name)
  paths[name]=hashlib.sha256(p.read_bytes()).hexdigest()
 html=(root/'index.html').read_text()
 for n in re.findall('(?:src|href)="([^"#]+)"',html):
@@ -20,9 +20,28 @@ for k in range(2):
  for i in range(32):check('media/white/%d-%d.webp'%(k,i) in paths,'Missing rotation frame')
 data=json.loads((root/'data.js').read_text().split('=',1)[1].strip().rstrip(';'))
 check(len(data['cad'])==72 and len(data['bom'])==138,'Unexpected design inventory')
-for i in range(1,12):
- name='media/guide/%02d.webp'%i
- check(name in paths and name in data['docs']['assembly'][i-1][1],'Missing assembly figure '+name)
+for row in data['cad']:
+ check(row[7] in paths,'Missing STEP '+row[0])
+for path in re.findall(r'src="([^"]+)"',str(data['docs'])):
+ check(path in paths,'Missing figure '+path)
+yellow=root/'guides/yellow'
+for archive,items in [
+ (yellow/'MSR-Excel-BOMs.zip',{p.name:p for p in yellow.rglob('*.xlsx')}),
+ (yellow/'MSR-guides-yellow.zip',{p.relative_to(yellow).as_posix():p for p in yellow.rglob('*.pdf')}),
+ (root/'files/MSR-STEP.zip',{r[7][6:]:root/r[7] for r in data['cad']})]:
+ with zipfile.ZipFile(archive) as z:
+  check(z.testzip() is None,'Damaged archive')
+  for n,p in items.items():check(z.read(n)==p.read_bytes(),'Bundle mismatch '+n)
+check(len(list(yellow.rglob('*.xlsx')))==6 and len(list(yellow.rglob('*.pdf')))==3,'Wrong guide or BOM count')
+with zipfile.ZipFile(root/'files/MSR-PCB-projects.zip') as z:
+ members=set()
+ for board in ('TMCT0120','ALED00110','KIT3032S'):
+  with zipfile.ZipFile(root/'files'/(board+'.zip')) as each:
+   check(any(n.lower().endswith('.prjpcb') for n in each.namelist()),'Missing Altium project')
+   for n in each.namelist():
+    check(z.read(n)==each.read(n),'PCB mismatch '+n)
+    members.add(n)
+ check(set(z.namelist())==members,'Unexpected PCB file')
 for r in data['cad']:
  key=r[0]
  check('media/'+key+'.webp' in paths,'Missing thumbnail')

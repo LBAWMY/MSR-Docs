@@ -1,6 +1,6 @@
 "use strict";
 // Novanta DEN-XCR connector guide, facing the drive with the PCB above P1/P2.
-// Coordinates in the schematic preview are schematic centers, not metrology.
+// Coordinates in the local STEP preview are schematic centers, not metrology.
 const etherPins=String.raw`\STO_A STO_RETURN \STO_B TX_D+ TX_D- RX_D+ RX_D- GND_ETH/PE`
 const drivePorts={
  P1:['Supply',-1,-8820,360,2632,1,'+V_BUS GND_P','W02 · XT30U-M supply branch. Verify polarity, protection and the fitted drive rating.'],

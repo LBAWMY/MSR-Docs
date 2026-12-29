@@ -67,13 +67,13 @@ const stationWiring=` <p>Before wiring, identify the fitted terminal models and 
  </ol>
  <p><a href="https://support.analog.com/en-US/knowledgebase/article/KA-10735" target="_blank" rel="noopener noreferrer">Analog Devices firmware instructions</a></p>
  ${screenGallery('tmcl','TMCL-IDE 4.4.0 · Parameter screens')}
- <p>Illustrative workflow cards. Verify the controls in your installed version.</p>
+ <p class="setup-source">From the supplied TMCF0120 guide. Select a thumbnail to inspect the screen. The displayed values are examples and have not been approved for the MSR axes.</p>
  <h2>4. Store settings and export a backup</h2>
- <div>
+ <div class="setup-control"><button aria-label="Enlarge the Store control"><span class="store-shot"></span></button>
  <p><strong>Store on the module.</strong> In Control loop settings, locate <strong>Parameters → Store</strong>. After an approved change, reconnect and compare the readback with the axis record.</p></div>
- <div>
+ <div class="setup-control"><button aria-label="Enlarge the Import/Export entry"><span class="export-shot"></span></button>
  <p><strong>Export to a file.</strong> Open <strong>Import/Export</strong> under the selected module. Check which parameter groups your version supports and export those records. The separate <strong>Filters → Export</strong> control only covers filters.</p></div>
- <p>Keep separate files for the original and verified settings. Include the board, channel, serial number, firmware and date in the file name. Record the file location and any settings omitted from the export in the axis map.</p>
+ <p>Keep separate files for the original and verified settings. Include the board, channel, serial number, firmware and date in the file name. Record the file location and any settings omitted from the export in the axis map. The supplied screenshots show the controls but omit the final file dialog.</p>
  <p>Isolate power before changing P1 connections. After all four readbacks match, isolate power and disconnect the UART adapter.</p>
  <details class="drive-ref"><summary>Source identifiers and tuning notes</summary>${config.slice(config.indexOf('<h2>Encoder and loop review'))}</details>
  `],
@@ -87,7 +87,7 @@ const stationWiring=` <p>Before wiring, identify the fitted terminal models and 
  ${denali.slice(denali.indexOf('<h2>Read the XCF'))}
  <details class="drive-ref"><summary>Archived MotionLab version and drive identity</summary>${denali.slice(0,denali.indexOf('<h2>Read the XCF'))}</details>
  <p>The live MotionLab 3 connection requires an EtherCAT master. Complete the ${a('integration/3','TwinCAT setup')} before reading or backing up the drive settings.</p>
- 
+ <div class="actions">${dl(file('electronics/motor-drivers/denali-xcr-e/register-index.csv'),'Denali register index · CSV')}</div>
  `],
  ['TwinCAT 3 and axis verification',`
  <p>With power isolated, remove the UART adapter and check the ${a('electronics/6/bus','3D EtherCAT pin maps and EK1100 wiring')} before configuring the controller. The ${a('bom/COST-63','Beckhoff C6920-1150-0060')} is the example runtime target. Connect the engineering PC over Ethernet.</p>
@@ -96,12 +96,12 @@ const stationWiring=` <p>Before wiring, identify the fitted terminal models and 
  <p>On the engineering PC, open TwinCAT XAE and create a TwinCAT project. Obtain the manufacturer’s ${beckhoff('el6070/1036998411','EtherCAT device descriptions (ESI XML)')} for the actual Denali and instrument modules. Install them in the engineering system’s EtherCAT device directory and reopen XAE. The saved Denali XCF contains drive parameters and cannot replace an ESI.</p>
  <p>For a remote C6920, connect to its engineering network and open <strong>Choose Target System → Search (Ethernet)</strong>. Enter the controller name or IP address. Verify the target identity, choose <strong>Add Route</strong> and authenticate. Select the C6920 and check its AMS Net ID. If XAE runs on the controller itself, select the local runtime.</p>
  ${screenGallery('target','TwinCAT 3 · Select the target')}
- <p class="setup-source">Vendor reference · ${beckhoff('tf7xxx_tc3_vision/5404060939','Choose Target System')}. </p>
+ <p class="setup-source">Screenshots © Beckhoff Automation · ${beckhoff('tf7xxx_tc3_vision/5404060939','Choose Target System')}. These examples show Beckhoff’s network.</p>
  <h2>Compare the scan with the harness</h2>
  <p><strong>Approved bench only.</strong> With torque independently inhibited and the target safe to interrupt, switch the target to Config Mode. Under <strong>I/O → Devices</strong>, select <strong>Scan</strong>. Choose only the dedicated EtherCAT adapter and accept the scan for connected devices. Decline automatic axis creation and Free Run.</p>
  <p>Expand the EtherCAT tree. Verify the EK1100 and its attached I/O terminals upstream of Denali, then check board A and board B. Resolve discrepancies before assigning axes. Record each device’s identity, revision, address and parent board in the axis map. Five motor axes do not establish the number of EtherCAT devices. If a device is missing, check the selected adapter and the cable after the last recognized device with power isolated. For an unknown revision, verify its ESI before continuing.</p>
  ${screenGallery('scan','TwinCAT 3 · Review scanned devices')}
- <p class="setup-source">Vendor reference · ${beckhoff('el6090/2584719371','TwinCAT 3 device scan')}. The MSR installation has no verified scan record.</p>
+ <p class="setup-source">Screenshots © Beckhoff Automation · ${beckhoff('el6090/2584719371','TwinCAT 3 device scan')}. The MSR installation has no verified scan record.</p>
  <h2>Map the station channels</h2>
  <p>Match the digital pedal input (0/1) and <a href="#electronics/6/light">light-control output</a> to the actual terminal positions and channel numbers in TwinCAT. Record the pedal’s released and pressed states and the verified voltage scaling for the light. Keep the output disabled until the range and safe startup value are confirmed.</p>
  <p>The harness lists Denali’s red and green commands separately under ${a('electronics/7','RGB indicators, W18–W21')}. See the ${a('electronics/4','ALED00110 connection sheet')} for the RGB strip. The harness shows no station output wired to this board.</p>

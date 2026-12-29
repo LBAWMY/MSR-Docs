@@ -1,0 +1,150 @@
+﻿Row type,Item,Adapter without Beckhoff USD,Adapter with Beckhoff USD,Complete MSR platform USD,Notes,Line ID,Category,Unit USD,Group,Parent or basis,Design qty,Source qty,Pack size,Status,Interface,Specification,Source row,Evidence or action,File or pattern,Board count,Per PCB,Per BOM,Brand,Source package
+Headline,"Total USD, nearest dollar",13075,17241,46341,Historical prices. Both trocar variants are counted. Select one for a single build.,,,,,,,,,,,,,,,,,,,
+Total,"Total USD, including cents",13074.60,17241.27,46341.27,6.78 RMB per USD. Only sum Part rows to reproduce these totals. Blank amounts are excluded.,,,,,,,,,,,,,,,,,,,
+Category,Fabricated parts,6806.25,6806.25,6806.25,Trocar 1-1 (MSR-MEC-051) and 1-2 (MSR-MEC-052) each cost $221.24 at the historical rate.,,,,,,,,,,,,,,,,,,,
+Category,Motors,4100.29,4100.29,4100.29,,,,,,,,,,,,,,,,,,,,
+Category,Drives and electronics,1829.66,1829.66,1829.66,Complete board prices already include PCB components.,,,,,,,,,,,,,,,,,,,
+Category,Other hardware and supplies,338.39,338.39,338.39,,,,,,,,,,,,,,,,,,,,
+Category,Beckhoff controller,,4166.67,4166.67,"Beckhoff C6920 controller, COST-63.",,,,,,,,,,,,,,,,,,,
+Category,Platform additions,,,29100.00,Table X. These three items were priced directly in USD.,,,,,,,,,,,,,,,,,,,
+Part,Trocar mounting bracket,1071.38643068,1071.38643068,1071.38643068,,MSR-MEC-001,Fabricated parts,1071.38643068,Machined,ASM-001 × 1,1,1,,Matched,M07,7075-T6,3,,mechanical/parts/machined/MSR-MEC-001_trocar-mounting-bracket.stp,,,,,
+Part,Elastic sheet,184.07079646,184.07079646,184.07079646,,MSR-MEC-024,Fabricated parts,92.03539823,Machined,ASM-004 × 2,2,2,,Matched,M06,7075-T6,4,,mechanical/parts/machined/MSR-MEC-024_elastic-sheet.stp,,,,,
+Part,Motor flange,338.64306785,338.64306785,338.64306785,,MSR-MEC-002,Fabricated parts,338.64306785,Machined,ASM-003 × 1,1,1,,Matched,M05,7075-T6,5,,mechanical/parts/machined/MSR-MEC-002_motor-flange.stp,,,,,
+Part,Motor mounting bracket,187.02064897,187.02064897,187.02064897,,MSR-MEC-036,Fabricated parts,187.02064897,Machined,ASM-003 × 1,1,1,,Matched,M05,7075-T6,6,,mechanical/parts/machined/MSR-MEC-036_motor-mounting-bracket.stp,,,,,
+Part,Slide rail adapter flange-1,129.05604720,129.05604720,129.05604720,,MSR-MEC-047,Fabricated parts,129.05604720,Machined,ASM-002 × 1,1,1,,Matched,M03,7075-T6,7,,mechanical/parts/adapters/MSR-MEC-047_slide-rail-adapter-flange-1.stp,,,,,
+Part,Slide rail adapter flange-2,184.36578171,184.36578171,184.36578171,,MSR-MEC-048,Fabricated parts,184.36578171,Machined,ASM-002 × 1,1,1,,Matched,"M03, M05",7075-T6,8,,mechanical/parts/adapters/MSR-MEC-048_slide-rail-adapter-flange-2.stp,,,,,
+Part,Screw motor mounting bracket,374.04129794,374.04129794,374.04129794,,MSR-MEC-045,Fabricated parts,374.04129794,Machined,ASM-002 × 1,1,1,,Matched,M02,7075-T6,9,,mechanical/parts/machined/MSR-MEC-045_screw-motor-mounting-bracket.stp,,,,,
+Part,Screw mounting base,678.46607670,678.46607670,678.46607670,,MSR-MEC-046,Fabricated parts,678.46607670,Machined,ASM-002 × 1,1,1,,Matched,"M01, M02, M04",7075-T6,10,,mechanical/parts/machined/MSR-MEC-046_screw-mounting-base.stp,,,,,
+Part,Aseptic transfer - back plate,374.92625369,374.92625369,374.92625369,,MSR-MEC-006,Fabricated parts,374.92625369,Machined,ASM-004 × 1,1,1,,Check,M06,7075-T6,11,Confirm panel naming against the mating geometry.,mechanical/parts/machined/MSR-MEC-006_aseptic-transfer-back-plate.stp,,,,,
+Part,Aseptic transfer - front panel,290.70796460,290.70796460,290.70796460,,MSR-MEC-007,Fabricated parts,290.70796460,Machined,ASM-004 × 1,1,1,,Check,M06,7075-T6,12,Chinese text says rear panel. English label says front panel.,mechanical/parts/machined/MSR-MEC-007_aseptic-transfer-front-panel.stp,,,,,
+Part,Bearing cover plate,108.99705015,108.99705015,108.99705015,,MSR-MEC-008,Fabricated parts,108.99705015,Machined,ASM-002 × 1,1,1,,Matched,M02,7075-T6,13,,mechanical/parts/machined/MSR-MEC-008_bearing-cover-plate.stp,,,,,
+Part,Adapter flange-1,253.68731563,253.68731563,253.68731563,,MSR-MEC-004,Fabricated parts,63.42182891,Machined,ASM-004 × 4,4,4,,Matched,M06,7075-T6,14,,mechanical/parts/adapters/MSR-MEC-004_adapter-flange-1.stp,,,,,
+Part,Adapter flange-2,253.68731563,253.68731563,253.68731563,,MSR-MEC-005,Fabricated parts,63.42182891,Machined,ASM-004 × 4,4,4,,Matched,M06,7075-T6,15,,mechanical/parts/adapters/MSR-MEC-005_adapter-flange-2.stp,,,,,
+Part,Adapter flange-UR5,117.99410029,117.99410029,117.99410029,,MSR-MEC-003,Fabricated parts,117.99410029,Machined,ASM-001 × 1,1,1,,Matched,M01,7075-T6,16,,mechanical/parts/adapters/MSR-MEC-003_adapter-flange-ur5.stp,,,,,
+Part,Spline shaft,464.89675516,464.89675516,464.89675516,,MSR-MEC-050,Fabricated parts,116.22418879,Machined,ASM-003 × 4,4,4,,Matched,M05,7075-T6,17,,mechanical/parts/machined/MSR-MEC-050_spline-shaft.stp,,,,,
+Part,Spline nut,398.23008850,398.23008850,398.23008850,,MSR-MEC-049,Fabricated parts,99.55752212,Machined,ASM-003 × 4,4,4,,Check,M05,7075-T6,18,Source describes a pre-welded nut and slider. Confirm process.,mechanical/parts/machined/MSR-MEC-049_spline-nut.stp,,,,,
+Part,Machining slider,464.89675516,464.89675516,464.89675516,,MSR-MEC-035,Fabricated parts,116.22418879,Machined,ASM-003 × 4,4,4,,Check,M05,7075-T6,19,Confirm pre-welded pair with MEC-049.,mechanical/parts/machined/MSR-MEC-035_machining-slider.stp,,,,,
+Part,Instrument drive bracket,88.49557522,88.49557522,88.49557522,,MSR-MEC-030,Fabricated parts,44.24778761,Machined,ASM-002 × 2,2,2,,Matched,M04,7075-T6,20,,mechanical/parts/machined/MSR-MEC-030_instrument-drive-bracket.stp,,,,,
+Part,Linear slider drive bracket,36.87315634,36.87315634,36.87315634,,MSR-MEC-034,Fabricated parts,36.87315634,Machined,ASM-002 × 1,1,1,,Matched,M04,7075-T6,21,,mechanical/parts/machined/MSR-MEC-034_linear-slider-drive-bracket.stp,,,,,
+Part,Buckle-1,32.44837758,32.44837758,32.44837758,,MSR-MEC-009,Fabricated parts,32.44837758,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,22,,mechanical/parts/machined/MSR-MEC-009_buckle-1.stp,,,,,
+Part,Buckle-2,38.34808260,38.34808260,38.34808260,,MSR-MEC-010,Fabricated parts,38.34808260,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,23,,mechanical/parts/machined/MSR-MEC-010_buckle-2.stp,,,,,
+Part,Buckle-3,17.69911504,17.69911504,17.69911504,,MSR-MEC-011,Fabricated parts,17.69911504,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,24,,mechanical/parts/machined/MSR-MEC-011_buckle-3.stp,,,,,
+Part,Buckle base plate,41.29793510,41.29793510,41.29793510,,MSR-MEC-012,Fabricated parts,41.29793510,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,25,,mechanical/parts/machined/MSR-MEC-012_buckle-base-plate.stp,,,,,
+Part,Buckle cover-1,24.04129794,24.04129794,24.04129794,,MSR-MEC-013,Fabricated parts,24.04129794,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,26,,mechanical/parts/machined/MSR-MEC-013_buckle-cover-1.stp,,,,,
+Part,Buckle cover-2,26.25368732,26.25368732,26.25368732,,MSR-MEC-014,Fabricated parts,26.25368732,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,27,,mechanical/parts/machined/MSR-MEC-014_buckle-cover-2.stp,,,,,
+Part,Buckle mounting base,67.25663717,67.25663717,67.25663717,,MSR-MEC-016,Fabricated parts,67.25663717,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,28,,mechanical/parts/machined/MSR-MEC-016_buckle-mounting-base.stp,,,,,
+Part,Buckle cover-3,38.79056047,38.79056047,38.79056047,,MSR-MEC-015,Fabricated parts,38.79056047,Machined,ASM-005 × 1,1,1,,Matched,M07,7075-T6,29,,mechanical/parts/machined/MSR-MEC-015_buckle-cover-3.stp,,,,,
+Part,Trocar-1-1,221.23893805,221.23893805,221.23893805,,MSR-MEC-051,Fabricated parts,221.23893805,Machined,ASM-001 × 1,1,1,,Variant,M07,304,30,Selected in ASM-001. Use one trocar variant.,mechanical/parts/machined/MSR-MEC-051_trocar-1-1.stp,,,,,
+Part,Trocar-1-2,221.23893805,221.23893805,221.23893805,,MSR-MEC-052,Fabricated parts,221.23893805,Machined,Alternate,0,1,,Variant,M07,304,31,Alternate to MEC-051. Both variants are priced.,mechanical/parts/machined/MSR-MEC-052_trocar-1-2.stp,,,,,
+Part,Equipment casing - screw motor,7.28613569,7.28613569,7.28613569,,MSR-MEC-026,Fabricated parts,7.28613569,Printed,ASM-001 × 1,1,1,,Matched,M08,LY600,34,,mechanical/parts/enclosures/MSR-MEC-026_equipment-casing-screw-motor.stp,,,,,
+Part,Equipment casing - screw base,31.12094395,31.12094395,31.12094395,,MSR-MEC-025,Fabricated parts,31.12094395,Printed,ASM-001 × 1,1,1,,Matched,M08,LY600,35,,mechanical/parts/enclosures/MSR-MEC-025_equipment-casing-screw-base.stp,,,,,
+Part,Equipment casing - instrument motor,5.89970501,5.89970501,5.89970501,,MSR-MEC-020,Fabricated parts,5.89970501,Printed,ASM-001 × 1,1,1,,Matched,M08,LY600,36,,mechanical/parts/enclosures/MSR-MEC-020_casing-instrument-motor.stp,,,,,
+Part,Equipment casing - trocar-1,9.29203540,9.29203540,9.29203540,,MSR-MEC-027,Fabricated parts,9.29203540,Printed,ASM-001 × 1,1,1,,Matched,M08,LY600,37,,mechanical/parts/enclosures/MSR-MEC-027_equipment-casing-trocar-1.stp,,,,,
+Part,Equipment casing - trocar-2,1.47492625,1.47492625,1.47492625,,MSR-MEC-028,Fabricated parts,1.47492625,Printed,ASM-001 × 1,1,1,,Matched,M08,LY600,38,,mechanical/parts/enclosures/MSR-MEC-028_equipment-casing-trocar-2.stp,,,,,
+Part,Equipment casing - trocar-3,1.47492625,1.47492625,1.47492625,,MSR-MEC-029,Fabricated parts,1.47492625,Printed,ASM-001 × 1,1,1,,Matched,M08,LY600,39,,mechanical/parts/enclosures/MSR-MEC-029_equipment-casing-trocar-3.stp,,,,,
+Part,LED strip light-transmitting panel,1.47492625,1.47492625,1.47492625,,MSR-MEC-033,Fabricated parts,0.73746313,Printed,ASM-001 × 2,2,2,,Check,"M08, E07",transparent resin,40,PDF specifies transparent resin 10000.,mechanical/parts/enclosures/MSR-MEC-033_light-transmitting-panel.stp,,,,,
+Part,Copper plate mounting slot,4.42477876,4.42477876,4.42477876,,MSR-MEC-023,Fabricated parts,1.47492625,Printed,ASM-002 × 2,2,3,,Quantity,E05,resin-8600Pro,41,"Three priced, two modeled. Confirm spare or design revision.",mechanical/parts/3d-printed/MSR-MEC-023_copper-plate-mounting-slot.stp,,,,,
+Part,Cable management baffles-1,1.47492625,1.47492625,1.47492625,,COST-42,Fabricated parts,1.47492625,Printed,Cost record,,1,,No CAD,M03,resin-8600Pro,42,No matching STEP name. Confirm whether omitted or superseded.,,,,,,
+Part,Cable management baffles-2,1.47492625,1.47492625,1.47492625,,COST-43,Fabricated parts,1.47492625,Printed,Cost record,,1,,No CAD,M03,resin-8600Pro,43,No matching STEP name. Confirm whether omitted or superseded.,,,,,,
+Part,Pressing shaft,1.47492625,1.47492625,1.47492625,,MSR-MEC-044,Fabricated parts,1.47492625,Printed,ASM-004 × 1,1,1,,Matched,M06,resin-8600Pro,44,,mechanical/parts/3d-printed/MSR-MEC-044_pressing-shaft.stp,,,,,
+Part,Pogopin base,2.94985251,2.94985251,2.94985251,,MSR-MEC-043,Fabricated parts,1.47492625,Printed,ASM-003 × 2,2,2,,Matched,E06,resin-8600Pro,45,,mechanical/parts/3d-printed/MSR-MEC-043_pogopin-base.stp,,,,,
+Part,Insulating pad block,1.47492625,1.47492625,1.47492625,,MSR-MEC-031,Fabricated parts,1.47492625,Printed,ASM-004 × 1,1,1,,Matched,M06,resin-8600Pro,46,,mechanical/parts/3d-printed/MSR-MEC-031_insulating-pad-block.stp,,,,,
+Part,Pogopin baffles-lower limit,1.47492625,1.47492625,1.47492625,,MSR-MEC-041,Fabricated parts,1.47492625,Printed,ASM-002 × 1,1,1,,Matched,E05,resin-8600Pro,47,,mechanical/parts/3d-printed/MSR-MEC-041_pogopin-baffles-lower-limit.stp,,,,,
+Part,Pogopin baffles-upper limit,1.47492625,1.47492625,1.47492625,,MSR-MEC-042,Fabricated parts,1.47492625,Printed,ASM-002 × 1,1,1,,Matched,E05,resin-8600Pro,48,,mechanical/parts/3d-printed/MSR-MEC-042_pogopin-baffles-upper-limit.stp,,,,,
+Part,Linear slider baffles-1,1.47492625,1.47492625,1.47492625,,COST-49,Fabricated parts,1.47492625,Printed,Cost record,,1,,No CAD,M03,resin-8600Pro,49,No matching STEP name. Confirm whether omitted or superseded.,,,,,,
+Part,Linear slider baffles-2,1.47492625,1.47492625,1.47492625,,COST-50,Fabricated parts,1.47492625,Printed,Cost record,,1,,No CAD,M03,resin-8600Pro,50,No matching STEP name. Confirm whether omitted or superseded.,,,,,,
+Part,Ball screw,179.94100295,179.94100295,179.94100295,,MSR-COM-001,Other hardware and supplies,179.94100295,Purchased,ASM-002 × 1,1,1,,Check,M02,BSHR00804-RC5-384.2-P1+N1N1,53,Check BSHR0082_5 in STEP against the ordering code.,mechanical/parts/commercial/MSR-COM-001_ball-screw.stp,,,,,
+Part,Ball screw support seat,15.63421829,15.63421829,15.63421829,,MSR-COM-003,Other hardware and supplies,15.63421829,Purchased,ASM-002 × 1,1,1,,Matched,M02,BUPFK-6,54,,mechanical/parts/commercial/MSR-COM-003_ball-screw-support-seat.stp,,,,,
+Part,Linear slider,91.44542773,91.44542773,91.44542773,,MSR-COM-008,Other hardware and supplies,91.44542773,Purchased,ASM-002 × 1,1,1,,Check,M02,IKO ML9C1R301T1H-DF,55,Verify rail and carriage codes against the supplier.,mechanical/parts/commercial/MSR-COM-008_linear-slider.stp,,,,,
+Part,Bearings,2.06489676,2.06489676,2.06489676,,MSR-COM-004,Other hardware and supplies,2.06489676,Purchased,ASM-002 × 1,1,1,,Check,M02,NSK F6066ZZ,56,STEP contains F606ZZ. Both cost records say F6066ZZ.,mechanical/parts/commercial/MSR-COM-004_bearings.stp,,,,,
+Part,Coupling,9.58702065,9.58702065,9.58702065,,MSR-COM-005,Other hardware and supplies,9.58702065,Purchased,ASM-002 × 1,1,1,,Matched,M02,CPJZA-D21-D4-E4,57,,mechanical/parts/commercial/MSR-COM-005_coupling.stp,,,,,
+Part,Linear slider motor,678.46607670,678.46607670,678.46607670,,MSR-COM-009,Motors,678.46607670,Purchased,ASM-002 × 1,1,1,,Check,"M02, E04, C01",ECXFL32L KL A HTQ 24V + ENX 32 MILE 2048IMP,58,Check motor code spacing and winding designation against the vendor.,mechanical/parts/commercial/MSR-COM-009_linear-slider-motor.stp,,,,,
+Part,Instrument motor (x4),3421.82890855,3421.82890855,3421.82890855,,MSR-COM-006,Motors,855.45722714,Purchased,ASM-003 × 4,4,4,,Matched,"M05, E08",DCX16S GB SL 24V + GPX16 LZ 44:1 + ENX 32 MILE 2048IMP,59,,mechanical/parts/commercial/MSR-COM-006_instrument-motor.stp,,,,,
+Part,Linear slider motor drive,737.46312684,737.46312684,737.46312684,,MSR-COM-010,Drives and electronics,737.46312684,Purchased,ASM-002 × 1,1,1,,Matched,"M04, E01, E02, E03, E04, C01",DEN-XCR-E,60,,mechanical/parts/commercial/MSR-COM-010_linear-slider-motor-drive.stp,,,,,
+Part,Instrument motor drive (x2),1032.44837758,1032.44837758,1032.44837758,,MSR-COM-007,Drives and electronics,516.22418879,Purchased,ASM-002 × 2,2,2,,Check,"M04, E01, E02, E03, E06, E08, C02",MiniDiver V20,61,Verify MiniDiver V20 against board revision before ordering.,mechanical/parts/commercial/MSR-COM-007_instrument-motor-drive.stp,,,,,
+Part,LED drive,1.47492625,1.47492625,1.47492625,,MSR-MEC-032,Drives and electronics,1.47492625,Purchased,ASM-002 × 1,0,1,,Quantity,"M08, E01, E07",DIY,62,One in ASM-002 only. Confirm LED board identity and placement.,mechanical/parts/review/MSR-MEC-032_led-drive.stp,,,,,
+Part,Beckhoff controller,,4166.66666667,4166.66666667,,COST-63,Beckhoff controller,4166.66666667,Purchased,Cost record,,1,,No CAD,C03,C6920-1150-0060,63,System controller outside Motorpack geometry.,,,,,,
+Part,Encoder,53.09734513,53.09734513,53.09734513,,MSR-COM-002,Drives and electronics,53.09734513,Purchased,ASM-002 × 1,1,1,,Matched,"E04, C01",SGUI020,64,,mechanical/parts/commercial/MSR-COM-002_encoder.stp,,,,,
+Part,Rubber pad,7.37463127,7.37463127,7.37463127,,MSR-COM-014,Other hardware and supplies,7.37463127,Purchased,ASM-004 × 1,1,1,,Matched,M06,rubber,65,,mechanical/parts/commercial/MSR-COM-014_rubber-pad.stp,,,,,
+Part,Opto-coupler,0.75221239,0.75221239,0.75221239,,MSR-COM-011,Drives and electronics,0.75221239,Purchased,ASM-002 × 1,1,1,,Check,"E01, E05",DY-KIT3032S,66,PDF shows 5 RMB. Workbook shows 5.1 RMB. Confirm device revision.,mechanical/parts/commercial/MSR-COM-011_opto-coupler.stp,,,,,
+Part,Pogo pin 9 mm,0.88495575,0.88495575,0.88495575,,MSR-COM-013,Other hardware and supplies,0.88495575,Purchased,ASM-003 × 2,2,1,20,Pack,E06,,67,PDF identifies 9 mm pogo pins. Workbook says pin shaft.,mechanical/parts/commercial/MSR-COM-013_pogopin-9mm.stp,,,,,
+Part,Pogo pin 11 mm,0.91445428,0.91445428,0.91445428,,MSR-COM-012,Other hardware and supplies,0.91445428,Purchased,"ASM-002 × 4, ASM-003 × 2",6,1,20,Pack,"E05, E06",,68,PDF identifies 11 mm pogo pins. Workbook says pin shaft.,mechanical/parts/commercial/MSR-COM-012_pogopin-11mm.stp,,,,,
+Part,Hand-tightening screws,0.88495575,0.88495575,0.88495575,,COST-69,Other hardware and supplies,0.88495575,Purchased,Cost record,,1,50,Pack,M07,M3x6 (50 pcs),69,Pack of hand screws. No distinct model identified.,,,,,,
+Part,RGB light strip,4.42477876,4.42477876,4.42477876,,COST-70,Drives and electronics,4.42477876,Purchased,Cost record,,1,,No CAD,E07,"24V, 1m",70,Lighting stock. The panel is a separate part.,,,,,,
+Part,Screw M2x8 (5 pcs),0.81120944,0.81120944,0.81120944,,MSR-MEC-038,Other hardware and supplies,0.81120944,Purchased,ASM-005 × 2,2,1,5,Pack,M07,,71,PDF pin shaft matches dimensions. Verify thread and head against workbook screw. ,mechanical/parts/review/MSR-MEC-038_pin-shaft-m2-8.stp,,,,,
+Part,Screw M2.5x8 (5 pcs),0.81120944,0.81120944,0.81120944,,MSR-MEC-037,Other hardware and supplies,0.81120944,Purchased,ASM-002 × 2,2,1,5,Pack,M03,,72,PDF pin shaft matches dimensions. Verify thread and head against workbook screw. ,mechanical/parts/review/MSR-MEC-037_pin-shaft-2.5-8.stp,,,,,
+Part,Screw M2.5x12 (5 pcs),0.88495575,0.88495575,0.88495575,,MSR-MEC-039,Other hardware and supplies,0.88495575,Purchased,ASM-005 × 2,2,1,5,Pack,M07,,73,PDF pin shaft matches dimensions. Verify thread and head against workbook screw. ,mechanical/parts/review/MSR-MEC-039_pin-shaft-m2.5-12.stp,,,,,
+Part,Screw M2.5x14 (5 pcs),0.87020649,0.87020649,0.87020649,,MSR-MEC-040,Other hardware and supplies,0.87020649,Purchased,ASM-005 × 2,2,1,5,Pack,M07,,74,PDF pin shaft matches dimensions. Verify thread and head against workbook screw. PDF displays 6 RMB. Workbook shows 5.9 RMB.,mechanical/parts/review/MSR-MEC-040_pin-shaft-m2.5-14.stp,,,,,
+Part,Screw M3x6 (10 pcs),1.20943953,1.20943953,1.20943953,,COST-75,Other hardware and supplies,1.20943953,Purchased,Cost record,,1,10,Pack,M07,,75,PDF labels this a pin shaft. Workbook says screw.,,,,,,
+Part,Printing supplies,25.07374631,25.07374631,25.07374631,,COST-76,Other hardware and supplies,12.53687316,Purchased,Cost record,,2,,No CAD,M03,PLA,76,Consumable. Purchase unit unspecified.,,,,,,
+Unpriced,Cable carrier 1,,,,,MSR-MEC-017,Unpriced requirements,,Unpriced,ASM-006 × 19,19,,,No cost,M03,,,Confirm supply as a set or obtain a separate quote.,mechanical/parts/review/MSR-MEC-017_cable-carrier-1.stp,,,,,
+Unpriced,Cable carrier 2,,,,,MSR-MEC-018,Unpriced requirements,,Unpriced,ASM-006 × 1,1,,,No cost,M03,,,Confirm supply as a set or obtain a separate quote.,mechanical/parts/review/MSR-MEC-018_cable-carrier-2.stp,,,,,
+Unpriced,Cable carrier 3,,,,,MSR-MEC-019,Unpriced requirements,,Unpriced,ASM-006 × 1,1,,,No cost,M03,,,Confirm supply as a set or obtain a separate quote.,mechanical/parts/review/MSR-MEC-019_cable-carrier-3.stp,,,,,
+Unpriced,Copper plate 1,,,,,MSR-MEC-021,Unpriced requirements,,Unpriced,ASM-002 × 2,2,,,No cost,E05,,,Confirm supply as a set or obtain a separate quote.,mechanical/parts/review/MSR-MEC-021_copper-plate-1.stp,,,,,
+Unpriced,Copper plate 2,,,,,MSR-MEC-022,Unpriced requirements,,Unpriced,ASM-004 × 2,2,,,No cost,"M06, E06",,,Confirm supply as a set or obtain a separate quote.,mechanical/parts/review/MSR-MEC-022_copper-plate-2.stp,,,,,
+PCB detail,0402F104M500NT,,,,,PCB-001-2,PCB components,,TMCT0120,MSR-COM-007,92,92,,Candidate,C02,C0402 0.1uF 50V,2,,C0402,2,46,46,FH,0402
+PCB detail,GRM188R6YA106MA73D,,,,,PCB-001-3,PCB components,,TMCT0120,MSR-COM-007,28,28,,Review,C02,C0603 10uF 50V,3,"35 V quote vs 50 V schematic, 10 µF",C0603,2,14,14,MURATA,0603
+PCB detail,CC0402KRX7R9BB103,,,,,PCB-001-4,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,C0402 10nF 50V,4,,C0402,2,2,2,Yageo,0402
+PCB detail,CC0402KRX7R0BB102,,,,,PCB-001-5,PCB components,,TMCT0120,MSR-COM-007,12,12,,Candidate,C02,C0402 1nF 100V,5,,C0402,2,6,6,Yageo,0402
+PCB detail,0402B101K500NT,,,,,PCB-001-6,PCB components,,TMCT0120,MSR-COM-007,24,24,,Candidate,C02,C0402 100pF 50V,6,,C0402,2,12,12,FH,0402
+PCB detail,1210B475K101NT,,,,,PCB-001-7,PCB components,,TMCT0120,MSR-COM-007,24,24,,Candidate,C02,C1210 4.7uF 100V,7,,C1210,2,12,12,FH,1210
+PCB detail,C1206X5R226M350NT,,,,,PCB-001-8,PCB components,,TMCT0120,MSR-COM-007,10,10,,Review,C02,"22uF/1206/50V, 22uF/1206/50V/X5R",8,"35 V quote vs 50 V schematic, 22 µF",C1206,2,5,5,SANYEAR,1206
+PCB detail,0603B104K500NT,,,,,PCB-001-9,PCB components,,TMCT0120,MSR-COM-007,6,6,,Review,C02,"0.1uF/0603/35V/X7R, 0.1uF/0603/50V, 0.1uF/0603/50V/X7R",9,Mixed 35 V and 50 V design comments. Verify dielectric.,C0603,2,3,3,FH,0603
+PCB detail,FM18X273K101PBG,,,,,PCB-001-10,PCB components,,TMCT0120,MSR-COM-007,2,2,,Candidate,C02,0.027uF/0603/100V/X7R,10,,C0603,2,1,1,PSA,0603
+PCB detail,1206B102K202NT,,,,,PCB-001-11,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,1000pF/2kV/1206,11,,C1206,2,4,4,FH,1206
+PCB detail,ESD5431N,,,,,PCB-001-12,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,ESD5431N,12,,D0402,2,2,2,TECH PUBLIC,DFN1006-2
+PCB detail,SS34F,,,,,PCB-001-13,PCB components,,TMCT0120,MSR-COM-007,2,2,,Review,C02,SS34F,13,Verify SMAF package against SMA land pattern.,SMA,2,1,1,Hottech,SMAF(DO-214AD)
+PCB detail,F.0603.00025/P2-0603G1TS2-06T-002,,,,,PCB-001-14,PCB components,,TMCT0120,MSR-COM-007,2,2,,Review,C02,LED,14,Generic LED comment. Verify color and orientation.,LED0603,2,1,1,Tuozhan,0603
+PCB detail,TMC8462A-BA,,,,,PCB-001-15,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,TMC8462A-BA,15,,BGA121C75P11X11_900X900X140,2,2,2,,BGA121C75P11X11_900X900X140
+PCB detail,LMR14020SDDAR,,,,,PCB-001-16,PCB components,,TMCT0120,MSR-COM-007,2,2,,Review,C02,LMR14020SDDA,16,Check ordering suffix R.,SOIC127P600X170-9N,2,1,1,TI,SOIC8_150MIL_EP
+PCB detail,2053380002,,,,,PCB-001-17,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,205338-0002,17,,FP-205338-0002-MFG,2,2,2,MOLEX,-
+PCB detail,2053380003,,,,,PCB-001-18,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,205338-0003,18,,2053380003,2,2,2,MOLEX,"SMD,P=2mm,卧贴"
+PCB detail,CF31101D0R0-05-NH,,,,,PCB-001-19,PCB components,,TMCT0120,MSR-COM-007,4,8,,Review,C02,202396-1007,19,Four quoted 10-pin FPCs vs two J3. Check contact side and MPN.,FPC0.5 2H-WS-10P,2,2,4,Cvilux(瀚荃),"SMD,P=0.5mm,卧贴"
+PCB detail,2023960807,,,,,PCB-001-20,PCB components,,TMCT0120,MSR-COM-007,4,,,Review,C02,202396-0807,20,No quoted quantity. Two J4/J5 eight-pin placements.,2023960807,2,2,,,
+PCB detail,BLM15PX601SN1D,,,,,PCB-001-21,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,BLM15PX601SN1D,21,,L0402,2,4,4,Murata,0402
+PCB detail,744311220,,,,,PCB-001-22,PCB components,,TMCT0120,MSR-COM-007,2,2,,Candidate,C02,744311220,22,,WE-HCI_7040,2,1,1,WURTH,IND_7X6.9MM_SM
+PCB detail,ACM2012-900-2P-T001,,,,,PCB-001-23,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,ACM2012-900-2P-T001,23,,SMT_0-2P-T001_TDK,2,4,4,TDK,CHOKE_2X1.2MM_SM
+PCB detail,150060RV75240,,,,,PCB-001-24,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,150060RV75240,24,,150060RV75240,2,4,4,WURTH,LED-4P_0603
+PCB detail,BSC117N08NS5ATMA1,,,,,PCB-001-25,PCB components,,TMCT0120,MSR-COM-007,24,24,,Candidate,C02,BSC117N08NS5ATMA1,25,,FP-PG-TDSON-8-MFG,2,12,12,Infineon,PG-TDSON8_5.35X6.1MM
+PCB detail,0402WGF100KTCE,,,,,PCB-001-26,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,R0402 1R 1%,26,,R0402,2,2,2,UniOhm,0402
+PCB detail,0402WGF4701TCE,,,,,PCB-001-27,PCB components,,TMCT0120,MSR-COM-007,24,24,,Candidate,C02,R0402 4.7K 1%,27,,R0402,2,12,12,Uniohm,0402
+PCB detail,0402WGF1002TCE,,,,,PCB-001-28,PCB components,,TMCT0120,MSR-COM-007,12,12,,Candidate,C02,R0402 10K 1%,28,,R0402,2,6,6,Uniohm,0402
+PCB detail,0402WGF4700TCE,,,,,PCB-001-29,PCB components,,TMCT0120,MSR-COM-007,16,16,,Candidate,C02,R0402 470R 1%,29,,R0402,2,8,8,Uniohm,0402
+PCB detail,0402WGF4702TCE,,,,,PCB-001-30,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,R0402 47K 1%,30,,R0402,2,2,2,Uniohm,0402
+PCB detail,ERTJ1VG103FA,,,,,PCB-001-31,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,ERT-J1VG103FA,31,,FP-ERTJ1-MFG,2,2,2,PANASONIC,0603
+PCB detail,0402WGF2201TCE,,,,,PCB-001-32,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,R0402 2.2K 1%,32,,R0402,2,2,2,Uniohm,0402
+PCB detail,0402WGF0000TCE,,,,,PCB-001-33,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,R0402 0R 1%,33,,R0402,2,2,2,Uniohm,0402
+PCB detail,0402WGF100JTCE,,,,,PCB-001-34,PCB components,,TMCT0120,MSR-COM-007,24,24,,Candidate,C02,R0402 10R 1%,34,,R0402,2,12,12,UniOhm,0402
+PCB detail,0402WGF1000TCE,,,,,PCB-001-35,PCB components,,TMCT0120,MSR-COM-007,36,36,,Candidate,C02,R0402 100R 1%,35,,R0402,2,18,18,Uniohm,0402
+PCB detail,HoLR2512-10mR-1%,,,,,PCB-001-36,PCB components,,TMCT0120,MSR-COM-007,12,12,,Review,C02,HoLLR2512-10mR-1%,36,Check shunt part spelling and tolerance.,R2512,2,6,6,MILLIOHM,2512
+PCB detail,RC0402FR-076K98L,,,,,PCB-001-37,PCB components,,TMCT0120,MSR-COM-007,2,2,,Candidate,C02,R0402 6.98K 1%,37,,R0402,2,1,1,Yageo,0402
+PCB detail,0402WGF1001TCE,,,,,PCB-001-38,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,R0402 1K 1%,38,,R0402,2,4,4,Uniohm,0402
+PCB detail,0402WGF1003TCE,,,,,PCB-001-39,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,100K\1%\0402,39,,R0402,2,2,2,Uniohm,0402
+PCB detail,0402WGF1582TCE,,,,,PCB-001-40,PCB components,,TMCT0120,MSR-COM-007,2,2,,Candidate,C02,15.8K\1%\0402,40,,R0402,2,1,1,UniOhm,0402
+PCB detail,RC0402FR-0717K8L,,,,,PCB-001-41,PCB components,,TMCT0120,MSR-COM-007,2,2,,Candidate,C02,17.8K\1%\0402,41,,R0402,2,1,1,Yageo,0402
+PCB detail,0402WGF750JTCE,,,,,PCB-001-42,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,R0402 75R 1%,42,,R0402,2,4,4,Uniohm,0402
+PCB detail,TMCM-1690,,,,,PCB-001-43,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,TMCM-1690,43,,TMCM-1690,2,2,2,,
+PCB detail,24LC128T-E/MNY,,,,,PCB-001-44,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,24LC128T-E/MNY,44,,MCHP-TDFN-MNY8_V,2,2,2,MICROCHIP,TDFN-8_2X3MM-EP
+PCB detail,AM26LV32EIPWR,,,,,PCB-001-45,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,AM26LV32EIPWR,45,,PW0016A_L,2,2,2,TI,TSSOP16_5X4.4MM
+PCB detail,TLV76733DRVR,,,,,PCB-001-46,PCB components,,TMCT0120,MSR-COM-007,2,2,,Candidate,C02,TLV76733DRVR,46,,FP-DRV0006A-IPC_C,2,1,1,TI,WSON6_2X2MM_EP
+PCB detail,ALT4532-171-T001,,,,,PCB-001-47,PCB components,,TMCT0120,MSR-COM-007,8,8,,Candidate,C02,ALT4532-171-T001,47,,ALT4532-171-T001_TDK,2,4,4,TDK,X-FMR-6P_4.5X3.2MM_SM
+PCB detail,SIT5000AICGE-33E0-25.000000X,,,,,PCB-001-48,PCB components,,TMCT0120,MSR-COM-007,4,4,,Candidate,C02,SIT5000AICGE-33E0-25.000000X,48,,FP-SIT5000AICGE-33E0-25_0-MFG,2,2,2,SITIME,SMD2520_4P
+PCB detail,MHDR1X3,,,,,PCB-001-P1,PCB components,,TMCT0120,MSR-COM-007,4,,,Review,C02,MHDR1X3,,Two P1 headers lack a separate quote line.,MHDR1X3,2,2,,,
+PCB detail,53261-0471,,,,,PCB-002-2,PCB components,,ALED00110,MSR-MEC-032,1,1,,By reference,E07,53261-0471,2,,53261-0471,1,1,1,,53261-0471
+PCB detail,53261-0571,,,,,PCB-002-3,PCB components,,ALED00110,MSR-MEC-032,1,1,,By reference,E07,53261-0571,3,,MX 1.25-WS-5P,1,1,1,,MX 1.25-WS-5P
+PCB detail,PJM2324NSA,,,,,PCB-002-4,PCB components,,ALED00110,MSR-MEC-032,3,3,,By reference,E07,PJM2324NSA,4,,SOT-23,1,3,3,,SOT-23
+PCB detail,100R/1%/0402,,,,,PCB-002-5,PCB components,,ALED00110,MSR-MEC-032,3,3,,By reference,E07,100R/1%/0402,5,,RESC1005N,1,3,3,,RESC1005N
+PCB detail,10K/1%/0402,,,,,PCB-002-6,PCB components,,ALED00110,MSR-MEC-032,3,3,,By reference,E07,10K/1%/0402,6,,RESC1005N,1,3,3,,RESC1005N
+PCB detail,330R 0.063W 5% 0402 (1005 Metric)  SMD,,,,,PCB-003-2,PCB components,,KIT3032S,MSR-COM-011,1,1,,Review,E05,330R2J,2,Confirm value and 0402 footprint alias.,RESC0402(1005)_L,1,1,1,,R0402
+PCB detail,2K2 0.063W 5% 0402 (1005 Metric)  SMD,,,,,PCB-003-3,PCB components,,KIT3032S,MSR-COM-011,2,2,,Review,E05,2D2KR2J,3,Confirm value and 0402 footprint alias.,RESC0402(1005)_L,1,2,2,,R0402
+PCB detail,KIT3032S,,,,,PCB-003-4,PCB components,,KIT3032S,MSR-COM-011,1,1,,Review,E05,TCUT1350X01,4,BOM says KIT3032S. U1 schematic specifies TCUT1350X01.,FP-6_541-5061_01-4-MFG,1,1,1,,"SMD-6P,5.7x4mm"
+Unpriced,24 V supply and protection,,,,,GAP-01,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,E01,,,"Specify rating, protection, isolation and distribution.",,,,,,
+Unpriced,5 V sensor supply,,,,,GAP-02,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,E01,,,Identify source and return. May be supplied by an existing device.,,,,,,
+Unpriced,Stop circuit hardware,,,,,GAP-03,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,E03,,,Define reviewed stop hardware and wiring for all axes.,,,,,,
+Unpriced,Harness and mating connectors,,,,,GAP-04,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,E02,,,"Include XT30U-M, RJ45, cable stock, contacts, strain relief and shields.",,,,,,
+Unpriced,Adhesive and process supplies,,,,,GAP-05,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,M06,,,Confirm approved materials and quantities.,,,,,,
+Unpriced,Mounting and retention hardware,,,,,GAP-06,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,M01,,,Reconcile fastener packs with interface drawings.,,,,,,
+Unpriced,PCB fabrication and assembly,,,,,GAP-07,Unpriced requirements,,Scope gap,Unconfirmed,,,,Unpriced,C02,,,Only for in-house builds. Resolve assembly overlap before pricing.,,,,,,
+Part,UR5 manipulator arm,,,28965.00000000,,Table X,Platform additions,28965.00000000,Platform,,,1,,,,,,,,,,,,
+Part,Custom stereo laparoscope,,,90.00000000,,Table X,Platform additions,90.00000000,Platform,,,1,,,,,,,,,,,,
+Part,Surgical instrument,,,45.00000000,,Table X,Platform additions,45.00000000,Platform,,,1,,,,,,,,,,,,

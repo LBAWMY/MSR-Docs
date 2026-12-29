@@ -19,7 +19,7 @@ docs.electronics.push(['DEN-XCR-E slider drive',`
 <div class="wire-tabs">${sliderRoutes.map(([label],i)=>`<button data-wire="${i}">${label}</button>`).join('')}</div>
 <div id="wire-info"></div>
 <p class="note"><strong>Keep power isolated.</strong> The diagrams show functional paths and schematic endpoints. Confirm the installed hardware, harness continuity and stop circuit before any powered check.</p>
-<div class="actions">${a('bom/MSR-COM-010','View BOM entry','btn')}${a('assembly/6','Mounting guide','btn')}</div>
+<div class="actions">${dl(stagePart[7],'Drive STEP · '+size(stagePart[8]),'btn primary')}${a('bom/MSR-COM-010','View BOM entry','btn')}${a('assembly/6','Mounting guide','btn')}</div>
 <h2>What to purchase</h2>
 <p>Order one complete DEN-XCR-E per Motorpack. The project identifies this drive as MSR-COM-010 (C10). It is supplied as a finished unit and is excluded from the three custom PCB assembly orders. Confirm the EtherCAT variant, full order code, hardware revision and mating connectors with the supplier.</p>
 <p>In the linear stage assembly, drive [5] mounts on bracket [4], ${a('cad/MSR-MEC-034','MSR-MEC-034')}. Check the mounting pattern, connector access and cable clearance against the actual drive and the ${denaliManual('dimensions','manufacturer’s dimension drawing')}.</p>
@@ -32,7 +32,7 @@ docs.electronics.push(['DEN-XCR-E slider drive',`
 <tr><td>P5</td><td>ENX 32 incremental encoder and SGUI020 absolute feedback. Confirm the absolute protocol and feedback selection.</td><td>W10–11</td></tr>
 <tr><td>P6</td><td>ECXFL32L slider motor. Phase assignment remains unverified.</td><td>W09</td></tr>
 </tbody></table></div>
-<p>${a('electronics/6','Power, network and limits')} · ${a('electronics/7','Indicators and instrument channels')} · ${dl(file('electronics/wiring/wiring-harness.pdf'),'Wiring routes · CSV','link')}</p>
+<p>${a('electronics/6','Power, network and limits')} · ${a('electronics/7','Indicators and instrument channels')} · ${dl(file('electronics/wiring/wiring-harness.pdf'),'Harness drawing','link')}</p>
 <p class="note"><strong>Stop circuit unresolved.</strong> The ${denaliManual('safe-torque-off-sto','Denali safety manual')} specifies two safe torque off (STO) inputs. The emergency stop must also cover Drivers A and B. W08 shows only the Denali path. The drawing leaves channel wiring, reset behavior and coverage of the four instrument axes unverified. It is insufficient for commissioning.</p>
 <div class="actions">${a('integration/2','Configure the drive in MotionLab 3 →','btn')}</div>
 <h2>Manufacturer resources</h2>

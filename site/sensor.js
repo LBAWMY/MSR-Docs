@@ -94,5 +94,5 @@ function mountSwitch(box){
  mountAssembly(box,'sensorChain','The 5 V supply is illustrative. The overview shows pads through the board. Open the underside to see pads 4 and 5. Dashed paths have an undocumented endpoint.')
  box.insertAdjacentHTML('afterend',`<p><strong>W16 · Power</strong> — The KIT3032S takes +5 V at pad 5. Pad 4 is GND. The harness does not identify the supply or show the return connection.</p>
  <p class="note"><strong>W17 · Verify before wiring.</strong> Output1 leaves top pad 2. The line stops at the P2 housing because the drawing calls the destination “IN2+”. P2-5 is digital IN2, already assigned to the negative limit by W13. P2-6 is analog AN2+. Do not substitute either pin. Confirm input allocation, signal levels and the return path with power isolated.</p>
- <p>${denaliManual('connectors-guide','Denali P2 pinout')} · ${dl(file('electronics/wiring/harness-schedule.csv'),'Harness schedule','link')}</p>`)
+ <p>${denaliManual('connectors-guide','Denali P2 pinout')} · ${dl(file('electronics/wiring/pad-nets.csv'),'PCB pad nets','link')} · ${dl(file('electronics/wiring/harness-schedule.csv'),'Harness schedule','link')}</p>`)
 }

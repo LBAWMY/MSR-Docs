@@ -112,7 +112,7 @@ function sliderOverlay(view,canvas,orient,redraw){
  return {project,clear,locate(){}}
 }
 function mountSlider(box){
- mountAssembly(box,'sliderChain','The schematic models show the integrated motor and encoder, the absolute encoder and the drive at different scales. Contact markers are illustrative. Verify the installed connectors and harness before wiring.')
+ mountAssembly(box,'sliderChain','The STEP models show the integrated motor and encoder, the absolute encoder and the drive at different scales. Contact markers are illustrative. Verify the installed connectors and harness before wiring.')
  box.insertAdjacentHTML('afterend',`<p><strong>W09 · Motor</strong> — P6 pins 1, 2 and 3 carry C, B and A. Pin 4 is PE. The drawing does not identify motor leads or the PE termination.</p>
  <p><strong>W10 · ENX 32 MILE</strong> — The two-channel encoder has no Z index. The catalog signal matches for A+ and A− are ENX 6 and 5 with P5 13 and 11. B+ and B− use ENX 8 and 7 with P5 9 and 7. ENX 2 is VCC and 3 is GND. Select +5 V or GND to see the available drive contacts. P5-2 is reserved for motor temperature return.</p>
  <p><strong>W11 · SGUI020</strong> — The protocol, ABS channel, pinout and supply are unconfirmed. Dashed lines identify the clock and data groups only. Do not connect both interfaces together.</p>

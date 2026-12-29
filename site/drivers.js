@@ -113,7 +113,7 @@ function driverOverlay(view,canvas,orient,redraw){
  return {project,clear,locate(){}}
 }
 function mountDrivers(box){
- box.insertAdjacentHTML('beforebegin','<p class="note"><strong>Pin locations only. Keep power disconnected.</strong> The harness identifies each cable, but the motor and encoder contact order is unverified. The design assigns W28 and W29 to connect B · U2 to MOTOR4 and its encoder. Trace both leads before assigning the physical axis.</p>')
+ box.insertAdjacentHTML('beforebegin','<p class="note"><strong>Pin locations only. Keep power disconnected.</strong> The harness identifies each cable, but the motor and encoder contact order is unverified. W28 and W29 connect B · U2 to MOTOR4 and its encoder.</p>')
  mountAssembly(box,'driverChain','Solid dots mark PCB pads and motor leads. Open circles mark unresolved connections. J2 is on top and J3 underneath. The motor assembly is repeated at reduced scale.')
  box.insertAdjacentHTML('afterend',`<h3>Check the harness before wiring</h3>
  <table><thead><tr><th>Driver</th><th>Motor</th><th>J2 drive</th><th>J3 feedback</th></tr></thead><tbody>

@@ -8,8 +8,9 @@ function inspectBoard(figure,name){
  <div class="switch"><button aria-label="Zoom out">−</button><button>Fit</button><button aria-label="Zoom in">+</button></div></div>
  <canvas aria-label="${name} board layout. Choose a component above to inspect pad nets."></canvas>
  <div class="pcbinfo" aria-live="polite"></div>
- <details><summary>About this view</summary>
- <p>3D packages are illustrative. The 2D outline, pad and routing records come from the project board layout. Verify against the installed revision.</p></details>`
+ <details><summary>About this view and opening the PCB file</summary>
+ <p>KiCad generated the 3D preview from the Altium project. Colors are illustrative. Confirm fitted parts against the BOM before assembly.</p>${name==='TMCT0120'?'<p>KiCad reported a small contour intersection on the bottom side during export. The two TMCM-1690 modules are visual reconstructions based on the <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/tmcm1690-coe-hardware-manual.pdf" target="_blank" rel="noopener noreferrer">Analog Devices hardware manual</a>. Each has 54 contacts aligned to the carrier footprint. Package positions and colors are approximate. The EEPROMs use simplified outlines. Both P1 headers are illustrative and unquoted. Use the original design for clearance and fabrication checks.</p>':''}<p>The 2D layout reads the board outline, outer tracks, pads, vias and silkscreen lines from the Altium design. The bottom view flips left to right. 2D colors and pad shapes are illustrative. Copper pours, inner layers, mask openings, text and component bodies are omitted.</p>
+ <p>${dl(file(name+'.zip'),'Download '+name+' ZIP','file')} Extract the project and open the .PcbDoc in Altium Designer or import it in KiCad PCB Editor. Check layer assignments against the original before relying on an import.</p></details>`
  const details=box.querySelector("details")
  figure.replaceWith(box,details)
  mountAssembly(box,name)
@@ -169,7 +170,7 @@ function mountAssembly(box,name,routeNote){
    const axis=MSR_BOARDS[name].edge.map(p=>p[j])
    return Number(((Math.max(...axis)-Math.min(...axis))*.0254).toFixed(2))
   })
-  box.insertAdjacentHTML('beforeend','<div class="outline-size"><strong>PCB outline · '+dimensions.join(' × ')+' mm</strong>'+dl(file(boardFiles.find(f=>f.includes('/'+name+'/'))),'Workbook','link')+'</div>')
+  box.insertAdjacentHTML('beforeend','<div class="outline-size"><strong>PCB outline · '+dimensions.join(' × ')+' mm</strong>'+dl(file(boardFiles.find(f=>f.includes('/'+name+'/'))),'Excel BOM','link')+'</div>')
  }
  if(commercial||routeNote)box.append(view)
  else box.append(modes,layout,view)
@@ -276,7 +277,7 @@ function mountAssembly(box,name,routeNote){
  async function load(){
   if(!window.pcbaMeshes[name])await new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src='assemblies/'+name+'.js?v=detail1'
+   script.src='assemblies/'+name+'.js'
    script.onload=resolve;script.onerror=reject
    document.head.append(script)
   })
@@ -304,7 +305,7 @@ function mountAssembly(box,name,routeNote){
   observer.observe(canvas)
   redraw()
  }
- load().catch(()=>{status.textContent=routeNote?'3D unavailable. See the harness schedule below.':commercial?'3D unavailable. See the interface register.':'3D unavailable in this browser. Select 2D layout to inspect pads and nets.'})
+ load().catch(()=>{status.textContent=routeNote?'3D unavailable. See the harness schedule below.':commercial?'3D unavailable. Open the drive STEP file from the slider drive guide.':'3D unavailable in this browser. Select 2D layout to inspect pads and nets.'})
 }
 
 // Read the six gold header tips from the same quantized mesh used by both renderers.

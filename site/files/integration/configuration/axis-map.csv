@@ -1,0 +1,6 @@
+﻿Axis key,Driver,Motor,Feedback,Motor label,Route IDs,Physical axis,Motor serial,Drive serial,Slave ID,Firmware,Parameter backup,Reviewer
+Stage,Denali,P6,P5,ECXFL32L,W09–W11,,,,,,,
+A/U1,TMCT A,J2_U1,J3_U1,MOTOR1,W22–W23,,,,,,,
+A/U2,TMCT A,J2_U2,J3_U2,MOTOR2,W24–W25,,,,,,,
+B/U1,TMCT B,J2_U1,J3_U1,MOTOR3,W26–W27,,,,,,,
+B/U2,TMCT B,J2_U2,J3_U2,MOTOR4,W28–W29,,,,,,,

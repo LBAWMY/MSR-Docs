@@ -6,7 +6,10 @@ const customBoards=[
 ]
 const boardFiles=customBoards.map(([id,f])=>'electronics/boards/'+id+'/bom/'+f)
 const supplierSlots='<h2>Manufacturer downloads</h2><p>Each package will include the approved parts list, fabrication and drill files, placement data, drawings and inspection criteria.</p>'+customBoards.map(([id])=>'<div class="board-row"><strong>'+id+' · PCBA package</strong><span>Awaiting approval</span></div>').join('')
-docs.electronics[1]=['Board parts lists','<p>Filter the parts list by board to see quantities for one Motorpack. The workbook includes all three boards.</p>'+customBoards.map(([id,f,desc])=>'<div class="board-row"><strong>'+id+'</strong>'+a('bom/'+id,desc+' →','link')+'</div>').join('')+dl('downloads/MSR-engineering.xlsx','Engineering workbook')+'<p>TMCT0120 has 245 placements and 243 quoted components per board. Resolve the difference before ordering.</p>']
+docs.electronics[1]=['Board BOM downloads',
+ '<p>Download the Excel parts list for each custom board. Quantities are per board. The board ZIP files retain the original workbooks.</p>'+
+ customBoards.map(([id,f,desc],i)=>'<div class="board-row"><div><strong>'+id+'</strong><small>'+desc+'</small></div>'+dl(file(boardFiles[i]),'Excel · '+f.split('.').pop().toUpperCase())+'</div>').join('')+
+ '<p class="note"><strong>For review only.</strong> The TMCF0120 quote lists 243 parts against 245 TMCT0120 placements. Confirm the revision, capacitor ratings, connectors and optional headers before ordering.</p><p>Purchase the '+a('electronics/slider','DEN-XCR-E slider drive')+' as a complete unit.</p>']
 docs.electronics[6][1]=docs.electronics[6][1].replace(/<p>.*?<\/p>/,'<p>Explore the connections in the harness drawing. Colors identify functions. The models use illustrative scales and routes. Check the table below for unresolved endpoints before wiring.</p><div id="routes"></div><h2>Harness schedule</h2>')
 docs.electronics[5][1]=docs.electronics[5][1].replace(/<p>.*?<\/p>/,'<p>Explore W01–W15 from the harness drawing. Blocks beside a board represent logical ports. Colors distinguish paths. Denali and TMCT0120 share a common scale. Other devices, cable routes and pin locations are illustrative.</p><div id="routes"></div><h2>Harness schedule</h2>')
 // Retain the source IDs. The instrument stop targets extend W08's scope.
@@ -50,7 +53,7 @@ function showRoutes(chapter6){
   const colors=views[i][5] || (key==='indicator'?['#df9410','#de333e','#129d60','#7750bc']:['#df9410','#2273d2'])
   body.innerHTML='<h3>'+title+'</h3><section class="pcb"></section><div class="route-key">'+legend.map((t,j)=>'<span style="border-color:'+colors[j]+'">'+t+'</span>').join('')+'</div>'
   if(key==='sensor')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/5','KIT3032S pad map and Denali input checks →')+'</p>')
-  if(key==='indicator')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/4','ALED00110 pin map')+' · '+dl(file(aledSheet),'Electronics summary · PDF','link')+'</p>')
+  if(key==='indicator')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/4','ALED00110 pin map')+' · '+dl(file(aledSheet),'Connection sheet · PDF','link')+'</p>')
   const mount={station:mountIOStation,light:mountLight,pedal:mountPedal,channel:mountDrivers,sensor:mountSwitch,indicator:mountIndicators,limits:mountLimits,stage:mountSlider}[key]
   if(mount){
    body.querySelector('.route-key').remove()
@@ -91,12 +94,12 @@ function showRoutes(chapter6){
 
 // ALED00110 connections use PCB pad numbers, independent of the cable viewing direction.
 const aledSheet='electronics/ALED00110-connections.pdf'
-
+printEditions.add(aledSheet)
 const aled=docs.electronics[3]
 aled[0]='ALED00110 RGB strip driver'
 aled[1]=aled[1].replace(/<p>.*?<\/p>/,`
  <p>The ALED00110 drives the RGB strip. Denali P2 supplies the red and green commands. Power enters on P1, and J1 connects to the strip.</p>
- <div class="actions">${dl(file(aledSheet),'Electronics summary · PDF','btn primary')}<button class="btn" id="led-route">View 3D wiring</button></div>
+ <div class="actions">${dl(file(aledSheet),'Connection sheet · PDF','btn primary')}<button class="btn" id="led-route">View 3D wiring</button></div>
  <p>Select <strong>P1</strong> or <strong>J1</strong> to look into the board socket. The wire-side view of the plug may be mirrored.</p>
 `).split('<h2>Trace the channel paths')[0]+`
  <p class="note"><a href="#electronics/6/light">Light control at the EK1100 station</a> is a separate wiring question. The harness shows no connection from an I/O terminal to P1. Do not apply the station’s output voltage to the RGB inputs without a verified circuit.</p>
@@ -134,7 +137,7 @@ kit[1]=kit[1].replace(/<p>.*?<\/p>/,`
  <tr><td>4</td><td>Bottom</td><td>GND</td><td>Return wire missing from drawing.</td></tr>
  <tr><td>5</td><td>Bottom</td><td>+5 V</td><td>W16 supply. Source unspecified.</td></tr>
  </tbody></table></div>
- <p>${a('electronics/6','Harness schedule')} · ${dl(file('electronics/wiring/pad-nets.csv'),'Wiring routes · CSV','link')}</p>
+ <p>${a('electronics/6','Harness schedule')} · ${dl(file('electronics/wiring/pad-nets.csv'),'PCB pad nets','link')}</p>
  <h2>Identify the fitted sensor</h2>`).split('<h2>Check against the harness')[0]
 function showSensorRoute(){
  modal(`<h2>${switchView[2]}</h2><section class="pcb"></section>`,true)

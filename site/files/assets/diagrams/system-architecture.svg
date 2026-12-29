@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="840" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 840" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Motorpack system architecture</title>
+	<desc>Control, feedback and power interfaces for one linear stage and four instrument axes. Stop coverage remains open.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="840"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-840)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="840" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="40" y="804" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1608) scale(1,-1)">MSR    /    SYSTEM ARCHITECTURE                                         MOTORPACK     •     ENGINEERING REVIEW</text>
+			<text x="40" y="757" style="font-weight: bold; font-family: Arial; font-size: 34px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,1514) scale(1,-1)">One linear stage and four instrument channels</text>
+			<text x="40" y="728" style="font-family: Arial; font-size: 17px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,1456) scale(1,-1)">The harness defines board order. The installed slave addresses and physical axis assignments still need confirmation.</text>
+			<rect x="20" y="334" width="1160" height="366" rx="14" ry="14" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(95%,97%,98%); fill-rule: evenodd;"/>
+			<text x="40" y="669" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(18%,39%,67%); stroke:none;" transform="translate(0,1338) scale(1,-1)">CONTROL AND FEEDBACK</text>
+			<text x="927.43408203125" y="669" style="font-weight: bold; font-family: Arial; font-size: 15px;fill: rgb(18%,39%,67%); stroke:none;" transform="translate(0,1338) scale(1,-1)">E02     EtherCAT     /     W05–W07</text>
+			<rect x="40" y="549" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="41" y="559" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<text x="56" y="619" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(18%,39%,67%); stroke:none;" transform="translate(0,1238) scale(1,-1)">Controller</text>
+			<text x="56" y="592" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,1184) scale(1,-1)">Beckhoff C6920-1150-0060</text>
+			<text x="56" y="570" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,1140) scale(1,-1)">TwinCAT 3   /   PC Ethernet</text>
+			<rect x="330" y="549" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="331" y="559" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<text x="346" y="619" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(18%,39%,67%); stroke:none;" transform="translate(0,1238) scale(1,-1)">Denali XCR-E</text>
+			<text x="346" y="592" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,1184) scale(1,-1)">Stage drive   /   COM-010</text>
+			<text x="346" y="570" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,1140) scale(1,-1)">P3 in    •    P4 out</text>
+			<rect x="620" y="549" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="621" y="559" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<text x="636" y="619" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(18%,39%,67%); stroke:none;" transform="translate(0,1238) scale(1,-1)">Driver A   /   TMCT0120</text>
+			<text x="636" y="592" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,1184) scale(1,-1)">First instrument board</text>
+			<text x="636" y="570" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,1140) scale(1,-1)">J4 in    •    J5 out</text>
+			<rect x="910" y="549" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="911" y="559" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<text x="926" y="619" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(18%,39%,67%); stroke:none;" transform="translate(0,1238) scale(1,-1)">Driver B   /   TMCT0120</text>
+			<text x="926" y="592" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,1184) scale(1,-1)">Second instrument board</text>
+			<text x="926" y="570" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,1140) scale(1,-1)">J4 in    •    J5 end of chain</text>
+			<path d="M 290,598 L 330,598 Z" style="stroke: rgb(18%,39%,67%); stroke-linecap: butt; stroke-width: 2.4;"/>
+			<polygon points="330 598, 320 593, 320 603" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<path d="M 580,598 L 620,598 Z" style="stroke: rgb(18%,39%,67%); stroke-linecap: butt; stroke-width: 2.4;"/>
+			<polygon points="620 598, 610 593, 610 603" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<path d="M 870,598 L 910,598 Z" style="stroke: rgb(18%,39%,67%); stroke-linecap: butt; stroke-width: 2.4;"/>
+			<polygon points="910 598, 900 593, 900 603" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,39%,67%); fill-rule: evenodd;"/>
+			<rect x="40" y="364" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="41" y="374" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(68%,31%,10%); fill-rule: evenodd;"/>
+			<text x="56" y="434" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(68%,31%,10%); stroke:none;" transform="translate(0,868) scale(1,-1)">Stop request</text>
+			<text x="56" y="407" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,814) scale(1,-1)">E-stop to Denali STO</text>
+			<text x="56" y="385" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,770) scale(1,-1)">Other axis coverage open</text>
+			<rect x="330" y="364" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="331" y="374" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="346" y="434" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,868) scale(1,-1)">Linear stage   /   A002</text>
+			<text x="346" y="407" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,814) scale(1,-1)">ECXFL32L and ball screw</text>
+			<text x="346" y="385" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,770) scale(1,-1)">ENX 32 and SGUI020</text>
+			<rect x="620" y="364" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="621" y="374" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="636" y="434" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,868) scale(1,-1)">Instrument   /   A003</text>
+			<text x="636" y="407" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,814) scale(1,-1)">A/U1 and A/U2   •   DCX16S</text>
+			<text x="636" y="385" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,770) scale(1,-1)">MOTOR1 and MOTOR2</text>
+			<rect x="910" y="364" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="911" y="374" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="926" y="434" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,868) scale(1,-1)">Instrument   /   A003</text>
+			<text x="926" y="407" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,814) scale(1,-1)">B/U1 and B/U2   •   DCX16S</text>
+			<text x="926" y="385" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,770) scale(1,-1)">MOTOR3 and MOTOR4 (verify)</text>
+			<path d="M 165,462 L 165,507 Z" style="stroke: rgb(68%,31%,10%); stroke-linecap: butt; stroke-width: 2.4; stroke-dasharray: 6, 4;"/>
+			<path d="M 165,507 L 350,507 Z" style="stroke: rgb(68%,31%,10%); stroke-linecap: butt; stroke-width: 2.4; stroke-dasharray: 6, 4;"/>
+			<path d="M 350,507 L 350,549 Z" style="stroke: rgb(68%,31%,10%); stroke-linecap: butt; stroke-width: 2.4; stroke-dasharray: 6, 4;"/>
+			<polygon points="350 549, 355 539, 345 539" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(68%,31%,10%); fill-rule: evenodd;"/>
+			<text x="180" y="517" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(68%,31%,10%); stroke:none;" transform="translate(0,1034) scale(1,-1)">E03   /   W08</text>
+			<path d="M 433,549 L 433,462 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 2.4;"/>
+			<polygon points="433 462, 428 472, 438 472" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="433 549, 438 539, 428 539" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="447" y="502" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1004) scale(1,-1)">E04   W09–11</text>
+			<path d="M 723,549 L 723,462 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 2.4;"/>
+			<polygon points="723 462, 718 472, 728 472" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="723 549, 728 539, 718 539" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="737" y="502" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1004) scale(1,-1)">E08   W22–25</text>
+			<path d="M 1013,549 L 1013,462 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 2.4;"/>
+			<polygon points="1013 462, 1008 472, 1018 472" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="1013 549, 1018 539, 1008 539" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="1027" y="502" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1004) scale(1,-1)">E08   W26–29</text>
+			<text x="40" y="299" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,598) scale(1,-1)">SENSORS AND INDICATORS</text>
+			<text x="892.35107421875" y="299" style="font-family: Arial; font-size: 15px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,598) scale(1,-1)">Each channel lists its controller endpoint</text>
+			<rect x="40" y="182" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="41" y="192" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="56" y="252" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,504) scale(1,-1)">E05   /   Limits</text>
+			<text x="56" y="225" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,450) scale(1,-1)">Pogo 1 and 2 to Denali P2</text>
+			<text x="56" y="203" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,406) scale(1,-1)">IN1 and IN2   •   W12–13</text>
+			<rect x="330" y="182" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="331" y="192" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="346" y="252" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,504) scale(1,-1)">E05   /   KIT3032S</text>
+			<text x="346" y="225" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,450) scale(1,-1)">Output1 to Denali IN2+</text>
+			<text x="346" y="203" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,406) scale(1,-1)">Resolve IN2 overlap   •   W17</text>
+			<rect x="620" y="182" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="621" y="192" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="636" y="252" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,504) scale(1,-1)">E06   /   Seating</text>
+			<text x="636" y="225" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,450) scale(1,-1)">Pogo 3 and 4 to Driver A</text>
+			<text x="636" y="203" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,406) scale(1,-1)">Pads unresolved   •   W14–15</text>
+			<rect x="910" y="182" width="250" height="98" rx="8" ry="8" style="stroke: rgb(76%,83%,87%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="911" y="192" width="4" height="78" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="926" y="252" style="font-weight: bold; font-family: Arial; font-size: 18px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,504) scale(1,-1)">E07   /   ALED00110</text>
+			<text x="926" y="225" style="font-family: Arial; font-size: 14px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,450) scale(1,-1)">Denali OUT1 and OUT2 to RGB</text>
+			<text x="926" y="203" style="font-family: Arial; font-size: 14px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,406) scale(1,-1)">Blue open   •   W18–19, W21</text>
+			<rect x="40" y="64" width="1120" height="90" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1.3; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="58" y="123" style="font-weight: bold; font-family: Arial; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">E01    /    DC power</text>
+			<text x="262" y="123" style="font-family: Arial; font-size: 16px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">24 V     XT30U-M branches to Denali and A. A feeds B. The LED driver has a 24 V feed.</text>
+			<text x="58" y="89" style="font-weight: bold; font-family: Arial; font-size: 14px;fill: rgb(73%,86%,89%); stroke:none;" transform="translate(0,178) scale(1,-1)">W01–04, W16, W20</text>
+			<text x="262" y="89" style="font-family: Arial; font-size: 16px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,178) scale(1,-1)">5 V       KIT3032S supply source, protective devices and return paths remain open.</text>
+			<text x="40" y="28" style="font-family: Arial; font-size: 15px;fill: rgb(30%,41%,48%); stroke:none;" transform="translate(0,56) scale(1,-1)">Blue arrows show network order. Teal arrows pair motors and feedback. The dashed path shows incomplete stop coverage.</text>
+		</g>
+	</g>
+</svg>

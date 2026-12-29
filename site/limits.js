@@ -66,7 +66,7 @@ function limitOverlay(view,canvas,orient,redraw){
  return {project,clear,locate(){}}
 }
 function mountLimits(box){
- mountAssembly(box,'limitChain','The schematic models show four contact pairs. The pair order and pin lengths shown for each wire are illustrative. Each line starts between the pins because the harness does not identify the individual signal and return contacts.')
+ mountAssembly(box,'limitChain','The STEP models show four contact pairs. The pair order and pin lengths shown for each wire are illustrative. Each line starts between the pins because the harness does not identify the individual signal and return contacts.')
  box.insertAdjacentHTML('afterend',`<p><strong>W12 and W13 · Travel limits</strong> — Pogo 1 goes to P2-3 (IN1) and Pogo 2 to P2-5 (IN2). Verify contact polarity and returns. W17 calls the photoelectric input “IN2+”. Resolve that conflict before wiring. P2-6 is analog AN2+. ${denaliManual('connectors-guide','Denali P2 pinout')}</p>
  <p class="note"><strong>W14 and W15 · Seat detection</strong> — The dashed lines locate IO1_U1 and IO2_U1 on module U1/U1, pads 34 and 33. These are PCB references. The harness attachment points are unknown. The exposed IO0, IO1 and IO2 pads carry different nets. Verify the physical connections and returns before applying power.</p>
  <p>${a('electronics/3','Inspect Driver A')} · ${dl(file('electronics/wiring/harness-schedule.csv'),'Harness schedule','link')}</p>`)

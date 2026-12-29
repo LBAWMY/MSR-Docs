@@ -1,7 +1,31 @@
 function downloads(){
- const links=(rows)=>rows.map(([n,t])=>dl('downloads/'+n,t,'file')).join('')
- layout('Downloads','Engineering review edition. The PDFs summarize the full online guides. Native CAD files, board projects, firmware and prices are excluded.',dl('downloads/MSR-guides.zip','PDF summaries · ZIP','btn primary'),
- '<h2>Guide summaries</h2><div class="filegrid">'+links([['assembly.pdf','Assembly'],['electronics.pdf','Electronics'],['integration.pdf','Integration']])+'</div><h2>Engineering records</h2><div class="filegrid">'+links([['MSR-engineering.xlsx','Workbook · XLSX'],...['parts','axes','routes','interfaces','verification'].map(n=>[n+'.csv',nice(n)+' · CSV'])])+'</div>')
+ const groups=[
+  ['PDF guides',Object.values(guideLabels).join(' · '),file('MSR-guides.zip'),
+   [...printEditions]],
+  ['Excel BOMs','Master, mechanical, electronics and three board workbooks','guides/yellow/MSR-Excel-BOMs.zip',
+   ['bom/master-bom.xlsx',...files.filter(n=>n.endsWith('-bom.xlsx')&&!n.startsWith('bom/')),...boardFiles,'bom/master-bom.csv']],
+  ['STEP models','72 mechanical parts and assemblies',file('MSR-STEP.zip'),
+   ['mechanical/bom/cad-reconciliation.csv']],
+  ['PCB projects','TMCT0120, ALED00110 and KIT3032S Altium sources',file('MSR-PCB-projects.zip'),
+   customBoards.map(([id])=>id+'.zip')]
+ ]
+ const names={'master-bom.csv':'USD cost comparison','register-index.csv':'DEN-XCR-E register index','pad-nets.csv':'PCB pad nets','ALED00110-connections.pdf':'ALED00110 connections'}
+ const link=n=>{
+  const [section]=n.split('/')
+  if(printEditions.has(n))return dl(file(n),guideLabels[section],'file')
+  const base=n.split('/').pop()
+  const title=names[base]||nice(base.replace(/(\.en)?\.[^.]+$/,'')).replace(/\bBom\b/,'BOM').replace(/^Cad /,'CAD ')
+  return dl(file(n),title+' · '+base.split('.').pop().toUpperCase(),'file')
+ }
+ const more=(id,items)=>'<div class="filegrid">'+(id===2?a('cad','Browse individual STEP models →','file'):'')+items.map(link).join('')+'</div>'
+ const used=new Set(groups.flatMap(g=>g[3]))
+ const records=[aledSheet,...files.filter(n=>!used.has(n))]
+ const sections=groups.map(([title,desc,zip,items],i)=>
+  '<div class="bundle"><details><summary><strong>'+title+'</strong><span>'+desc+'</span></summary>'+more(i,items)+'</details>'+
+  '<a class="btn primary" download href="'+zip+'" aria-label="Download '+title+' ZIP">'+icon('download')+' ZIP</a></div>').join('')
+ layout('Downloads','Download a ZIP or expand a section to choose individual files.','',
+  '<div class="bundles">'+sections+'<details class="records"><summary>Wiring, interfaces and verification</summary>'+more(-1,records)+'</details></div>'+
+  '<p class="fine">For engineering review only. PCB projects exclude firmware and are pending manufacturing approval.</p>')
 }
 function route(){
  detail.close();find.close();$('.menu').setAttribute('aria-expanded','false')
@@ -18,7 +42,7 @@ function route(){
  document.title=(k==='home'?'Modular Surgical Research Platform':labels[k])+' | MSR Docs'
  window.scrollTo(0,0)
 }
-const entries=Object.keys(labels).map(k=>[k,guideLabels[k]||labels[k],'Documentation',k==='bom'?'bill of materials BOM':''])
+const entries=Object.keys(labels).map(k=>[k,guideLabels[k]||labels[k],'Documentation',k==='bom'?'bill of materials BOM pricing':''])
 for(const [k,chapters] of Object.entries(docs))chapters.forEach(([name,body],i)=>entries.push([chapterRoute(k,i+1),name,labels[k]+' · '+(i+1),body.replace(/<[^>]+>/g,' ')]))
 entries.push(
  ['electronics/6/station','EK1100 I/O station · Foot pedal and light control','Electronics · 6','Beckhoff digital input voltage output TwinCAT'],
@@ -31,7 +55,7 @@ entries.push(
 )
 for(const r of cad)entries.push(['cad/'+r[0],nice(r[1]),'CAD · '+r[0],r[6]])
 for(const r of bom)entries.push(['bom/'+r[0],r[1],'BOM · '+r[0],r[12]+' '+r[11]])
-
+externalParts.forEach(([name],i)=>entries.push(['bom/platform-'+i,name,'BOM · Complete platform','Table X']))
 function results(){
  const q=norm($('#find input').value),list=entries.filter(r=>norm(r[1]+r[2]+r[3]).includes(q)).sort((a,b)=>Number(norm(b[1]+b[2]).includes(q))-Number(norm(a[1]+a[2]).includes(q)))
  $('#results').innerHTML=list.slice(0,q?60:7).map(([url,name,sub])=>a(url,esc(name)+'<small>'+esc(sub)+'</small>')).join('')||'<p>No results. Try a component ID or board name.</p>'

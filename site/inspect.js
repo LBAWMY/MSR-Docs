@@ -99,7 +99,7 @@ function inspectModel(id){
  const script=document.createElement('script')
  const clean=()=>{disposed=true;observer?.disconnect();cancelAnimationFrame(animation);renderer?.dispose();script.remove();if(window.MSRpreview===load)delete window.MSRpreview}
  detail.addEventListener('close',clean,{once:true})
- function fail(){msg.textContent='Preview unavailable. Try reloading this page.'}
+ function fail(){msg.textContent='Preview unavailable. Open the STEP download in a CAD application.'}
  async function load(key,base64){
   if(key!==id||disposed)return
   try{
@@ -144,5 +144,5 @@ function inspectModel(id){
   }catch(error){fail();console.warn(error)}
  }
  window.MSRpreview=load
- script.onerror=fail;script.src='models/'+id+'.js?v=detail1';document.head.appendChild(script)
+ script.onerror=fail;script.src='models/'+id+'.js';document.head.appendChild(script)
 }
