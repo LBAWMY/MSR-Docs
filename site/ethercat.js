@@ -142,7 +142,7 @@ function chainOverlay(view,canvas,orient,redraw,name){
  const signals=stop?['STO A','STO return','STO B','ENABLE']:power?['+24 V','GND']:['TX+','TX−','RX+','RX−'],inks=stop?['#bf3037','#475665','#085db3','#803dac']:power?['#c72828','#243c59']:['#195ea8','#0098bb','#b25314','#833fb7']
  const labels=power?['Supply','XT30U-M','XT30U-M','P1','XT30U-M','A · J1','A · J6','B · J1']:['Lower RJ45','P3','P4','A · J4','A · J5','B · J4']
  const views=stop?['All devices','Denali · P3 / P4','Driver A · J4 / J5','Driver B · J4 / J5']:power?['All devices','W01 · Supply','W02 · P1','W03 · A J1','W04 · A J6 → B J1']:['All devices','C6920 → EK1100','RJ45 → P3','P4 → A J4','A J5 → B J4']
- const frames=stop?[[0,0,0,170],[36,17,6,33],[-37,-20,1,54],[41,-20,1,54]]:power?[[0,0,0,170],[-39,19,5,48],[-5,9,4,94],[-44,-8,3,56],[0,-18,1,82]]:[[0,0,0,180],[44,39,-7,88],[1,17,5,92],[-48,-2,4,57],[0,-17,1,80]]
+ const frames=stop?[[0,0,0,170],[36,17,6,33],[-37,-20,1,54],[41,-20,1,54]]:power?[[0,0,0,170],[-39,19,5,48],[-5,9,4,94],[-44,-8,3,56],[0,-18,1,82]]:[[0,0,0,180],[44,39,-7,88],[-6,25,0,97],[-48,-2,4,57],[0,-17,1,80]]
  if(power)tools.classList.add('power-controls')
  tools.innerHTML='<div class="wire-tabs">'+views.map(t=>'<button>'+t+'</button>').join('')+'</div><div class="ether-lines">'+signals.map((t,i)=>'<button style="--wire:'+inks[i]+'">'+t+'</button>').join('')+'</div><div class="chain-read" aria-live="polite"></div>'
  canvas.before(tools,stage)
@@ -187,7 +187,7 @@ function chainOverlay(view,canvas,orient,redraw,name){
    return [scale*d*65534/400,dx*d,dy*d]
   }
   if(cable<0){
-   for(const [x,y,t] of [[-39,power?70:59,power?'24 V DC':'Denali'],[power?39:29,power?63:70,power?'Denali':'EK1100'],[-39,-71,'Driver A'],[39,-71,'Driver B']])tag([x,y,0],t,0,y>0?-12:12,'#253947')
+   for(const [x,y,t] of [[-39,power?70:59,power?'24 V DC':'Denali'],[power?39:29,power?63:53,power?'Denali':'EK1100'],[-39,-71,'Driver A'],[39,-71,'Driver B']])tag([x,y,0],t,0,y>0?-12:12,'#253947')
   }
   if(bus && cable<=0){
    const a=ends[6][0],b=ends[7][0]
@@ -235,7 +235,7 @@ function chainOverlay(view,canvas,orient,redraw,name){
      tag(ends[k][signal<0?0:signal],labels[k]+suffix,ox,oy,signal<0?'#14574c':inks[signal])
      continue
     }
-    const [ox,oy]=[[49,30],[35,-23],[-35,-22],[-28,28],[2,28],[26,28]][k]
+    const [ox,oy]=[[W<500&&cable<0?10:49,30],[35,-23],[-35,-22],[-28,28],[2,28],[26,28]][k]
     const num=k===0?[1,2,3,6][signal]:signal+4
     tag(ends[k][signal<0?1:signal],labels[k]+(signal<0?'':'-'+num),ox,oy,signal<0?'#14574c':inks[signal])
    }

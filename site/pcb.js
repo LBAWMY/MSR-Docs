@@ -277,7 +277,7 @@ function mountAssembly(box,name,routeNote){
  async function load(){
   if(!window.pcbaMeshes[name])await new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src='assemblies/'+name+'.js'+(['chain','pedalChain','stationChain','lightChain'].includes(name)?'?v=ekstep':'')
+   script.src='assemblies/'+name+'.js'+(name==='chain'?'?v=beckscale':['pedalChain','stationChain','lightChain'].includes(name)?'?v=ekstep':'')
    script.onload=resolve;script.onerror=reject
    document.head.append(script)
   })
