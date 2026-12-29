@@ -102,7 +102,7 @@ function stationOverlay(kind,view,canvas,orient,redraw){
 }
 function mountPedal(box){
  box.insertAdjacentHTML('beforebegin','<p class="note"><strong>Schematic only. Do not wire from this view.</strong> The pedal sends a digital 0/1 signal to the input terminal beside the EK1100. The project does not identify the terminal model, channel or pedal pinout.</p>')
- mountAssembly(box,'pedalChain','The EK1100 housing is reconstructed. The pedal and input terminal are generic models. Open circles indicate unknown connections, not physical pin positions.')
+ mountAssembly(box,'pedalChain','The EK1100 uses Beckhoff’s STEP model. The pedal and input terminal are generic models. Open circles indicate unknown connections, not physical pin positions.')
  box.insertAdjacentHTML('afterend',`<h3>What needs to be confirmed</h3>
  <div class="scroll"><table><thead><tr><th>Location</th><th>Details needed for a pin map</th></tr></thead><tbody>
  <tr><td>Foot pedal</td><td>Model, electrical output type, voltage, connector orientation and pin functions.</td></tr>
@@ -115,7 +115,7 @@ function mountPedal(box){
 
 function mountLight(box){
  box.insertAdjacentHTML('beforebegin','<p class="note"><strong>Control signal only.</strong> The terminal model, voltage range and light connector are unknown. Keep the output disabled. The dashed paths identify functions to check, not wiring instructions.</p>')
- mountAssembly(box,'lightChain','The EK1100 is reconstructed. The output terminal and light are generic. Open circles mark unknown contacts. The light’s power supply is omitted.')
+ mountAssembly(box,'lightChain','The EK1100 uses Beckhoff’s STEP model. The output terminal and light are generic. Open circles mark unknown contacts. The light’s power supply is omitted.')
  box.insertAdjacentHTML('afterend',`<h3>Confirm the control interface</h3>
  <div class="scroll"><table><thead><tr><th>Path</th><th>Beckhoff station</th><th>Light controller</th></tr></thead><tbody>
  <tr><td>Control voltage</td><td>Identify the terminal model, channel, output contact and range.</td><td>Verify the control input pin, accepted range and polarity.</td></tr>
@@ -163,7 +163,7 @@ function drawStation(ends,mode,W,canvasHeight,xy,tag,route,open){
 }
 function mountIOStation(box){
  box.insertAdjacentHTML('beforebegin','<p>The pedal feeds the digital input. TwinCAT commands the light through the voltage output. Both terminals communicate with the EK1100 over the blue E-bus path.</p>')
- mountAssembly(box,'stationChain','Schematic only. The EK1100 is reconstructed. Both terminals, their order, the pedal and the light are illustrative. Open circles indicate unverified contacts. The light supply is omitted.')
+ mountAssembly(box,'stationChain','Schematic only. The EK1100 uses Beckhoff’s STEP model. Both terminals, their order, the pedal and the light are illustrative. Open circles indicate unverified contacts. The light supply is omitted.')
  box.insertAdjacentHTML('afterend',`<p class="note"><strong>Before wiring</strong> · Confirm both terminal models, channels and connector pinouts. Check the pedal’s pressed state and the light’s control voltage and reference. Keep the output disabled until verified.</p>
  <p>${a('electronics/6/pedal','Foot pedal details')} · ${a('electronics/6/light','Light control details')} · ${a('integration/3','TwinCAT setup')}</p>`)
 }

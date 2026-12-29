@@ -191,7 +191,7 @@ function chainOverlay(view,canvas,orient,redraw,name){
   }
   if(bus && cable<=0){
    const a=ends[6][0],b=ends[7][0]
-   const path='M'+xy(a)+' C'+xy([51,49,14])+' '+xy([45,44,14])+' '+xy(b)
+   const path='M'+xy(a)+' C'+xy([51,49,14])+' '+xy([b[0],b[1],20])+' '+xy(b)
    paths+='<path d="'+path+'" fill="none" stroke="white" stroke-width="5"/><path d="'+path+'" fill="none" stroke="#117561" stroke-width="3"/>'
    for(const p of [a,b]){
     const [x,y]=xy(p)
@@ -212,6 +212,7 @@ function chainOverlay(view,canvas,orient,redraw,name){
     const bend=1.55*(i-1.5)**2
     let c=j===1?[a[0]+bend,-5,27]:[a[0],up,a[2]+4]
     let e=j===1?[b[0]+bend,-7,6]:[b[0],up,b[2]+4]
+    if(bus&&j===0)c=[a[0],a[1]-3,20]
     if(power){
      const y=j===1?-4-4*i:-10-4*i
      c=[a[0],j===0?22:j===2?-8:y,a[2]+5]
