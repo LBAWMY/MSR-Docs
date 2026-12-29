@@ -1,6 +1,6 @@
 function downloads(){
  const links=(rows)=>rows.map(([n,t])=>dl('downloads/'+n,t,'file')).join('')
- layout('Downloads','Engineering review edition. The PDFs summarize the full online guides. Commercial geometry, native board projects, firmware and prices are excluded.',dl('downloads/MSR-guides.zip','PDF summaries · ZIP','btn primary'),
+ layout('Downloads','Engineering review edition. The PDFs summarize the full online guides. Native CAD files, board projects, firmware and prices are excluded.',dl('downloads/MSR-guides.zip','PDF summaries · ZIP','btn primary'),
  '<h2>Guide summaries</h2><div class="filegrid">'+links([['assembly.pdf','Assembly'],['electronics.pdf','Electronics'],['integration.pdf','Integration']])+'</div><h2>Engineering records</h2><div class="filegrid">'+links([['MSR-engineering.xlsx','Workbook · XLSX'],...['parts','axes','routes','interfaces','verification'].map(n=>[n+'.csv',nice(n)+' · CSV'])])+'</div>')
 }
 function route(){

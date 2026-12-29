@@ -29,7 +29,7 @@ function viewer(){
  let current=0,ex=0,origin=null
  const el=$('.viewer'),im=el.querySelector('img')
  function paint(){
- im.src='media/white/'+ex+'-'+current+'.webp';im.alt=(ex?'Exploded':'Assembled')+' Motorpack schematic'+(ex?' with the DEN-XCR-E slider drive and two populated instrument drivers':' with loose C09 leads omitted');im.title=im.alt;el.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===ex))}
+ im.src='media/white/'+ex+'-'+current+'.webp?v=detail1';im.alt=(ex?'Exploded':'Assembled')+' Motorpack CAD view'+(ex?' with the DEN-XCR-E slider drive and two populated instrument drivers':' with loose C09 leads omitted');im.title=im.alt;el.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===ex))}
  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ex=+b.dataset.mode;paint()})
  im.onpointerdown=e=>{origin=[e.clientX,current];im.setPointerCapture(e.pointerId)}
  im.onpointermove=e=>{if(origin){let next=(origin[1]+Math.round((e.clientX-origin[0])/12)%32+32)%32;if(next!==current){current=next;paint()}}}
@@ -44,10 +44,10 @@ function home(){
  main.innerHTML=`<section class="hero"><div class="wrap heroIn"><div class="intro"><div class="eyebrow"><i></i>Hardware documentation · Review</div>
  <h1>Modular Surgical<br>Research Platform</h1><p>Explore the MSR Motorpack, its linear stage and four instrument channels through interactive previews and assembly guides.</p>
  <div class="actions">${a('assembly',icon('book')+'Start assembly','btn primary')}${a('cad',icon('cube')+'Browse CAD','btn')}</div></div>
- <div class="viewer"><div class="grid"></div><img draggable="false" tabindex="0" aria-label="Motorpack. Drag or use left and right keys to rotate."><div class="tools"><div class="switch"><button data-mode="1">Exploded</button><button data-mode="0">Assembled</button></div><button class="reset" title="Reset angle" aria-label="Reset angle">${icon('rotate')}</button><button class="full" title="Enlarge view" aria-label="Enlarge view">${icon('full')}</button></div><span class="hint">${icon('drag')}Schematic · Drag to rotate</span></div></div></section>
- <div class="wrap home"><div class="heading"><h2>Explore the documentation</h2></div><div class="cards">${cards.map(([k,t,p])=>a(k,`<div class="art"><img src="media/${k}.webp" alt=""></div><h3>${t}</h3><p>${p}</p>`,'card')).join('')}</div>
+ <div class="viewer"><div class="grid"></div><img draggable="false" tabindex="0" aria-label="Motorpack. Drag or use left and right keys to rotate."><div class="tools"><div class="switch"><button data-mode="1">Exploded</button><button data-mode="0">Assembled</button></div><button class="reset" title="Reset angle" aria-label="Reset angle">${icon('rotate')}</button><button class="full" title="Enlarge view" aria-label="Enlarge view">${icon('full')}</button></div><span class="hint">${icon('drag')}Drag to rotate</span></div></div></section>
+ <div class="wrap home"><div class="heading"><h2>Explore the documentation</h2></div><div class="cards">${cards.map(([k,t,p])=>a(k,`<div class="art"><img src="media/${k}.webp?v=detail1" alt=""></div><h3>${t}</h3><p>${p}</p>`,'card')).join('')}</div>
  <div class="band"><div>${icon('sheet')}<h2>Parts list</h2><p>Search design quantities, component specifications and open checks.</p></div>${a('bom','View parts list','btn primary')}</div>
- <div class="scope"><h2>Before you build</h2><p>This research design is under engineering review. The 3D views include simplified replacements for commercial parts. The assembled preview omits the loose ${a('assembly/4','C09 motor leads')}. Their installed route is unverified. Hardware tests, calibration and safety validation remain open. Review the ${a('integration/3','verification requirements')} before fabrication or commissioning. <a href="https://github.com/LBAWMY/MSR-Docs/blob/main/LICENSE">Repository license</a>.</p></div></div>`
+ <div class="scope"><h2>Before you build</h2><p>This research design is under engineering review. The assembled preview omits the loose ${a('assembly/4','C09 motor leads')}. Their installed route is unverified. Hardware tests, calibration and safety validation remain open. Review the ${a('integration/3','verification requirements')} before fabrication or commissioning. <a href="https://github.com/LBAWMY/MSR-Docs/blob/main/LICENSE">Repository license</a>.</p></div></div>`
  viewer()
 }
 function boardDialog(name){
@@ -65,15 +65,16 @@ function guide(k,num){
  if(k==='integration'&&idx===0)inspectBoard($('#uart-board'),'TMCT0120')
  if(k==='assembly'){
   const figure=$('article .figure')
-  if(figure?.classList.contains('parts-grid')){
+  const grid=$('article .parts-grid')
+  if(grid){
    const refs=all('.key li').flatMap(li=>[...li.textContent.matchAll(/\b([AMC])(\d\d)\b/g)].map(m=>[li.textContent.split('.')[0],m[0],'MSR-'+({A:'ASM',M:'MEC',C:'COM'})[m[1]]+'-0'+m[2]]))
-   figure.innerHTML=refs.map(([n,label,id])=>'<button data-part="'+id+'"><img src="media/'+id+'.webp" alt="'+id+'"><b>'+esc(n)+' · '+label+'</b></button>').join('')
-   figure.querySelectorAll('button').forEach(btn=>btn.onclick=()=>record(btn.dataset.part,true))
+   grid.innerHTML=refs.map(([n,label,id])=>'<button data-part="'+id+'"><img src="media/'+id+'.webp?v=detail1" alt="'+id+'"><b>'+esc(n)+' · '+label+'</b></button>').join('')
+   grid.querySelectorAll('button').forEach(btn=>btn.onclick=()=>record(btn.dataset.part,true))
   }
   const board={3:['KIT3032S','Optical sensor · 8'],4:['ALED00110','LED driver · 5 · reference only'],6:['TMCT0120','Instrument drivers · 3']}[idx+1]
   if(board){
    const [name,label]=board
-   if(!figure.classList.contains('parts-grid'))figure.querySelector('img').alt+=' with populated '+name+' board'+(idx===5?'s and the DEN-XCR-E slider drive':'')
+   figure.querySelector('img').alt+=' with populated '+name+' board'+(idx===5?'s and the DEN-XCR-E slider drive':'')
    const row=document.createElement('div')
    row.className='inspect-board'
    row.innerHTML='<span>'+label+'</span><button class="link">'+icon('rotate')+' Rotate '+name+' in 3D</button>'
@@ -93,9 +94,9 @@ function guide(k,num){
   $('article h1').insertAdjacentHTML('afterend',a('electronics/slider','DEN-XCR-E slider drive guide →','link'))
  }
  if(k==='electronics'&&idx===0){
-  $('article p').outerHTML=`<section class="driver-panel"><button class="figure" aria-label="Rotate the TMCT0120 assembly in 3D"><img src="media/board.webp" alt="Assembled TMCT0120 with two populated TMCM-1690 modules"><span>${icon("rotate")} Rotate in 3D</span></button><div><small>Instrument drive · TMCT0120</small><h2>Two boards, four channels</h2><p>Each driver controls two instrument motors. Both boards are custom PCB assemblies.</p>${a('electronics/3','Board assembly guide →','link')}</div></section>
+  $('article p').outerHTML=`<section class="driver-panel"><button class="figure" aria-label="Rotate the TMCT0120 assembly in 3D"><img src="media/board.webp?v=detail1" alt="Assembled TMCT0120 with two populated TMCM-1690 modules"><span>${icon("rotate")} Rotate in 3D</span></button><div><small>Instrument drive · TMCT0120</small><h2>Two boards, four channels</h2><p>Each driver controls two instrument motors. Both boards are custom PCB assemblies.</p>${a('electronics/3','Board assembly guide →','link')}</div></section>
   <small>The two TMCM-1690 modules are visual reconstructions. Confirm the fitted revision against the board markings.</small>
-  <section class="driver-panel"><button class="figure denali" aria-label="Rotate the DEN-XCR-E slider drive in 3D"><img src="media/denali.webp" alt="DEN-XCR-E servo drive with connectors and mounting plate"><span>${icon('rotate')} Rotate in 3D</span></button><div><small>Commercial servo drive · DEN-XCR-E</small><h2>One drive for the slider</h2><p>The Denali XCR controls the linear axis over EtherCAT. Purchase one complete drive per Motorpack.</p>${a('electronics/slider','Slider drive guide →','link')}</div></section>
+  <section class="driver-panel"><button class="figure denali" aria-label="Rotate the DEN-XCR-E slider drive in 3D"><img src="media/denali.webp?v=detail1" alt="DEN-XCR-E servo drive with connectors and mounting plate"><span>${icon('rotate')} Rotate in 3D</span></button><div><small>Commercial servo drive · DEN-XCR-E</small><h2>One drive for the slider</h2><p>The Denali XCR controls the linear axis over EtherCAT. Purchase one complete drive per Motorpack.</p>${a('electronics/slider','Slider drive guide →','link')}</div></section>
   <h2>Can a supplier assemble the custom boards?</h2><p>Yes. A printed circuit board assembly (PCBA) supplier can fabricate and populate the boards once the components and manufacturing files are ready. If you already have populated boards, verify their revision and inspection records before integration.</p>
   ${supplierSlots}<p class="note"><strong>Pending review.</strong> The current package is not ready for a production order. Each driver model has 245 placements against 243 reported components. Resolve the connector and capacitor discrepancies and approve the fabrication outputs first.</p>
   <div class="actions">${a('electronics/2','Board parts lists','btn')}${dl('downloads/MSR-engineering.xlsx','Engineering workbook','btn')}</div><h2>Boards for one Motorpack</h2>`
@@ -119,7 +120,7 @@ function layout(t,p,tools,body){main.innerHTML=`<section class="wrap library"><d
 const choice=(id,items,label)=>`<select id="${id}" aria-label="${label}">${items.map(i=>'<option>'+esc(i)+'</option>').join('')}</select>`
 
 function library(k,q=''){
- layout(labels[k],'Rotate and zoom all 72 previews. Commercial, unresolved and assembly models are schematic. Do not use them for dimensions or fabrication.','',
+ layout(labels[k],'Rotate and zoom all 72 previews. Do not use them for dimensions or fabrication.','',
  `<div class="filters"><label>${icon('search')}<input id="term" type="search" aria-label="Filter library" placeholder="Search by name or ID" value="${esc(q)}"></label>${choice('group',['All groups',...new Set(cad.map(r=>r[6]))],'Group')}<span id="count"></span></div>
  <div class="scroll catalog"><table><thead><tr><th>Model · 3D preview</th><th>Group</th><th>Preview type</th></tr></thead><tbody></tbody></table></div><p class="fine">Preview meshes are simplified for display. Assembly counts include nested components.</p>`)
  function update(){

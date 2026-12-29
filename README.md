@@ -8,7 +8,7 @@ Open `site/index.html` locally or serve the site directory. Local assets support
 
 ## Preview scope
 
-The CAD library distinguishes project meshes from illustrative models. The six assemblies, fourteen commercial items and ten unresolved items use simplified geometry. The assembly guide uses numbered part previews. Board bodies and package shapes are illustrative. The project layout retains board dimensions, layers, pads, net names, reference designators and placement information. Driver and wiring diagrams are functional examples. The setup cards summarize workflows.
+The CAD library includes 72 interactive mesh previews. The illustrated assembly guide links to individual parts and populated boards. The TMCT0120 preview includes reconstructed TMCM-1690 modules and simplified EEPROMs. The project layout retains board dimensions, layers, pads, net names, reference designators and placement information. Driver and wiring diagrams are functional examples. The setup cards summarize workflows.
 
 The three PDFs are condensed guides. The technical workbook and CSV records exclude costs. Some source references point to full internal guides. Native hardware sources, third-party model libraries, vendor screenshots, firmware and configuration files are excluded. Product identifiers describe interfaces. No vendor endorsement is implied.
 

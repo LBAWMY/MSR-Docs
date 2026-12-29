@@ -15,11 +15,14 @@ for p in sorted(root.rglob('*')):
  paths[name]=hashlib.sha256(p.read_bytes()).hexdigest()
 html=(root/'index.html').read_text()
 for n in re.findall('(?:src|href)="([^"#]+)"',html):
- check(n in paths,'Missing asset '+n)
+ check(n.split('?')[0] in paths,'Missing asset '+n)
 for k in range(2):
  for i in range(32):check('media/white/%d-%d.webp'%(k,i) in paths,'Missing rotation frame')
 data=json.loads((root/'data.js').read_text().split('=',1)[1].strip().rstrip(';'))
 check(len(data['cad'])==72 and len(data['bom'])==138,'Unexpected design inventory')
+for i in range(1,12):
+ name='media/guide/%02d.webp'%i
+ check(name in paths and name in data['docs']['assembly'][i-1][1],'Missing assembly figure '+name)
 for r in data['cad']:
  key=r[0]
  check('media/'+key+'.webp' in paths,'Missing thumbnail')

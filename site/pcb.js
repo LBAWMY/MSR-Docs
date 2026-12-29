@@ -276,7 +276,7 @@ function mountAssembly(box,name,routeNote){
  async function load(){
   if(!window.pcbaMeshes[name])await new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src='assemblies/'+name+'.js'
+   script.src='assemblies/'+name+'.js?v=detail1'
    script.onload=resolve;script.onerror=reject
    document.head.append(script)
   })
@@ -295,7 +295,8 @@ function mountAssembly(box,name,routeNote){
   span=hi.map((v,j)=>v-lo[j])
   overlay?.locate(pts,colors)
   renderer=gpu(canvas,pts,rgb)||software(canvas,pts,rgb)
-  status.textContent=routeNote||'Schematic 3D model · Verify geometry and connector orientation independently.'
+  status.textContent=routeNote|| (commercial?'MSR-COM-010 · Commercial drive · Preview from the supplied STEP model':name==='TMCT0120'?'239 imported models · 2 reconstructed TMCM-1690 modules · 2 simplified EEPROMs · 2 optional headers':
+   (name==='ALED00110'?'11':'4')+' component models imported from the PCB design.')
   observer=new ResizeObserver(()=>{
    if(!box.isConnected){observer.disconnect();renderer.dispose()}
    else redraw()

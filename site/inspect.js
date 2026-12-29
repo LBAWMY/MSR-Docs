@@ -144,5 +144,5 @@ function inspectModel(id){
   }catch(error){fail();console.warn(error)}
  }
  window.MSRpreview=load
- script.onerror=fail;script.src='models/'+id+'.js';document.head.appendChild(script)
+ script.onerror=fail;script.src='models/'+id+'.js?v=detail1';document.head.appendChild(script)
 }
