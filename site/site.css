@@ -263,3 +263,8 @@ td:has(.preview-item){cursor:pointer}
  #routes>.wiring-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  #routes>.wiring-tabs button:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+.art .drive-art{position:relative;display:block;height:87%;aspect-ratio:1.61;max-width:96%}
+.drive-art img{position:absolute;padding:0;object-fit:contain}
+.drive-art img:first-child{width:82%;height:83%;left:18%;top:3%}
+.drive-art img:last-child{width:35%;height:98%;left:0;bottom:0;filter:drop-shadow(2px 5px 4px #131a2438)}

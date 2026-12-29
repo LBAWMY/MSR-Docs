@@ -81,8 +81,11 @@ function showRoutes(chapter6){
   if(key==='bus'){
    body.querySelector('.route-key').remove()
    const box=body.querySelector('.pcb')
-   box.insertAdjacentHTML('beforebegin','<p>Follow the colored data lines from the lower RJ45. The C6920 feeds the upper RJ45. <strong>P4 → A J4 (W06) and A J5 → B J4 (W07) show proposed pin pairings.</strong> Verify both cables before use.</p>')
-   mountAssembly(box,'chain','Illustrative routing through housings · TMCT0120 PCB pads and approximate Denali socket positions. EK1100 housing and contacts reconstructed. The EK1100 is scaled separately. Safety, enable and shield wiring are excluded.')
+   box.insertAdjacentHTML('beforebegin','<p>The green link runs from the C6920 to the upper EK1100 socket. Select the first link to inspect it. The lower socket feeds Denali P3. <strong>P4 → A J4 (W06) and A J5 → B J4 (W07) show proposed pin pairings.</strong> Verify both cables before use.</p>')
+   mountAssembly(box,'chain','Illustrative routing through housings · TMCT0120 PCB pads and approximate Denali socket positions. C6920 and EK1100 are reconstructed at separate scales. The controller endpoint represents the Ethernet port pair. Safety, enable and shield wiring are excluded.')
+   box.insertAdjacentHTML('afterend',`<details class="drive-ref"><summary>Beckhoff 3D models · GLB</summary>
+   <p>These MSR models illustrate the <a href="https://download.beckhoff.com/download/document/ipc/industrial-pc/C6920_en.pdf">C6920 controller</a> and <a href="https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/ek-ec1xxx-bk1xx0-ethercat-coupler/ek1100.html">EK1100 coupler</a>. The BOM lists C6920-1150-0060. The exact fitted options, mounting holes and port positions are unverified. Use manufacturer drawings for mechanical design.</p>
+   <div class="actions">${dl('media/C6920-preview.glb','C6920 · GLB')}${dl('media/EK1100-preview.glb','EK1100 · GLB')}</div></details>`)
    cableExplorer(body)
   }
   if(key==='bus')body.insertAdjacentHTML('beforeend',stationIO+stationWiring+'<p>'+a('integration/3','Map the station channels in TwinCAT →')+'</p>')

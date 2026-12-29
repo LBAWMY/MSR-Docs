@@ -1,5 +1,5 @@
 """Validate only local assets. Deliberate inventory refresh requires --refresh."""
-import sys,hashlib,re,zipfile,gzip,base64,json,csv
+import struct,sys,hashlib,re,zipfile,gzip,base64,json,csv
 from pathlib import Path
 root=Path(sys.argv[1])
 def check(ok,message):
@@ -11,8 +11,17 @@ for p in sorted(root.rglob('*')):
  if not p.is_file():continue
  name=p.relative_to(root).as_posix()
  check(not any(i.startswith('.') for i in Path(name).parts),'Hidden path')
- check(p.suffix in ('.html','.js','.svg','.css','.webp','.stp','.png','.xlsx','.pdf','.csv','.zip'),'Unexpected file type '+name)
+ check(p.suffix in ('.html','.js','.svg','.css','.webp','.stp','.glb','.png','.xlsx','.pdf','.csv','.zip'),'Unexpected file type '+name)
  paths[name]=hashlib.sha256(p.read_bytes()).hexdigest()
+for model in ('C6920','EK1100'):
+ b=(root/'media'/(model+'-preview.glb')).read_bytes()
+ magic,version,length,n,kind=struct.unpack_from('<4sIIII',b)
+ check((magic,version,length,kind)==(b'glTF',2,len(b),0x4E4F534A),'Invalid GLB header')
+ g=json.loads(b[20:20+n])
+ check(g['buffers']==[{'byteLength':len(b)-28-n}],'Bad GLB buffer')
+ check(len(g['accessors'])==3 and len({a['count'] for a in g['accessors']})==1,'Check preview mesh')
+ check(g['accessors'][0]['count']%3==0 and g['accessors'][0]['count']>0,'Missing triangles')
+ check(all(v['byteOffset']+v['byteLength']<=len(b)-28-n for v in g['bufferViews']),'Mesh exceeds buffer')
 html=(root/'index.html').read_text()
 for n in re.findall('(?:src|href)="([^"#]+)"',html):
  check(n.split('?')[0] in paths,'Missing asset '+n)

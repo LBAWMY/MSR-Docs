@@ -135,14 +135,14 @@ function cableExplorer(host){
 
 // Project the same model-space endpoints as the assembly, including through housings.
 function chainOverlay(view,canvas,orient,redraw,name){
- const power=name==='powerChain',stop=name==='stopChain'
+ const power=name==='powerChain',stop=name==='stopChain',bus=name==='chain'
  const stage=document.createElement('div'),tools=document.createElement('div')
  stage.className='uart-stage chain-stage'
  tools.className='chain-controls'
  const signals=stop?['STO A','STO return','STO B','ENABLE']:power?['+24 V','GND']:['TX+','TX−','RX+','RX−'],inks=stop?['#bf3037','#475665','#085db3','#803dac']:power?['#c72828','#243c59']:['#195ea8','#0098bb','#b25314','#833fb7']
  const labels=power?['Supply','XT30U-M','XT30U-M','P1','XT30U-M','A · J1','A · J6','B · J1']:['Lower RJ45','P3','P4','A · J4','A · J5','B · J4']
- const views=stop?['All devices','Denali · P3 / P4','Driver A · J4 / J5','Driver B · J4 / J5']:power?['All devices','W01 · Supply','W02 · P1','W03 · A J1','W04 · A J6 → B J1']:['All devices','RJ45 → P3','P4 → A J4','A J5 → B J4']
- const frames=stop?[[0,0,0,170],[36,17,6,33],[-37,-20,1,54],[41,-20,1,54]]:power?[[0,0,0,170],[-39,19,5,48],[-5,9,4,94],[-44,-8,3,56],[0,-18,1,82]]:[[0,0,0,165],[1,17,5,92],[-48,-2,4,57],[0,-17,1,80]]
+ const views=stop?['All devices','Denali · P3 / P4','Driver A · J4 / J5','Driver B · J4 / J5']:power?['All devices','W01 · Supply','W02 · P1','W03 · A J1','W04 · A J6 → B J1']:['All devices','C6920 → EK1100','RJ45 → P3','P4 → A J4','A J5 → B J4']
+ const frames=stop?[[0,0,0,170],[36,17,6,33],[-37,-20,1,54],[41,-20,1,54]]:power?[[0,0,0,170],[-39,19,5,48],[-5,9,4,94],[-44,-8,3,56],[0,-18,1,82]]:[[0,0,0,180],[44,39,-7,88],[1,17,5,92],[-48,-2,4,57],[0,-17,1,80]]
  if(power)tools.classList.add('power-controls')
  tools.innerHTML='<div class="wire-tabs">'+views.map(t=>'<button>'+t+'</button>').join('')+'</div><div class="ether-lines">'+signals.map((t,i)=>'<button style="--wire:'+inks[i]+'">'+t+'</button>').join('')+'</div><div class="chain-read" aria-live="polite"></div>'
  canvas.before(tools,stage)
@@ -153,10 +153,15 @@ function chainOverlay(view,canvas,orient,redraw,name){
  function update(){
   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===cable+1))
   buttons.forEach((t,i)=>t.setAttribute('aria-pressed',i===signal))
+  const inlet=bus&&cable===0
+  for(const b of buttons)b.disabled=inlet
+  tools.children[1].hidden=inlet
+  tools.children[1].style.display=inlet?'none':''
   const n=signal+4
   if(stop)tools.lastChild.textContent=signal<0?'Dashed lines mark functions under review. The safety circuit is unspecified.':signal===3?'Each board has one ENABLE net on J4 and J5, pins 1 and 3. No safety function is established.':signals[signal]+' · P3-'+(signal+1)+' and P4-'+(signal+1)+' are linked inside the Denali.'
   else if(power)tools.lastChild.textContent=signal<0?'Select +24 V or GND to trace the supply and return.':signals[signal]+' · P1-'+(signal+1)+' · A J1-'+(signal+1)+' · A J6-'+(signal+1)+' → B J1-'+(signal+1)
-  else tools.lastChild.textContent=signal<0?'Select a signal to trace its pins across all three links.': 'RJ45 '+[1,2,3,6][signal]+' → P3-'+n+'   ·   P4-'+n+' → A J4-'+n+'   ·   A J5-'+n+' → B J4-'+n
+  else if(inlet)tools.lastChild.textContent='The EtherCAT adapter feeds the upper EK1100 socket. Confirm the assigned C6920 port in TwinCAT.'
+  else tools.lastChild.textContent=signal<0?'Select a signal to trace the three downstream links.': 'RJ45 '+[1,2,3,6][signal]+' → P3-'+n+'   ·   P4-'+n+' → A J4-'+n+'   ·   A J5-'+n+' → B J4-'+n
   redraw()
  }
  tabs.forEach((t,i)=>t.onclick=()=>{const prev=signal;orient(0,0);signal=stop&&i>0?-1:prev;cable=i-1;update()})
@@ -182,11 +187,25 @@ function chainOverlay(view,canvas,orient,redraw,name){
    return [scale*d*65534/400,dx*d,dy*d]
   }
   if(cable<0){
-   for(const [x,y,t] of [[-39,power?70:59,power?'24 V DC':'Denali'],[39,power?63:70,power?'Denali':'EK1100'],[-39,-71,'Driver A'],[39,-71,'Driver B']])tag([x,y,0],t,0,y>0?-12:12,'#253947')
+   for(const [x,y,t] of [[-39,power?70:59,power?'24 V DC':'Denali'],[power?39:29,power?63:70,power?'Denali':'EK1100'],[-39,-71,'Driver A'],[39,-71,'Driver B']])tag([x,y,0],t,0,y>0?-12:12,'#253947')
+  }
+  if(bus && cable<=0){
+   const a=ends[6][0],b=ends[7][0]
+   const path='M'+xy(a)+' C'+xy([51,49,14])+' '+xy([45,44,14])+' '+xy(b)
+   paths+='<path d="'+path+'" fill="none" stroke="white" stroke-width="5"/><path d="'+path+'" fill="none" stroke="#117561" stroke-width="3"/>'
+   for(const p of [a,b]){
+    const [x,y]=xy(p)
+    dots+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#117561" stroke="white"/>'
+   }
+   if(cable<0)tag([63,70,0],'C6920',0,-12,'#253947')
+   else{
+    tag(a,'C6920 · Adapter',-12,-51,'#14574c')
+    tag(b,'EK1100 · Upper RJ45',20,-51,'#14574c')
+   }
   }
   if(power&&cable<0)tag(ends[8][0],'B · J6 · End',19,31,'#58636c')
-  for(let j=0;j<views.length-1;j++){
-   if(cable>=0&&j!==cable)continue
+  for(let j=0;j<views.length-(bus?2:1);j++){
+   if(cable>=0&&j+(bus?1:0)!==cable)continue
    for(const i of signals.map((_,i)=>i).sort((a,b)=>Number(a===signal)-Number(b===signal))){
     const a=ends[2*j][i],b=ends[2*j+1][i],color=inks[i],active=i===signal
     const up=j===0? -3+3*i : -3-3*i

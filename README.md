@@ -16,6 +16,8 @@ The distribution copies omit local paths and identifying metadata. STEP geometry
 
 B/U2 identifies MOTOR4 on W28 and W29. Physical cable verification remains open. The E-stop circuit and photoelectric input allocation are unresolved. Keep motion disabled.
 
+The EtherCAT view includes two downloadable GLB models. These are original visual reconstructions based on the [C6920 manual](https://download.beckhoff.com/download/document/ipc/industrial-pc/C6920_en.pdf) and [EK1100 specifications](https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/ek-ec1xxx-bk1xx0-ethercat-coupler/ek1100.html). The controller link ends at the port pair because the installed adapter assignment is unverified. Confirm mechanical dimensions and connections on the fitted hardware.
+
 ## Maintenance
 
 Run `python3 tools/check.py site` from the repository root. The site.sha256 file locks the reviewed paths and bytes. Review all additions and changes before updating it with `python3 tools/check.py site --refresh`. Inspect the resulting diff and commit the receipt with the site. The Pages workflow validates pushes and pull requests. Deployment requires the main branch and the explicit MSR_PAGES_ENABLED repository variable. Set it to `true` to deploy after validation.
