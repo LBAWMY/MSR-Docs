@@ -39,7 +39,7 @@ function indicatorOverlay(view,canvas,orient,redraw){
  function project(m,size,w,h,d,zoom){
   const {p1,p2,j1,strip,source}=window.indicatorContacts
   const W=w/d,H=h/d
-  const [cx,cy,cz,span]=[[0,0,0,169],[-35,4,5,59],[-34,-20,2,58],[44,-4,0,61]][mode]
+  const [cx,cy,cz,span]=[[0,0,0,169],[-31,4,5,63],[-31,-20,2,64],[42,-4,0,64]][mode]
   const scale=mode?Math.min(W,H)*zoom/span:Math.min(size*400/65534,W*zoom/span,H*zoom/154)
   const X=(x,y,z)=>scale*(x*m[0]+y*m[3]+z*m[6]),Y=(x,y,z)=>-scale*(x*m[1]+y*m[4]+z*m[7])
   const dx=-X(cx,cy,cz),dy=-Y(cx,cy,cz)
@@ -104,7 +104,7 @@ function indicatorOverlay(view,canvas,orient,redraw){
  return {project,clear,locate(){}}
 }
 function mountIndicators(box){
- mountAssembly(box,'indicatorChain','The supply and RGB strip are schematic. Strip contacts are arranged by signal for comparison. Verify the physical order before wiring.')
+ mountAssembly(box,'indicatorChain','ALED00110 and Denali share one scale. The supply and RGB strip are schematic. Strip contacts are arranged by signal for comparison. Verify the physical order before wiring.')
  box.insertAdjacentHTML('afterend',`<p><strong>W18 and W19 · Commands</strong> — Denali P2-7 (OUT1) feeds P1-1 (RLED). P2-9 (OUT2) feeds P1-2 (GLED). The drawing gives no command source for P1-3 (BLED).</p>
  <p><strong>W20 · Power</strong> — The 24 V supply feeds P1-5. The return from P1-4 (GND) is missing from the drawing.</p>
  <p><strong>W21 · Strip</strong> — J1-1 supplies +24 V. J1-2 is blue, J1-3 green and J1-4 red. The strip pin order is unknown.</p>

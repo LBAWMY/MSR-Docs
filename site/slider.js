@@ -6,7 +6,7 @@ function sliderPin(ref,n){
  const h=z+(rows===1?0:n%2?-1645:1645)
  // Approximate mating faces measured on the quantized commercial mesh.
  const x=ref==='P6'?28719:31910
- return [-55+.00170*(.60*x-.80*h),.00170*y,.00170*(.80*x+.60*h)-11]
+ return [-55+(49.8/65530)*(.60*x-.80*h),(49.8/65530)*y,(49.8/65530)*(.80*x+.60*h)-11]
 }
 function sliderOverlay(view,canvas,orient,redraw){
  const stage=document.createElement('div'),tools=document.createElement('div')
@@ -56,7 +56,7 @@ function sliderOverlay(view,canvas,orient,redraw){
  function clear(){mode=0;focus=-1;update()}
  function project(m,size,w,h,d,zoom){
   const W=w/d,H=h/d
-  const [cx,cy,cz,span]=[[-11,0,0,194],[-19,-25,24,65],[-11,-9,16,65],[2,23,16,80]][mode]
+  const [cx,cy,cz,span]=[[-11,0,0,194],[-24,-22,5,75],[-22,-13,5,70],[-3,19,5,112]][mode]
   const scale=mode?Math.min(W,H)*zoom/span:Math.min(size*240/65534,W*zoom/span,H*zoom/137)
   const X=(x,y,z)=>scale*(x*m[0]+y*m[3]+z*m[6]),Y=(x,y,z)=>-scale*(x*m[1]+y*m[4]+z*m[7])
   const dx=-X(cx,cy,cz),dy=-Y(cx,cy,cz)
@@ -73,16 +73,16 @@ function sliderOverlay(view,canvas,orient,redraw){
    const path='M'+xy(a)+' C'+xy(b)+' '+xy(c)+' '+xy(d)
    lines+='<g fill="none"><path d="'+path+'" stroke="white" stroke-width="4"/><path d="'+path+'" stroke="'+color+'" stroke-width="'+(focus<0?2.4:3.4)+'" '+(dash?'stroke-dasharray="6 4"':'')+'/></g>'
   }
-  const motor=[-2,-40,0],enx=[-1,-25,0],abs=[21,39,7]
+  const motor=[-2,-40,0],enx=[-1,-25,0],abs=[29.38,36.38,3.33]
   if(!mode){
-   tag([-55,30,18],'Denali',0,-20)
+   tag([-55,14,8],'Denali',0,-20)
    tag([52,-35,12],'ECXFL32L',0,-78)
-   tag([38,54,4],'SGUI020',0,-18)
+   tag([38,44,4],'SGUI020',0,-18)
    tag(sliderPin('P6',1),'P6',-28,22)
    tag(sliderPin('P5',19),'P5',-28,-22)
    tag(enx,'ENX 32',42,-35)
    tag(motor,'Phase order ?',-47,38)
-   tag(abs,'Pinout ?',-12,-31)
+   tag(abs,'Pinout ?',-44,29)
   }
   const list=focus>=0?[focus]:mode?groups[mode]:[0,1,2,4,5,6,7,10,11,12,13]
   for(const i of list){
@@ -105,14 +105,14 @@ function sliderOverlay(view,canvas,orient,redraw){
   }
   if(mode===1&&focus!==3)tag(motor,'Lead order ?',0,29)
   if(mode===2&&focus<0)tag(enx,'ENX 32',30,35)
-  if(mode===3)tag(abs,'SGUI020 · ?',18,-30)
+  if(mode===3)tag(abs,'SGUI020 · ?',-40,-56)
   svg.innerHTML=lines+dots+tags
   return [scale*d*65534/240,dx*d,dy*d]
  }
  return {project,clear,locate(){}}
 }
 function mountSlider(box){
- mountAssembly(box,'sliderChain','The STEP models show the integrated motor and encoder, the absolute encoder and the drive at different scales. Contact markers are illustrative. Verify the installed connectors and harness before wiring.')
+ mountAssembly(box,'sliderChain','The STEP models show the integrated motor and encoder, the absolute encoder and the drive at the same scale. Contact markers are illustrative. Verify the installed connectors and harness before wiring.')
  box.insertAdjacentHTML('afterend',`<p><strong>W09 · Motor</strong> — P6 pins 1, 2 and 3 carry C, B and A. Pin 4 is PE. The drawing does not identify motor leads or the PE termination.</p>
  <p><strong>W10 · ENX 32 MILE</strong> — The two-channel encoder has no Z index. The catalog signal matches for A+ and A− are ENX 6 and 5 with P5 13 and 11. B+ and B− use ENX 8 and 7 with P5 9 and 7. ENX 2 is VCC and 3 is GND. Select +5 V or GND to see the available drive contacts. P5-2 is reserved for motor temperature return.</p>
  <p><strong>W11 · SGUI020</strong> — The protocol, ABS channel, pinout and supply are unconfirmed. Dashed lines identify the clock and data groups only. Do not connect both interfaces together.</p>

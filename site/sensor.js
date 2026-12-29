@@ -35,7 +35,7 @@ function switchOverlay(view,canvas,orient,redraw){
  function project(m,size,w,h,d,zoom){
   const {pads,pins,source,socket}=window.sensorContacts
   const W=w/d,H=h/d
-  const [cx,cy,cz,span]=[[0,0,0,164],[-26,26,-17,44],[-26,26,-20,43],[18,-12,12,39]][mode]
+  const [cx,cy,cz,span]=[[0,0,0,164],[-36,38,0,26],[-36,38,0,26],[18,-12,12,39]][mode]
   const scale=mode?Math.min(W,H)*zoom/span:Math.min(size*400/65534,W*zoom/span,H*zoom/169)
   const X=(x,y,z)=>scale*(x*m[0]+y*m[3]+z*m[6]),Y=(x,y,z)=>-scale*(x*m[1]+y*m[4]+z*m[7])
   const dx=-X(cx,cy,cz),dy=-Y(cx,cy,cz)
@@ -57,7 +57,7 @@ function switchOverlay(view,canvas,orient,redraw){
    mark(a,colors[i]);mark(e,colors[i],i!==0)
   }
   if(!mode){
-   tag([-36,69,0],'KIT3032S',0,-11)
+   tag([-36,56,0],'KIT3032S',0,-40)
    tag([40,64,0],'5 V supply',0,-16)
    tag([26,-73,0],'Denali',0,10)
   }
@@ -76,7 +76,7 @@ function switchOverlay(view,canvas,orient,redraw){
   }
   if(mode!==2&&(focus<0||focus===2)){
    trace(2,pads[2],[-26,-12,-14],[-7,-9,19],socket)
-   if(mode!==3)tag(pads[2],'2 · Output1',mode?50:0,mode?-36:-59,colors[2])
+   if(mode!==3)tag(pads[2],'2 · Output1',mode?50:0,mode?-36:-52,colors[2])
    if(mode!==1)tag(socket,'P2 · Pin ?',-40,mode?-39:24,colors[2])
   }
   if(mode===3){
@@ -91,7 +91,7 @@ function switchOverlay(view,canvas,orient,redraw){
  return {project,clear,locate(){}}
 }
 function mountSwitch(box){
- mountAssembly(box,'sensorChain','The 5 V supply is illustrative. The overview shows pads through the board. Open the underside to see pads 4 and 5. Dashed paths have an undocumented endpoint.')
+ mountAssembly(box,'sensorChain','KIT3032S and Denali share one scale. The 5 V supply is illustrative. The overview shows pads through the board. Open the underside to see pads 4 and 5. Dashed paths have an undocumented endpoint.')
  box.insertAdjacentHTML('afterend',`<p><strong>W16 · Power</strong> — The KIT3032S takes +5 V at pad 5. Pad 4 is GND. The harness does not identify the supply or show the return connection.</p>
  <p class="note"><strong>W17 · Verify before wiring.</strong> Output1 leaves top pad 2. The line stops at the P2 housing because the drawing calls the destination “IN2+”. P2-5 is digital IN2, already assigned to the negative limit by W13. P2-6 is analog AN2+. Do not substitute either pin. Confirm input allocation, signal levels and the return path with power isolated.</p>
  <p>${denaliManual('connectors-guide','Denali P2 pinout')} · ${dl(file('electronics/wiring/pad-nets.csv'),'PCB pad nets','link')} · ${dl(file('electronics/wiring/harness-schedule.csv'),'Harness schedule','link')}</p>`)

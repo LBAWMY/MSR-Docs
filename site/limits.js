@@ -57,7 +57,7 @@ function limitOverlay(view,canvas,orient,redraw){
    const [x,y]=xy(b),[u,v]=xy(a)
    paths+='<g fill="none" opacity="'+(active?1:.28)+'"><path d="'+path+'" stroke="white" stroke-width="5"/><path d="'+path+'" stroke="'+color+'" stroke-width="'+(focus===i?4:2.8)+'" '+(seat?'stroke-dasharray="6 5"':'')+'/><circle cx="'+u+'" cy="'+v+'" r="3" fill="white" stroke="'+color+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(mode?5:Math.min(3.6,scale*.69))+'" fill="'+color+'" stroke="white"/></g>'
    if(!active)continue
-   if(!mode)tag([a[0],60,0],'Pogo '+(i+1),0,-12,color)
+   if(!mode)tag([a[0],48,0],'Pogo '+(i+1),0,-12,color)
    tag(b,W<480&&!mode?(seat?'U1 · '+(36-i):'P2-'+(3+i*2)):routes[i][3],side*(mode?65:W<480?30:49),mode?45:29,color)
   }
   svg.innerHTML=paths+tags
