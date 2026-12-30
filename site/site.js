@@ -72,7 +72,9 @@ function guide(k,num){
   if(plate)figure.querySelector('img').src='media/guide/'+plate+'.webp'
   if(idx===6){
    figure.setAttribute('aria-label','Enlarge instrument drive and spring detail')
-   figure.innerHTML='<span class="drive-plate">'+figure.innerHTML+'<img src="media/guide/spring-detail.svg?v=four8" alt="8. Four conical compression springs. Insert one into each nut and slider pair [4]."></span>'
+   const image=figure.querySelector('img')
+   image.src='media/guide/drive-axial.png'
+   image.alt='Four conical compression springs [8], each aligned between a spline shaft [3] and its nut and slider pair [4].'
   }
   const board={3:['KIT3032S','Optical sensor · 8'],4:['ALED00110','LED driver · 5 · reference only'],6:['TMCT0120','Instrument drivers · 3']}[idx+1]
   if(board){
