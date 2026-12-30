@@ -31,7 +31,7 @@ function routeViews(chapter6){
  ['Foot pedal','pedal','Foot pedal → Beckhoff digital input → EK1100',[]],
  ['Light control','light','EK1100 → Voltage output terminal → Light control input',[]],
  ['EtherCAT','bus','C6920 → EK1100 → Denali → Driver A → Driver B',['C6920 → upper RJ45','Lower RJ45 → Denali P3','W06 · P4 → A J4','W07 · A J5 → B J4'],'The EK1100 station handles the foot pedal input and light-control output. W05 in the original drawing omits the station.',['#2273d2','#df9711','#00916b','#7d4ec0']],
- ['Stop','stop','Emergency stop · All five axes',['W08 · Denali STO in drawing','Required · Driver A and Driver B'],'Dashed lines show stop coverage only. The original drawing omits both instrument-board paths. Their interfaces and the complete stop circuit remain unverified.',['#d43a36','#7d4ec0']],
+ ['Emergency stop','stop','Emergency stop · All five axes',['W08 · Denali STO in drawing','Required · Driver A and Driver B'],'Dashed lines show stop coverage only. The original drawing omits both instrument-board paths. Their interfaces and the complete stop circuit remain unverified.',['#d43a36','#7d4ec0']],
  ['Slider','stage','Linear stage · Motor and two feedback paths',['W09 · P6 → ECXFL32L','W10 · ENX 32 → P5','W11 · SGUI020 → P5'],'Motor and sensors are schematic. Confirm phase assignment, feedback selection and absolute encoder protocol.',['#df9410','#2273d2','#7d4ec0']],
  ['Limits & seat','limits','Pogo contacts · Denali P2 and Driver A U1',['W12 · Positive limit','W13 · Negative limit','W14 · Seat 1','W15 · Seat 2'],'Contact polarity and the IN2 / IN2+ distinction remain open. Seat harness attachment points are unknown.',['#00916b','#7d4ec0','#df9410','#2273d2']],
  switchView
@@ -40,59 +40,53 @@ function routeViews(chapter6){
   ['Drivers A + B','channel','J2 motor outputs and J3 encoder inputs',[]]
  ]
 }
+function wiringView(chapter6){
+ const views=routeViews(chapter6),key=location.hash.split('/')[2]
+ return views.find(view=>view[1]===key)||views[0]
+}
 function showRoutes(chapter6){
- const views=routeViews(chapter6)
- const root=$('#routes')
- root.innerHTML='<div class="switch">'+views.map(([label])=>'<button>'+label+'</button>').join('')+'</div><div></div>'
- root.firstElementChild.classList.add('route-tabs')
- if(chapter6)root.firstElementChild.classList.add('wiring-tabs')
- const buttons=[...root.querySelectorAll('button')],body=root.lastElementChild
- buttons.forEach((b,i)=>b.onclick=()=>{
-  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
-  const [,key,title,legend,note]=views[i]
-  const colors=views[i][5] || (key==='indicator'?['#df9410','#de333e','#129d60','#7750bc']:['#df9410','#2273d2'])
-  body.innerHTML='<h3>'+title+'</h3><section class="pcb"></section><div class="route-key">'+legend.map((t,j)=>'<span style="border-color:'+colors[j]+'">'+t+'</span>').join('')+'</div>'
-  if(key==='sensor')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/5','KIT3032S pad map and Denali input checks →')+'</p>')
-  if(key==='indicator')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/4','ALED00110 pin map')+' · '+dl(file(aledSheet),'Connection sheet · PDF','link')+'</p>')
-  const mount={station:mountIOStation,light:mountLight,pedal:mountPedal,channel:mountDrivers,sensor:mountSwitch,indicator:mountIndicators,limits:mountLimits,stage:mountSlider}[key]
-  if(mount){
-   body.querySelector('.route-key').remove()
-   mount(body.querySelector('.pcb'))
-  }
-  if(key==='stop'){
-   body.querySelector('.route-key').remove()
-   const box=body.querySelector('.pcb')
-   box.insertAdjacentHTML('beforebegin','<p class="note"><strong>Pin locations only. Do not wire from this view.</strong> W08 shows a stop request to Denali STO. It specifies neither the switch contacts nor a safety circuit for the two driver boards. Never connect the Denali STO channels directly to ENABLE.</p>')
-   mountAssembly(box,'stopChain','The switch is schematic. The colored paths stop at the gap because the safety circuit is missing. Select a device to inspect its pins. Denali socket positions are approximate.')
-   body.insertAdjacentHTML('beforeend',`<h3>What the pins do</h3>
-   <p><strong>Denali P3 and P4</strong> · Pin 1 is STO A, pin 2 is the isolated STO return and pin 3 is STO B. Matching pins are linked internally. W08 does not identify which socket is used. ${denaliManual('connectors-guide','Connector guide')} · ${denaliManual('safe-torque-off-sto','Safety manual')}</p>
-   <p><strong>Driver A and Driver B</strong> · On each board J4 and J5 pins 1 and 3 share a single ENABLE net. Pin 2 is GND. The board data provides no evidence that ENABLE implements safety-rated torque removal. ${a('electronics/3','Inspect the PCB pads')}</p>
-   <p>Keep power isolated until the stop circuit covering all five axes has been designed, documented and validated. ${dl(file('electronics/wiring/harness-schedule.csv'),'W08 harness schedule','link')}</p>`)
-  }
-  if(key==='supply'){
-   body.querySelector('.route-key').remove()
-   const box=body.querySelector('.pcb')
-   box.insertAdjacentHTML('beforebegin','<p>The 24 V supply branches at the XT30U-M to Denali P1 and Driver A J1. Driver A J6 feeds Driver B J1. Driver B J6 has no onward cable.</p>')
-   mountAssembly(box,'powerChain','Denali (49.8 × 26.5 mm) and TMCT0120 (65 × 55 mm) share one scale. Supply and XT30U-M are schematic. Their terminal positions do not specify polarity. Lines show PCB pads and approximate Denali contacts through the housings.')
-   body.insertAdjacentHTML('beforeend',`<p class="note"><strong>Before powering up</strong> · With power disconnected, verify the actual connector polarity and continuity. Confirm supply protection and the current rating of the J6 pass-through. The harness schedule leaves these open.</p>
-   <p><strong>Denali P1</strong> · Pin 1 is +V_BUS and pin 2 is GND_P. ${denaliManual('connectors-guide','Novanta connector guide')}</p>
-   <p><strong>TMCT0120 J1 and J6</strong> · The lines follow pad 1 (+24 V) and pad 2 (GND). The PCB also assigns pad 4 to +24 V and pad 3 to GND. No extra wires are shown for these pads. ${a('electronics/3','Inspect the board pads')}</p>`)
-  }
-  if(key==='bus'){
-   body.querySelector('.route-key').remove()
-   const box=body.querySelector('.pcb')
-   box.insertAdjacentHTML('beforebegin','<p>The green link runs from the C6920 to the upper EK1100 socket. Select the first link to inspect it. The lower socket feeds Denali P3. <strong>P4 → A J4 (W06) and A J5 → B J4 (W07) show proposed pin pairings.</strong> Verify both cables before use.</p>')
-   mountAssembly(box,'chain','Illustrative routing through housings · TMCT0120 PCB pads and approximate Denali socket positions. C6920, EK1100, DEN-XCR-E and both TMCT0120 boards share one scale. RJ45 signal markers are illustrative. The controller endpoint represents the Ethernet port pair. Safety, enable and shield wiring are excluded.')
-   box.insertAdjacentHTML('afterend',`<details class="drive-ref"><summary>Beckhoff 3D models · GLB</summary>
-   <p>The <a href="https://download.beckhoff.com/download/document/ipc/industrial-pc/C6920_en.pdf">C6920 controller</a> preview uses the basic configuration STEP file. The <a href="https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/ek-ec1xxx-bk1xx0-ethercat-coupler/ek1100.html">EK1100 coupler</a> uses Beckhoff’s <a href="https://download.beckhoff.com/download/technical_drawings/Fieldbus_Components/EtherCAT_Coupler/stp/EK1100.stp.zip">EK1100-0000 STEP file</a>. The BOM lists C6920-1150-0060. The exact fitted options, mounting holes and port positions are unverified. Use manufacturer drawings for mechanical design.</p>
-   <div class="actions">${dl('media/C6920-preview.glb?v=cad6920','C6920 basic · GLB')}${dl('media/EK1100-preview.glb?v=ekstep','EK1100 · GLB')}</div></details>`)
-   cableExplorer(body)
-  }
-  if(key==='bus')body.insertAdjacentHTML('beforeend',stationIO+stationWiring+'<p>'+a('integration/3','Map the station channels in TwinCAT →')+'</p>')
-  if(!mount&&!['bus','supply','stop'].includes(key))mountAssembly(body.querySelector('section'),key+'-link',note)
- })
- const requested=location.hash.split('/')[2]
- ;(buttons[views.findIndex(v=>v[1]===requested)]||buttons[0]).click()
+ const body=$('#routes'),view=wiringView(chapter6)
+ const [,key,title,legend,note]=view
+ const colors=view[5] || (key==='indicator'?['#df9410','#de333e','#129d60','#7750bc']:['#df9410','#2273d2'])
+ body.innerHTML='<h3>'+title+'</h3><section class="pcb"></section><div class="route-key">'+legend.map((t,j)=>'<span style="border-color:'+colors[j]+'">'+t+'</span>').join('')+'</div>'
+ if(key==='sensor')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/5','KIT3032S pad map and Denali input checks →')+'</p>')
+ if(key==='indicator')body.insertAdjacentHTML('beforeend','<p>'+a('electronics/4','ALED00110 pin map')+' · '+dl(file(aledSheet),'Connection sheet · PDF','link')+'</p>')
+ const mount={station:mountIOStation,light:mountLight,pedal:mountPedal,channel:mountDrivers,sensor:mountSwitch,indicator:mountIndicators,limits:mountLimits,stage:mountSlider}[key]
+ if(mount){
+  body.querySelector('.route-key').remove()
+  mount(body.querySelector('.pcb'))
+ }
+ if(key==='stop'){
+  body.querySelector('.route-key').remove()
+  const box=body.querySelector('.pcb')
+  box.insertAdjacentHTML('beforebegin','<p class="note"><strong>Pin locations only. Do not wire from this view.</strong> W08 shows a stop request to Denali STO. It specifies neither the switch contacts nor a safety circuit for the two driver boards. Never connect the Denali STO channels directly to ENABLE.</p>')
+  mountAssembly(box,'stopChain','The switch is schematic. The colored paths stop at the gap because the safety circuit is missing. Select a device to inspect its pins. Denali socket positions are approximate.')
+  body.insertAdjacentHTML('beforeend',`<h3>What the pins do</h3>
+  <p><strong>Denali P3 and P4</strong> · Pin 1 is STO A, pin 2 is the isolated STO return and pin 3 is STO B. Matching pins are linked internally. W08 does not identify which socket is used. ${denaliManual('connectors-guide','Connector guide')} · ${denaliManual('safe-torque-off-sto','Safety manual')}</p>
+  <p><strong>Driver A and Driver B</strong> · On each board J4 and J5 pins 1 and 3 share a single ENABLE net. Pin 2 is GND. The board data provides no evidence that ENABLE implements safety-rated torque removal. ${a('electronics/3','Inspect the PCB pads')}</p>
+  <p>Keep power isolated until the stop circuit covering all five axes has been designed, documented and validated. ${dl(file('electronics/wiring/harness-schedule.csv'),'W08 harness schedule','link')}</p>`)
+ }
+ if(key==='supply'){
+  body.querySelector('.route-key').remove()
+  const box=body.querySelector('.pcb')
+  box.insertAdjacentHTML('beforebegin','<p>The 24 V supply branches at the XT30U-M to Denali P1 and Driver A J1. Driver A J6 feeds Driver B J1. Driver B J6 has no onward cable.</p>')
+  mountAssembly(box,'powerChain','Denali (49.8 × 26.5 mm) and TMCT0120 (65 × 55 mm) share one scale. Supply and XT30U-M are schematic. Their terminal positions do not specify polarity. Lines show PCB pads and approximate Denali contacts through the housings.')
+  body.insertAdjacentHTML('beforeend',`<p class="note"><strong>Before powering up</strong> · With power disconnected, verify the actual connector polarity and continuity. Confirm supply protection and the current rating of the J6 pass-through. The harness schedule leaves these open.</p>
+  <p><strong>Denali P1</strong> · Pin 1 is +V_BUS and pin 2 is GND_P. ${denaliManual('connectors-guide','Novanta connector guide')}</p>
+  <p><strong>TMCT0120 J1 and J6</strong> · The lines follow pad 1 (+24 V) and pad 2 (GND). The PCB also assigns pad 4 to +24 V and pad 3 to GND. No extra wires are shown for these pads. ${a('electronics/3','Inspect the board pads')}</p>`)
+ }
+ if(key==='bus'){
+  body.querySelector('.route-key').remove()
+  const box=body.querySelector('.pcb')
+  box.insertAdjacentHTML('beforebegin','<p>The green link runs from the C6920 to the upper EK1100 socket. Select the first link to inspect it. The lower socket feeds Denali P3. <strong>P4 → A J4 (W06) and A J5 → B J4 (W07) show proposed pin pairings.</strong> Verify both cables before use.</p>')
+  mountAssembly(box,'chain','Illustrative routing through housings · TMCT0120 PCB pads and approximate Denali socket positions. C6920, EK1100, DEN-XCR-E and both TMCT0120 boards share one scale. RJ45 signal markers are illustrative. The controller endpoint represents the Ethernet port pair. Safety, enable and shield wiring are excluded.')
+  box.insertAdjacentHTML('afterend',`<details class="drive-ref"><summary>Beckhoff 3D models · GLB</summary>
+  <p>The <a href="https://download.beckhoff.com/download/document/ipc/industrial-pc/C6920_en.pdf">C6920 controller</a> preview uses the basic configuration STEP file. The <a href="https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/ek-ec1xxx-bk1xx0-ethercat-coupler/ek1100.html">EK1100 coupler</a> uses Beckhoff’s <a href="https://download.beckhoff.com/download/technical_drawings/Fieldbus_Components/EtherCAT_Coupler/stp/EK1100.stp.zip">EK1100-0000 STEP file</a>. The BOM lists C6920-1150-0060. The exact fitted options, mounting holes and port positions are unverified. Use manufacturer drawings for mechanical design.</p>
+  <div class="actions">${dl('media/C6920-preview.glb?v=cad6920','C6920 basic · GLB')}${dl('media/EK1100-preview.glb?v=ekstep','EK1100 · GLB')}</div></details>`)
+  cableExplorer(body)
+ }
+ if(key==='bus')body.insertAdjacentHTML('beforeend',stationIO+stationWiring+'<p>'+a('integration/3/scan','Map the station channels in TwinCAT →')+'</p>')
+ if(!mount&&!['bus','supply','stop'].includes(key))mountAssembly(body.querySelector('section'),key+'-link',note)
 }
 
 // ALED00110 connections use PCB pad numbers, independent of the cable viewing direction.

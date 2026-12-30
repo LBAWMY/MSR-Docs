@@ -43,15 +43,19 @@ function route(){
  window.scrollTo(0,0)
 }
 const entries=Object.keys(labels).map(k=>[k,guideLabels[k]||labels[k],'Documentation',k==='bom'?'bill of materials BOM pricing':''])
-for(const [k,chapters] of Object.entries(docs))chapters.forEach(([name,body],i)=>entries.push([chapterRoute(k,i+1),name,labels[k]+' · '+(i+1),body.replace(/<[^>]+>/g,' ')]))
+for(const [k,chapters] of Object.entries(docs))chapters.forEach(([name,body],i)=>entries.push([chapterRoute(k,i+1),name,chapterLabel(k,i+1),body.replace(/<[^>]+>/g,' ')]))
 entries.push(
- ['electronics/6/station','EK1100 I/O station · Foot pedal and light control','Electronics · 6','Beckhoff digital input voltage output TwinCAT'],
- ['electronics/6/pedal','Foot pedal and Beckhoff input terminal','Electronics · 6','EK1100 I/O E-bus TwinCAT'],
- ['electronics/6/light','Light control and Beckhoff voltage output','Electronics · 6','EK1100 analog output illumination voltage reference TwinCAT'],
- ['electronics/6/bus','EtherCAT wiring and EK1100 station','Electronics · 6','C6920 foot pedal lighting'],
- ['electronics/6/stop','Emergency stop coverage','Electronics · 6','W08 E-stop STO'],
- ['electronics/6/sensor','Photoelectric switch wiring','Electronics · 6','W16 W17 KIT3032S'],
- ['electronics/7/channel','Motor and encoder connections','Electronics · 7','Driver A Driver B U1 U2 J2 J3 ENX 32 DCX 16 S W22 W23 W24 W25 W26 W27 W28 W29']
+ ['electronics/6/supply','24 V power supply',chapterLabel('electronics',6),'XT30U-M Denali W01 W02 W03 W04'],
+ ['electronics/6/stage','Slider motor and feedback',chapterLabel('electronics',6),'Linear stage encoder W09 W10 W11'],
+ ['electronics/6/limits','Limits and seat contacts',chapterLabel('electronics',6),'Pogo W12 W13 W14 W15'],
+ ['electronics/7/indicator','Indicators and RGB strip',chapterLabel('electronics',7),'ALED00110 W18 W19 W20 W21'],
+ ['electronics/6/station','EK1100 I/O station · Foot pedal and light control',chapterLabel('electronics',6),'Beckhoff digital input voltage output TwinCAT'],
+ ['electronics/6/pedal','Foot pedal and Beckhoff input terminal',chapterLabel('electronics',6),'EK1100 I/O E-bus TwinCAT'],
+ ['electronics/6/light','Light control and Beckhoff voltage output',chapterLabel('electronics',6),'EK1100 analog output illumination voltage reference TwinCAT'],
+ ['electronics/6/bus','EtherCAT wiring and EK1100 station',chapterLabel('electronics',6),'C6920 foot pedal lighting'],
+ ['electronics/6/stop','Emergency stop coverage',chapterLabel('electronics',6),'W08 E-stop STO'],
+ ['electronics/6/sensor','Photoelectric switch wiring',chapterLabel('electronics',6),'W16 W17 KIT3032S'],
+ ['electronics/7/channel','Motor and encoder connections',chapterLabel('electronics',7),'Driver A Driver B U1 U2 J2 J3 ENX 32 DCX 16 S W22 W23 W24 W25 W26 W27 W28 W29']
 )
 for(const r of cad)entries.push(['cad/'+r[0],nice(r[1]),'CAD · '+r[0],r[6]])
 for(const r of bom)entries.push(['bom/'+r[0],r[1],'BOM · '+r[0],r[12]+' '+r[11]])

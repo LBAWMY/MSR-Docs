@@ -1,7 +1,7 @@
 "use strict";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const {cad,bom,docs,files}=DATA
-const labels={home:'Overview',cad:'CAD library',assembly:'Assembly',electronics:'Electronics',integration:'Drive setup',bom:'Parts & costs',downloads:'Downloads'}
+const labels={home:'Overview',cad:'CAD library',assembly:'Assembly',electronics:'Electronics & Wiring',integration:'Drive setup',bom:'Parts & costs',downloads:'Downloads'}
 const icons={search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',rotate:'<path d="M4 9a9 9 0 1 1 0 7M4 3v6h6"/>',full:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',cube:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/>',drag:'<path d="m6 8-4 4 4 4m12-8 4 4-4 4M2 12h20"/>',sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/>'}
 const icon=k=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -61,10 +61,52 @@ function boardDialog(name){
 function chapterRoute(k,n){
  return k==='electronics'&&n===8?'electronics/slider':k+'/'+n
 }
+// The source IDs are stable deep links. Each sidebar section has its own numbering.
+const boardSections=[
+ {name:'Electronics',ids:[1,2,3,4,5,8,9]},
+ {name:'Wiring',ids:[6,7]}
+]
+function boardSection(id){
+ return boardSections.find(section=>section.ids.includes(id))
+}
+function chapterLabel(k,id){
+ if(k!=='electronics')return labels[k]+' · '+id
+ const {name,ids}=boardSection(id)
+ return name+' · '+(ids.indexOf(id)+1)
+}
+function boardNavigation(id){
+ const section=boardSection(id),order=[]
+ const sidebar=boardSections.map(group=>{
+  const links=group.ids.map((n,i)=>{
+   const url=chapterRoute('electronics',n),title=docs.electronics[n-1][0]
+   const number='<small>'+String(i+1).padStart(2,'0')+'</small>'
+   const selected=n===id&&group.name==='Wiring'?url+'/'+wiringView(n===6)[1]:url
+   const item=(path,label,prefix='')=>{
+    const active=n===id&&path===selected
+    order.push({path,label,active,group})
+    return '<a href="#'+path+'"'+(active?' class="current" aria-current="page"':'')+'>'+prefix+label+'</a>'
+   }
+   if(group.name!=='Wiring')return item(url,title,number)
+   const topics=routeViews(n===6).map(([label,key])=>item(url+'/'+key,label)).join('')
+   return '<div class="wiring-heading">'+number+title+'</div><div class="wiring-topics">'+topics+'</div>'
+  })
+  return '<details class="board-section" '+(innerWidth>900&&group===section?'open':'')+'><summary>'+group.name+'</summary><div>'+links.join('')+'</div></details>'
+ }).join('')
+ const index=order.findIndex(entry=>entry.active)
+ const link=({path,label,group},caption)=>a(path,'<small>'+caption+(group===section?'':' · '+group.name)+'</small>'+label)
+ const wiring=section.name==='Wiring'
+ return {sidebar,heading:order[index].label,
+  crumb:section.name+' / '+(wiring?docs.electronics[id-1][0]:'Page '+(section.ids.indexOf(id)+1)+' of '+section.ids.length),
+  prev:index?link(order[index-1],'Previous'):'<span></span>',
+  next:index+1<order.length?link(order[index+1],'Next'):a('integration','<small>Next section</small>'+labels.integration)}
+}
 function guide(k,num){
  const ch=docs[k],idx=ch[num-1]?num-1:0,[title,body]=ch[idx]
  const extras=k==='electronics'?['TMCT0120','ALED00110','KIT3032S'].map(b=>dl(file(b+'.zip'),b+' Project','file')).join(''):k==='integration'?dl(file('electronics/wiring/wiring-harness.pdf'),'Harness drawing','file')+dl(file('integration/configuration/axis-map.csv'),'Axis map CSV','file'):a('cad',icon('cube')+'CAD library','file')
- main.innerHTML=`<div class="wrap doc"><aside><details ${innerWidth>850?'open':''}><summary>${labels[k]} chapters</summary><div>${ch.map(([t],i)=>a(chapterRoute(k,i+1),'<small>'+String(i+1).padStart(2,'0')+'</small>'+t,i===idx?'current':'')).join('')}</div></details><div class="extras">${dl(pdf(k),guideLabels[k]||'Guide PDF','file')}${extras}</div></aside><article><div class="crumb">${a('home','Overview')} / ${labels[k]} / Page ${idx+1} of ${ch.length}</div><h1>${title}</h1>${body}<div class="pages">${idx?a(chapterRoute(k,idx),'<small>Previous</small>'+ch[idx-1][0]):'<span></span>'}${idx+1<ch.length?a(chapterRoute(k,idx+2),'<small>Next</small>'+ch[idx+1][0]):k==='electronics'?a('integration','<small>Next section</small>Drive setup'):a('downloads','<small>Resources</small>All downloads')}</div></article></div>`
+ const grouped=k==='electronics'?boardNavigation(idx+1):null
+ const sidebar=grouped?.sidebar??`<details ${innerWidth>850?'open':''}><summary>${labels[k]} chapters</summary><div>${ch.map(([t],i)=>a(chapterRoute(k,i+1),'<small>'+String(i+1).padStart(2,'0')+'</small>'+t,i===idx?'current':'')).join('')}</div></details>`
+ const crumb=grouped?.crumb??`${labels[k]} / Page ${idx+1} of ${ch.length}`
+ main.innerHTML=`<div class="wrap doc"><aside>${sidebar}<div class="extras">${dl(pdf(k),guideLabels[k]||'Guide PDF','file')}${extras}</div></aside><article><div class="crumb">${a('home','Overview')} / ${crumb}</div><h1>${grouped?.heading??title}</h1>${body}<div class="pages">${grouped?.prev??(idx?a(chapterRoute(k,idx),'<small>Previous</small>'+ch[idx-1][0]):'<span></span>')}${grouped?.next??(idx+1<ch.length?a(chapterRoute(k,idx+2),'<small>Next</small>'+ch[idx+1][0]):a('downloads','<small>Resources</small>All downloads'))}</div></article></div>`
  if(k==='integration'&&idx===0)inspectBoard($('#uart-board'),'TMCT0120')
  if(k==='assembly'){
   const figures={1:'overview',3:'contacts',4:'motor',6:'drivers',10:'pack'}

@@ -112,7 +112,6 @@ td:has(.preview-item){cursor:pointer}
 .outline-size{padding:10px 16px;font-size:14px;background:#fafaf8}
 .route-key{justify-content:flex-start;font-size:14px;padding-top:0}
 .route-key span{border-left:5px solid;padding-left:8px}
-#routes>.switch{flex-wrap:wrap;max-width:100%}
 #routes h3{font-size:18px;margin:18px 0 10px}
 #routes canvas{height:clamp(225px,32vw,395px)}
 #routes .pcbinfo{height:auto}
@@ -122,7 +121,6 @@ td:has(.preview-item){cursor:pointer}
 @media(max-width:650px){.route-stage span{font-size:9px;padding:1px 2px}#routes .pcbbar>span{display:none}}
 
 .route-stage.no-labels span{display:none}
-#routes>.switch{height:auto;min-height:37px;row-gap:4px}
 .station-io{container-type:inline-size;border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}
 .station-io h3{margin:0 0 14px}
 .io-path{display:grid;grid-template-columns:1fr auto 1.3fr auto 1fr;align-items:center;text-align:center;gap:8px;font-size:.93rem;margin:8px 0}
@@ -252,18 +250,6 @@ td:has(.preview-item){cursor:pointer}
 .bundles .filegrid{margin-left:0}
 }
 
-#routes>.route-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;background:#f5f6f5;border:1px solid #cdd3d1;border-radius:12px;margin:20px 0}
-#routes>.route-tabs button{min-height:50px;padding:10px 4px;font-size:clamp(1rem,1.5vw,1.14rem);font-weight:700;border-radius:8px;border:1px solid #d5d9d7;background:white;color:#243a40}
-#routes>.route-tabs button[aria-pressed=true]{background:#ffd600;border-color:#e5bd00;color:#161610}
-#routes>.route-tabs button:hover{border-color:#907600}
-
-#routes>.wiring-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
-#routes>.wiring-tabs button{white-space:normal;line-height:1.25;overflow-wrap:anywhere}
-@media(max-width:600px){
- #routes>.wiring-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- #routes>.wiring-tabs button:last-child:nth-child(odd){grid-column:1/-1}
-}
-
 .art .drive-art{position:relative;display:block;height:87%;aspect-ratio:1.61;max-width:96%}
 .drive-art img{position:absolute;padding:0;object-fit:contain}
 .drive-art img:first-child{width:82%;height:83%;left:18%;top:3%}
@@ -282,3 +268,17 @@ td:has(.preview-item){cursor:pointer}
 
 .drive-plate{display:block;position:relative}
 .drive-plate img+img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.board-section + .board-section{margin-top:12px;padding-top:5px;border-top:1px solid var(--line)}
+.board-section summary{margin:8px 0}
+.board-section small{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.board-section:has(.current) summary{color:var(--link)}}
+
+.wiring-heading{display:flex;gap:11px;margin:15px 0 7px;padding:0 10px;font-size:.92rem;line-height:1.4;font-weight:650}
+.wiring-topics{margin-left:17px;border-left:1px solid var(--line);padding-left:8px}
+.wiring-topics a{padding:7px 10px}
+.wiring-topics .current{box-shadow:inset 3px 0 var(--yellow,#ffd600)}
+@media(max-width:900px){.wiring-topics a{padding-block:12px}}
+/* Allow the full Electronics & Wiring label to fit beside search. */
+@media(min-width:901px) and (max-width:1023px){.top nav{gap:10px}.top nav a{font-size:.86rem}}
+@media(min-width:1200px) and (max-width:1240px){.top nav{gap:22px}}
