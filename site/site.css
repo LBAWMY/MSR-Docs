@@ -279,3 +279,6 @@ td:has(.preview-item){cursor:pointer}
  .hero .viewer img{height:calc(100% - 98px)}
  .hero .hint{left:0;right:0;bottom:53px;justify-content:center;height:30px}
 }
+
+.drive-plate{display:block;position:relative}
+.drive-plate img+img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

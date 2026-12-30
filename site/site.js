@@ -70,6 +70,10 @@ function guide(k,num){
   const figures={1:'overview',3:'contacts',4:'motor',6:'drivers',10:'pack'}
   const figure=$('article .figure'),plate=figures[idx+1]
   if(plate)figure.querySelector('img').src='media/guide/'+plate+'.webp'
+  if(idx===6){
+   figure.setAttribute('aria-label','Enlarge instrument drive and spring detail')
+   figure.innerHTML='<span class="drive-plate">'+figure.innerHTML+'<img src="media/guide/spring-detail.svg" alt="8. Conical compression spring. Insert one into each nut and slider pair [4]."></span>'
+  }
   const board={3:['KIT3032S','Optical sensor · 8'],4:['ALED00110','LED driver · 5 · reference only'],6:['TMCT0120','Instrument drivers · 3']}[idx+1]
   if(board){
    const [name,label]=board
