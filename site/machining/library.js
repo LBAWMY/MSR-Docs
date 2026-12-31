@@ -1,7 +1,7 @@
 const drawingMap=new Map(drawings.map(d=>[d.id,d]))
 const drawingZip='machining/Machining Drawings.zip'
 const drawingPath=d=>'machining/'+d.file
-const drawingMaterialNote='Drawing 02 lists PPSU/PSI/PEEK for the elastic sheet. Drawings 15–17 specify SKD11 for the spline shaft, nut and slider. The BOM lists 7075-T6 for all four. Confirm the intended material and revision before manufacture.'
+const drawingMaterialNote='Use the machining drawings for material specifications. Drawing 02 lists PPSU, PSI and PEEK for the elastic sheet. Confirm the selection before fabrication. Drawings 15–17 specify SKD11 for the spline shaft, nut and slider.'
 function drawingLink(d){
  return '<a class="link" href="'+drawingPath(d)+'" target="_blank" rel="noopener" aria-label="Open drawing '+d.no+' for '+esc(d.name)+'">PDF '+d.no+' ↗</a>'
 }
@@ -16,7 +16,7 @@ function assemblyDrawings(n){
 function machiningLibrary(){
  layout('Machining drawings','29 part drawings across 38 sheets. The original PDFs include Chinese manufacturing notes. Match the drawing number to the CAD ID and check every sheet alongside the STEP model.',
  dl(drawingZip,'All drawings · ZIP','btn primary')+dl('machining/index.csv','Part index · CSV'),
- `<p class="material-check"><strong>Material check.</strong> ${drawingMaterialNote}</p>
+ `<p class="material-check"><strong>Materials.</strong> ${drawingMaterialNote}</p>
  <div class="filters"><label>${icon('search')}<input id="drawing-query" type="search" aria-label="Find a drawing" placeholder="Part name, ID or drawing no."></label>
  ${choice('drawing-filter',['All chapters',...docs.assembly.slice(1,11).map(([name],i)=>(i+2)+' · '+name)],'Assembly chapter')}
  <span id="count" aria-live="polite"></span></div>

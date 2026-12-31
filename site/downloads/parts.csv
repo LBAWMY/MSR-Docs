@@ -1,6 +1,6 @@
 ﻿Line ID,Item,Group,Parent or basis,Design qty,Status,Interface,Specification
 MSR-MEC-001,Trocar mounting bracket,Machined,ASM-001 × 1,1,Matched,M07,7075-T6
-MSR-MEC-024,Elastic sheet,Machined,ASM-004 × 2,2,Matched,M06,7075-T6
+MSR-MEC-024,Elastic sheet,Machined,ASM-004 × 2,2,Matched,M06,PPSU/PSI/PEEK
 MSR-MEC-002,Motor flange,Machined,ASM-003 × 1,1,Matched,M05,7075-T6
 MSR-MEC-036,Motor mounting bracket,Machined,ASM-003 × 1,1,Matched,M05,7075-T6
 MSR-MEC-047,Slide rail adapter flange-1,Machined,ASM-002 × 1,1,Matched,M03,7075-T6
@@ -13,9 +13,9 @@ MSR-MEC-008,Bearing cover plate,Machined,ASM-002 × 1,1,Matched,M02,7075-T6
 MSR-MEC-004,Adapter flange-1,Machined,ASM-004 × 4,4,Matched,M06,7075-T6
 MSR-MEC-005,Adapter flange-2,Machined,ASM-004 × 4,4,Matched,M06,7075-T6
 MSR-MEC-003,Adapter flange-UR5,Machined,ASM-001 × 1,1,Matched,M01,7075-T6
-MSR-MEC-050,Spline shaft,Machined,ASM-003 × 4,4,Matched,M05,7075-T6
-MSR-MEC-049,Spline nut,Machined,ASM-003 × 4,4,Check,M05,7075-T6
-MSR-MEC-035,Machining slider,Machined,ASM-003 × 4,4,Check,M05,7075-T6
+MSR-MEC-050,Spline shaft,Machined,ASM-003 × 4,4,Matched,M05,SKD11
+MSR-MEC-049,Spline nut,Machined,ASM-003 × 4,4,Check,M05,SKD11
+MSR-MEC-035,Machining slider,Machined,ASM-003 × 4,4,Check,M05,SKD11
 MSR-MEC-030,Instrument drive bracket,Machined,ASM-002 × 2,2,Matched,M04,7075-T6
 MSR-MEC-034,Linear slider drive bracket,Machined,ASM-002 × 1,1,Matched,M04,7075-T6
 MSR-MEC-009,Buckle-1,Machined,ASM-005 × 1,1,Matched,M07,7075-T6

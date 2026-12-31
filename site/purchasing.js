@@ -40,6 +40,7 @@ function purchasing(query=''){
  <details><summary>Mechanical ordering notes</summary>
  <p><strong>Linear stage.</strong> Check the ball screw and rail codes against the drawings. Resolve the bearing discrepancy between F606ZZ in CAD and NSK F6066ZZ in the cost record before ordering.</p>
  <p><strong>Contacts.</strong> The stage uses two slots. The cost sheet lists three. Check whether the third is a spare. Copper plate 1 and the two adapter plates lack separate price lines.</p>
+ <p><strong>Machined parts.</strong> Use the <a class="link" href="#cad/drawings">machining drawings</a> for materials. Confirm the elastic sheet material from drawing 02 and request updated quotes for that part and the SKD11 parts in drawings 15–17.</p>
  <p><strong>Cable carrier.</strong> Confirm whether the three unpriced components come as a set. The printed cable baffles have no confirmed STEP match.</p>
  <p><strong>Drive electronics.</strong> Check which board the MiniDiver V20 price covers before using it for a quote. Each TMCT0120 uses 245 parts, including two customer-supplied 2023960807 connectors (J4 and J5).</p>
  <p><strong>Pack sizes.</strong> The 9 mm and 11 mm pogo pins come in separate packs of 20. Buckle pins are listed in packs of five. The assembly uses two of each length.</p></details>

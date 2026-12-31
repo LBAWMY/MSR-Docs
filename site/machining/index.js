@@ -19,8 +19,8 @@ const drawings = [
   "name": "Elastic sheet",
   "sheets": 1,
   "material": "PPSU/PSI/PEEK",
-  "bom": "7075-T6",
-  "check": true,
+  "bom": "PPSU/PSI/PEEK",
+  "check": false,
   "chapters": [
    8
   ],
@@ -204,8 +204,8 @@ const drawings = [
   "name": "Spline shaft",
   "sheets": 1,
   "material": "SKD11",
-  "bom": "7075-T6",
-  "check": true,
+  "bom": "SKD11",
+  "check": false,
   "chapters": [
    7
   ],
@@ -218,8 +218,8 @@ const drawings = [
   "name": "Spline nut",
   "sheets": 1,
   "material": "SKD11",
-  "bom": "7075-T6",
-  "check": true,
+  "bom": "SKD11",
+  "check": false,
   "chapters": [
    7
   ],
@@ -232,8 +232,8 @@ const drawings = [
   "name": "Machining slider",
   "sheets": 1,
   "material": "SKD11",
-  "bom": "7075-T6",
-  "check": true,
+  "bom": "SKD11",
+  "check": false,
   "chapters": [
    7
   ],
