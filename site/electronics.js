@@ -144,4 +144,4 @@ function showSensorRoute(){
 
 // Keep the legacy PDF chapters in DATA's source file. Only the web guide is reorganized.
 docs.electronics[7]=docs.electronics.pop()
-docs.electronics[0][1]=docs.electronics[0][1].replace(/Start with the BOM review.*?Driver A is/,'Use the '+a('electronics/2','board BOMs')+' and assembly chapters to inspect the custom boards. Follow the '+a('electronics/6','wiring diagrams')+' and check the '+a('electronics/slider','purchased slider drive')+'. For firmware, drive parameters and TwinCAT, open '+a('integration','Drive setup')+'. Driver A is')
+docs.electronics[0][1]=docs.electronics[0][1].replace(/Start with the BOM review.*?Driver A is/,'Use the '+a('electronics/2','board BOMs')+' and assembly chapters to inspect the custom boards. Follow the '+a('electronics/6','wiring diagrams')+' and check the '+a('electronics/slider','purchased slider drive')+'. For firmware, drive parameters and TwinCAT, open '+a('integration','System Setup')+'. Driver A is')

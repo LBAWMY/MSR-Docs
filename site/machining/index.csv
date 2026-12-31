@@ -1,0 +1,30 @@
+Drawing,CAD part,Part name,Sheets,Drawing material,BOM material,Material check,Assembly chapters,Source filename
+01,MSR-MEC-001,Trocar mounting bracket,2,7075-T6,7075-T6,,11,1-Trocar mounting bracket.pdf
+02,MSR-MEC-024,Elastic sheet,1,PPSU/PSI/PEEK,7075-T6,Resolve before manufacture,8,2-Elastic sheet.pdf
+03,MSR-MEC-002,Motor flange,2,7075-T6,7075-T6,,7,3-Motor flange.pdf
+04,MSR-MEC-036,Motor mounting bracket,1,7075-T6,7075-T6,,7,4-Motor mounting bracket.pdf
+05,MSR-MEC-047,Slide rail adapter flange-1,1,7075-T6,7075-T6,,"3, 5",5-Slide rail adapter flange-1.pdf
+06,MSR-MEC-048,Slide rail adapter flange-2,1,7075-T6,7075-T6,,2,6-Slide rail adapter flange-2.pdf
+07,MSR-MEC-045,Screw motor mounting bracket,2,7075-T6,7075-T6,,4,7-Screw motor mounting bracket.pdf
+08,MSR-MEC-046,Screw mounting base,4,7075-T6,7075-T6,,"2, 6",8-Screw mounting base.pdf
+09,MSR-MEC-006,Aseptic transfer back plate,3,7075-T6,7075-T6,,8,9-Aseptic transfer - back plate.pdf
+10,MSR-MEC-007,Aseptic Transfer Front Panel,2,7075-T6,7075-T6,,8,10-Aseptic Transfer - Front Panel.pdf
+11,MSR-MEC-008,Bearing cover plate,1,7075-T6,7075-T6,,2,11-Bearing cover plate.pdf
+12,MSR-MEC-004,Adapter flange-1,1,7075-T6,7075-T6,,8,12-Adapter flange-1.pdf
+13,MSR-MEC-005,Adapter flange-2,1,7075-T6,7075-T6,,8,13-Adapter flange-2.pdf
+14,MSR-MEC-003,Adapter flange-UR5,1,7075-T6,7075-T6,,"10, 11",14-Adapter flange-UR5.pdf
+15,MSR-MEC-050,Spline shaft,1,SKD11,7075-T6,Resolve before manufacture,7,15-Spline shaft.pdf
+16,MSR-MEC-049,Spline nut,1,SKD11,7075-T6,Resolve before manufacture,7,16-Spline nut.pdf
+17,MSR-MEC-035,Machining slider,1,SKD11,7075-T6,Resolve before manufacture,7,17-Machining slider.pdf
+18,MSR-MEC-030,Instrument drive bracket,1,7075-T6,7075-T6,,6,18-Instrument drive bracket.pdf
+19,MSR-MEC-034,Linear slider drive bracket,1,7075-T6,7075-T6,,6,19-Linear slider drive bracket.pdf
+20,MSR-MEC-009,Buckle-1,1,7075-T6,7075-T6,,9,20-Buckle-1.pdf
+21,MSR-MEC-010,Buckle-2,1,7075-T6,7075-T6,,9,21-Buckle-2.pdf
+22,MSR-MEC-011,Buckle-3,1,7075-T6,7075-T6,,9,22-Buckle-3.pdf
+23,MSR-MEC-012,Buckle base plate,1,7075-T6,7075-T6,,9,23-Buckle base plate.pdf
+24,MSR-MEC-013,Buckle cover-1,1,7075-T6,7075-T6,,9,24-Buckle cover-1.pdf
+25,MSR-MEC-014,Buckle cover-2,1,7075-T6,7075-T6,,9,25-Buckle cover-2.pdf
+26,MSR-MEC-016,Buckle mounting base,1,7075-T6,7075-T6,,9,26-Buckle mounting base.pdf
+27,MSR-MEC-015,Buckle cover-3,1,7075-T6,7075-T6,,9,27-Buckle cover-3.pdf
+28,MSR-MEC-051,Trocar-1-1,1,SUS304,304,,11,28-Trocar-1-1.pdf
+29,MSR-MEC-052,Trocar-1-2,1,SUS304,304,,11,29-Trocar-1-2.pdf

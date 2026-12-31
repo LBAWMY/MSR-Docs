@@ -22,7 +22,7 @@
     <rect width="458" height="280" rx="18" fill="url(#body)" stroke="#525862" stroke-width="2"/>
     <path d="M1 43H457M132 44V279" stroke="#11161c" stroke-width="2"/>
     <path d="M17 23H25L31 11L39 33L45 22H54" stroke="#ffd600" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="67" y="29" fill="#fafafa" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="1">Drive setup</text>
+    <text x="67" y="29" fill="#fafafa" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="1">System setup</text>
     <g fill="#97a1ab"><circle cx="399" cy="22" r="5"/><circle cx="417" cy="22" r="5"/><circle cx="435" cy="22" r="5"/></g>
     <rect x="10" y="57" width="111" height="38" rx="8" fill="#ffda00"/>
     <g stroke="#22262a" stroke-width="4" stroke-linecap="round">

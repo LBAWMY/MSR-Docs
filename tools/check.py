@@ -33,6 +33,14 @@ for row in data['cad']:
  check(row[7] in paths,'Missing STEP '+row[0])
 for path in re.findall(r'src="([^"]+)"',str(data['docs'])):
  check(path in paths,'Missing figure '+path)
+machining=root/'machining'
+drawings=json.loads((machining/'index.js').read_text().split('=',1)[1].strip().rstrip(';'))
+check(len(drawings)==len({d['id'] for d in drawings})==29 and sum(d['sheets'] for d in drawings)==38,'Check drawing inventory')
+with zipfile.ZipFile(machining/'Machining Drawings.zip') as z:
+ check(z.read('index.csv')==(machining/'index.csv').read_bytes(),'Drawing index mismatch')
+ for d in drawings:
+  check(any(d['id']==r[0] and d['file'].endswith('-'+r[1]+'.pdf') for r in data['cad']),'Check drawing to STEP mapping')
+  check(z.read(d['original'])==(machining/d['file']).read_bytes(),'Drawing mismatch '+d['id'])
 yellow=root/'guides/yellow'
 for archive,items in [
  (yellow/'MSR-Excel-BOMs.zip',{p.name:p for p in yellow.rglob('*.xlsx')}),

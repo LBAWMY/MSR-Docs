@@ -269,6 +269,40 @@ td:has(.preview-item){cursor:pointer}
 .drive-plate{display:block;position:relative}
 .drive-plate img+img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
+.doc article pre{padding:16px 18px;overflow:auto;line-height:1.65;border-radius:8px;background:#20272e;color:#fff;font-size:.89rem}
+.doc article code{font-size:.92em;overflow-wrap:anywhere}
+.setup-path{margin:8px 0;padding:12px 16px;border-left:4px solid #ffda00;background:#f7f7f3;font-size:.94rem;line-height:1.6}
+
+/* Overview and system setup */
+.top .resources{position:relative;height:100%}
+.resources summary{margin:0;list-style:none;display:flex;align-items:center;gap:9px;height:100%;padding-top:3px;border-bottom:3px solid transparent;font-size:.93rem;font-weight:520}
+.resources summary::-webkit-details-marker{display:none}
+.resources summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.resources[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.resources summary:hover,.resources summary.active,.resources[open] summary{border-color:var(--sun)}
+.resources>div{position:absolute;top:100%;right:0;padding:7px;min-width:194px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #18191b18}
+.resources a{height:auto;padding:11px 14px;border:0}
+.home .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home .card h3 span{display:block;font-size:.84rem;letter-spacing:.06em;color:var(--link);margin-bottom:6px}
+.resource-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;background:var(--ice);border:1px solid var(--line);border-radius:12px}
+.resource-row h2{margin-right:auto;font-size:1.25rem}
+.resource-row .file{gap:8px}
+.step-links{display:flex;gap:5px;padding:5px;background:var(--ice);border:1px solid var(--line);border-radius:10px;margin-bottom:22px}
+.step-links a{display:grid;place-items:center;text-align:center;flex:1;min-height:44px;padding:7px 4px;color:var(--ink);font-size:1rem;font-weight:620;line-height:1.25;border-radius:6px}
+.step-links a:hover{background:#fff1a3;text-decoration:none}
+.step-links a[aria-current]{background:var(--sun)}
+@media(max-width:900px){
+ .resources summary{padding:11px;height:auto;justify-content:space-between;border:0}
+ .resources>div{position:static;box-shadow:none;border:none;background:var(--ice);padding:4px 10px}
+ .home .card h3{font-size:1.12rem;margin:14px 14px 6px}
+ .home .card p{margin:0 14px 18px}
+}
+@media(max-width:700px){
+ .home .cards{grid-template-columns:1fr}
+ .resource-row{display:grid;gap:3px;padding:16px}
+ .step-links a{font-size:.88rem}
+}
+
 .board-section + .board-section{margin-top:12px;padding-top:5px;border-top:1px solid var(--line)}
 .board-section summary{margin:8px 0}
 .board-section small{font-variant-numeric:tabular-nums}
@@ -279,6 +313,10 @@ td:has(.preview-item){cursor:pointer}
 .wiring-topics a{padding:7px 10px}
 .wiring-topics .current{box-shadow:inset 3px 0 var(--yellow,#ffd600)}
 @media(max-width:900px){.wiring-topics a{padding-block:12px}}
-/* Allow the full Electronics & Wiring label to fit beside search. */
-@media(min-width:901px) and (max-width:1023px){.top nav{gap:10px}.top nav a{font-size:.86rem}}
-@media(min-width:1200px) and (max-width:1240px){.top nav{gap:22px}}
+
+.drawing-files{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;white-space:nowrap}
+.drawing-set{margin:14px 0 22px;padding:12px 16px;border:1px solid var(--line);border-radius:9px}
+.drawing-set summary{margin:0;color:var(--link)}
+.drawing-set .filegrid{margin:10px 0 0}
+.material-check{background:#fff9de;color:#383932;border-left:3px solid var(--sun);padding:12px 16px;margin:14px 0;font-size:.94rem}
+#drawing-filter{max-width:100%}

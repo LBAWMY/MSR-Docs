@@ -37,6 +37,12 @@ function purchasing(query=''){
  <section><h2>What the prices include</h2>
  <p>All three totals include <strong>both trocar variants</strong>, 1-1 and 1-2. The CAD assembly uses 1-1. The workbook’s default build with Beckhoff and one trocar costs <strong>${money(totals[1]-trocar)}</strong>, a difference of ${money(trocar)}.</p>
  <p>These are historical estimates. The Beckhoff price covers the C6920. The EK1100 station and unpriced items need separate quotes.</p>
+ <details><summary>Mechanical ordering notes</summary>
+ <p><strong>Linear stage.</strong> Check the ball screw and rail codes against the drawings. Resolve the bearing discrepancy between F606ZZ in CAD and NSK F6066ZZ in the cost record before ordering.</p>
+ <p><strong>Contacts.</strong> The stage uses two slots. The cost sheet lists three. Check whether the third is a spare. Copper plate 1 and the two adapter plates lack separate price lines.</p>
+ <p><strong>Cable carrier.</strong> Confirm whether the three unpriced components come as a set. The printed cable baffles have no confirmed STEP match.</p>
+ <p><strong>Drive electronics.</strong> Check which board the MiniDiver V20 price covers before using it for a quote. Each TMCT0120 uses 245 parts, including two customer-supplied 2023960807 connectors (J4 and J5).</p>
+ <p><strong>Pack sizes.</strong> The 9 mm and 11 mm pogo pins come in separate packs of 20. Buckle pins are listed in packs of five. The assembly uses two of each length.</p></details>
  <details><summary>Sources and rounding</summary><p>The adapter totals use the historical exchange rate from the original cost workbook. The controller adds ${money(totals[1]-totals[0])}. Table X adds ${money(28965,0)} for the UR5, ${money(90,0)} for imaging and ${money(45,0)} for the instrument.</p>
  <p>Totals use unrounded line amounts. Headline prices round to whole dollars. PCB components are listed for reference and excluded from the totals to avoid double counting.</p></details></section></div>
  <div class="heading parts-head"><h2>Parts list</h2><button type="button" id="price-export" class="btn">${icon('download')} Download USD list · CSV</button></div>
