@@ -30,13 +30,13 @@ function downloads(){
 }
 // Keep the original chapter URLs as entry points for saved links and bookmarks.
 const setupSections = [
- ['Motor drives', [['1','TMCT0120'],['2','Denali']]],
- ['TwinCAT', [['3','Select target'],['3/scan','Scan devices'],['4','MSR project']]],
- ['Server connection', [['5','Ethernet'],['5/ads','ADS routing']]],
- ['ROS 2 and GUI', [['6','Launch GUI'],['6/check','Verify ROS 2']]]
+ ['Set up the motor drives', [['1', 'TMCT0120 · Instrument motors'], ['2', 'Denali · Slider motor']]],
+ ['Configure drives in TwinCAT', [['3', 'Select C6920'], ['3/scan', 'Scan EtherCAT'], ['4', 'Map PLC variables']]],
+ ['Connect the server to Beckhoff', [['5', 'Connect Ethernet'], ['5/ads', 'Configure ADS']]],
+ ['Set up ROS 2 on the Linux server', [['6/server', 'Prepare Linux'], ['6', 'Launch GUI'], ['6/check', 'Verify ROS 2'], ['6/gui', 'Check connections']]]
 ]
 const setupSteps=setupSections.flatMap(([title,tabs],chapter)=>
- tabs.map(([path,label])=>({title,tabs,chapter,label,key:path,path:'integration/'+path})))
+ tabs.map(([path,label])=>({title,chapter,label,key:path,path:'integration/'+path})))
 const setupContent={}
 function splitSetup(page,heading,tab){
  const html=docs.integration[page-1][1],offset=html.indexOf('<h2>'+heading)
@@ -50,23 +50,82 @@ setupContent[4]=docs.integration[3][1]
 splitSetup(3,'Scan a new project','scan')
 splitSetup(5,'2. Set up ADS routing','ads')
 splitSetup(6,'2. Verify the node before connecting','check')
+const launchStart=setupContent[6].indexOf('<h2>1. Start the GUI offline')
+if(launchStart<0)throw Error('Missing GUI launch instructions')
+setupContent['6/server']=setupContent[6].slice(0,launchStart)
+setupContent[6]=setupContent[6].slice(launchStart)
+const guiStart=setupContent['6/check'].indexOf('<h2>3. Connect on an approved bench only')
+if(guiStart<0)throw Error('Missing Motorpack GUI instructions')
+setupContent['6/gui']=setupContent['6/check'].slice(guiStart)
+setupContent['6/check']=setupContent['6/check'].slice(0,guiStart)
 setupContent['3/scan']=setupContent[3].match(/<p class="note">.*?<\/p>/)[0]+setupContent['3/scan']
 setupContent['6/check']='<p>Start the PSM1 GUI first. Keep the hardware disconnected while checking the ROS 2 node.</p>'+setupContent['6/check']
+const setupChapters=setupSections.map(([name,items])=>[name,'integration/'+items[0][0]])
+const setupGuide=[
+ 'Use TMCL-IDE over UART for the four instrument motors. Review the Denali slider drive in MotionLab 3. Live access to Denali requires an EtherCAT master.',
+ 'In TwinCAT XAE, select the Beckhoff C6920. Scan the EtherCAT devices for a new installation or check the drive-to-PLC links in the saved MSR project.',
+ 'Connect Linux to the C6920 over Ethernet. Configure ADS so the Motorpack GUI can exchange data with the TwinCAT PLC. Keep the EtherCAT port separate.',
+ 'Prepare the Python environment, launch the GUI offline and verify its ROS 2 node. On an approved bench, check the Motorpack and UR connections separately.'
+]
+const setupLocation={
+ '1':'Setup PC · TMCL-IDE → 3.3 V UART → one U1 or U2 header',
+ '2':'Setup PC · MotionLab 3 → EtherCAT master → Denali',
+ '3':'Engineering PC · TwinCAT XAE → Beckhoff C6920',
+ '3/scan':'Beckhoff C6920 → EtherCAT → EK1100 → Denali → Driver A → Driver B',
+ '4':'TwinCAT XAE · Drive inputs and outputs ↔ PLC variables',
+ '5':'Linux server ↔ Ethernet ↔ C6920 engineering port',
+ '5/ads':'Linux ADS client ↔ TwinCAT PLC on the C6920',
+ '6/server':'Linux server · ROS 2 environment and Python dependencies',
+ '6':'Linux server · Graphical terminal → MSR Console',
+ '6/check':'Linux server · Second terminal → ROS 2 node and topics',
+ '6/gui':'MSR Console · ADS to the C6920 and RTDE to the UR controller'
+}
+const setupChecks={
+ '1':'Record the firmware and settings backup for A/U1, A/U2, B/U1 and B/U2. Remove the UART adapter with power isolated.',
+ '2':'Record the Denali revision, motor and encoder details. Wait for an EtherCAT master before reading live settings.',
+ '3':'Confirm the controller identity and system AMS Net ID. For a saved solution, continue to Map PLC variables.',
+ '3/scan':'Save the detected devices and flag any unknown revisions. A scan alone does not install the MSR PLC program.',
+ '4':'Save the hardware comparison and confirm the PLC links for all five axes. Leave activation pending approval.',
+ '5':'Confirm the Linux interface and source IP used to reach the C6920. Check ADS separately.',
+ '5/ads':'Match the controller ID, client return route, PLC runtime port and exported symbols to the installation.',
+ '6/server':'Confirm that the GUI script is present, the Python imports succeed and the ROS 2 commands are available.',
+ '6':'Confirm that the Arms and PSM1 tabs are visible, both connections are offline and the arm is disabled.',
+ '6/check':'Confirm one joint-state publisher and three command subscriptions. Resolve unexpected publishers before connecting.',
+ '6/gui':'On an approved bench, verify both connection indicators and the disabled arm state. Stop on faults or stale feedback.'
+}
+function setupOverview(){
+ const stages=setupGuide.map((text,i)=>{
+  const [name,tabs]=setupSections[i]
+  return `<li><span aria-hidden="true">0${i+1}</span><div><h2>${a(setupChapters[i][1],name)}</h2>
+  <p>${text}</p><div class="setup-jumps">${tabs.map(([key,label])=>a('integration/'+key,label+' →')).join('')}</div></div></li>`
+ }).join('')
+ return `<p><strong>Beckhoff C6920</strong> is the controller. It runs <strong>TwinCAT</strong> to control the five motor axes. The <strong>Linux server</strong> runs the Motorpack GUI and its ROS 2 node.</p>
+ <p class="note"><strong>Start offline.</strong> Review ${a('electronics/6','power, stop and EtherCAT wiring')} first. Keep power isolated until the stop circuit and a torque-inhibited bench test have been approved.</p>
+ <ol class="setup-map">${stages}</ol>
+ <h2>How the systems connect</h2>
+ <div class="setup-path"><strong>Motorpack GUI</strong> ↔ ADS over Ethernet ↔ <strong>TwinCAT PLC on the C6920</strong></div>
+ <div class="setup-path"><strong>C6920</strong> → EtherCAT → EK1100 → Denali → Driver A → Driver B</div>
+ <div class="setup-path"><strong>Motorpack GUI</strong> ↔ RTDE ↔ <strong>UR controller</strong></div>
+ <p>Keep the server connection separate from EtherCAT. The USB-to-UART adapter is only for individual drive setup.</p>`
+}
+function setupSidebarGroup(chapter,activeKey){
+ const [title,sections]=setupSections[chapter]
+ const links=sections.map(([key,label])=>`<a href="#integration/${key}"${activeKey===key?' class="current" aria-current="page"':''}>${label}</a>`).join('')
+ return `<div class="setup-heading"><small>${String(chapter+1).padStart(2,'0')}</small>${title}</div><div role="navigation" class="setup-subpages" aria-label="${title}">${links}</div>`
+}
 function setupPage(num,tab){
+ if(!num)return {chapters:setupChapters,idx:-1,title:'Setup overview',body:setupOverview(),prev:a('electronics','<small>Previous section</small>Electronics &amp; Wiring'),next:a('integration/1','<small>Start setup</small>Set up the motor drives')}
  const step=setupSteps.find(s=>s.path==='integration/'+num+(tab?'/'+tab:''))||
   setupSteps.find(s=>s.path==='integration/'+num)||setupSteps[0]
  const index=setupSteps.indexOf(step)
- const tabs=step.tabs.map(([path,label])=>{
-  const active=step.path==='integration/'+path
-  return '<a href="#integration/'+path+'"'+(active?' aria-current="page"':'')+'>'+label+'</a>'
- }).join('')
- const adjacent=(s,dir)=>a(s.path,'<small>'+dir+'</small>'+s.title+' · '+s.label)
+ const adjacent=(s,dir)=>a(s.path,'<small>'+dir+'</small>'+s.label)
  return {
-  chapters:setupSections.map(([name,items])=>[name,'integration/'+items[0][0]]),
-  idx:step.chapter,title:step.title,
-  body:'<div class="step-links" role="group" aria-label="'+step.title+'">'+tabs+'</div>'+setupContent[step.key],
-  prev:index?adjacent(setupSteps[index-1],'Previous'):'<span></span>',
-  next:setupSteps[index+1]?adjacent(setupSteps[index+1],'Next'):a('downloads','<small>Resources</small>All downloads')
+  chapters:setupChapters,
+  idx:step.chapter,title:step.title,activeKey:step.key,
+  body:'<div class="setup-location">'+setupLocation[step.key]+'</div>'+setupContent[step.key]+
+    '<div class="setup-check"><strong>Checkpoint</strong><p>'+setupChecks[step.key]+'</p></div>',
+  prev:index?adjacent(setupSteps[index-1],'Previous'):a('integration','<small>Previous</small>Setup overview'),
+  next:step.key==='3'?'<div class="setup-route-options">'+a('integration/3/scan','<small>New installation</small>Scan EtherCAT →')+a('integration/4','<small>Saved solution</small>Map PLC variables →')+'</div>':setupSteps[index+1]?adjacent(setupSteps[index+1],'Next'):a('downloads','<small>Resources</small>All downloads')
  }
 }
 const resourceKeys=['cad','bom','downloads']
@@ -104,7 +163,8 @@ function route(){
  document.title=(k==='home'?'Modular Surgical Research Platform':labels[k])+' | MSR Docs'
  window.scrollTo(0,0)
 }
-const entries=Object.keys(labels).map(k=>[k,guideLabels[k]||labels[k],'Documentation',k==='bom'?'bill of materials BOM pricing':k==='integration'?'Drive setup Software setup Beckhoff ROS 2':''])
+const entries=Object.keys(labels).map(k=>[k,guideLabels[k]||labels[k],'Documentation',k==='bom'?'bill of materials BOM pricing':k==='integration'?'Setup overview Drive setup Software setup Beckhoff ROS 2 guide workflow setup order five axes':''])
+
 for(const step of setupSteps){
  const body=setupContent[step.key]
  entries.push([step.path,step.title+' · '+step.label,labels.integration+' · '+(step.chapter+1),body.replace(/<[^>]+>/g,' ')])

@@ -107,14 +107,19 @@ function boardNavigation(id){
 }
 function guide(k,num){
  const source=docs[k],pos=source[num-1]?num-1:0
- const {chapters:ch,idx,title,body,prev,next}=k==='integration'?setupPage(num,location.hash.split('/')[2]):{
+ const {chapters:ch,idx,title,body,prev,next,activeKey}=k==='integration'?setupPage(num,location.hash.split('/')[2]):{
   chapters:source.map(([name],i)=>[name,chapterRoute(k,i+1)]),idx:pos,title:source[pos][0],body:source[pos][1]
  }
- const extras=k==='electronics'?['TMCT0120','ALED00110','KIT3032S'].map(b=>dl(file(b+'.zip'),b+' Project','file')).join(''):k==='integration'?dl(file('electronics/wiring/wiring-harness.pdf'),'Harness drawing','file')+dl(file('integration/configuration/axis-map.csv'),'Axis map CSV','file'):a('cad',icon('cube')+'CAD library','file')+a('cad/drawings',icon('sheet')+'Machining drawings','file')
+ const extras=k==='electronics'?['TMCT0120','ALED00110','KIT3032S'].map(b=>dl(file(b+'.zip'),b+' Project','file')).join(''):k==='integration'?dl(file('electronics/wiring/wiring-harness.pdf'),'Harness drawing','file'):a('cad',icon('cube')+'CAD library','file')+a('cad/drawings',icon('sheet')+'Machining drawings','file')
  const grouped=k==='electronics'?boardNavigation(idx+1):null
- const sidebar=grouped?.sidebar??`<details ${innerWidth>850?'open':''}><summary>${labels[k]} chapters</summary><div>${ch.map(([t,url],i)=>a(url,'<small>'+String(i+1).padStart(2,'0')+'</small>'+t,i===idx?'current':'')).join('')}</div></details>`
- const crumb=grouped?.crumb??`${labels[k]} / ${k==='integration'?'Chapter':'Page'} ${idx+1} of ${ch.length}`
+ const sidebar=grouped?.sidebar??`<details ${innerWidth>850?'open':''}><summary>${labels[k]} chapters</summary><div>${k==='integration'?a('integration','Setup overview',idx===-1?'current':''):''}${ch.map(([t,url],i)=>k==='integration'?setupSidebarGroup(i,activeKey):a(url,'<small>'+String(i+1).padStart(2,'0')+'</small>'+t,i===idx?'current':'')).join('')}</div></details>`
+ const crumb=k==='integration'?(idx<0?labels.integration:a('integration',labels.integration)+' / Chapter '+(idx+1)+' of '+ch.length):grouped?.crumb??`${labels[k]} / Page ${idx+1} of ${ch.length}`
  main.innerHTML=`<div class="wrap doc"><aside>${sidebar}<div class="extras">${dl(pdf(k),guideLabels[k]||'Guide PDF','file')}${extras}</div></aside><article><div class="crumb">${a('home','Overview')} / ${crumb}</div><h1>${grouped?.heading??title}</h1>${body}<div class="pages">${grouped?.prev??prev??(idx?a(chapterRoute(k,idx),'<small>Previous</small>'+ch[idx-1][0]):'<span></span>')}${grouped?.next??next??(idx+1<ch.length?a(chapterRoute(k,idx+2),'<small>Next</small>'+ch[idx+1][0]):k==='assembly'?a('electronics','<small>Next section</small>Electronics &amp; Wiring'):a('integration','<small>Next section</small>System Setup'))}</div></article></div>`
+ if(k==='integration'&&activeKey&&innerWidth>850){
+  const aside=$('.doc aside'),current=aside.querySelector('[aria-current="page"]')
+  if(current&&current.offsetTop+current.offsetHeight>aside.clientHeight)
+   aside.scrollTop=current.offsetTop-aside.clientHeight/2
+ }
  if(k==='integration'&&$('#uart-board'))inspectBoard($('#uart-board'),'TMCT0120')
  if(k==='assembly'){
   assemblyDrawings(idx+1)

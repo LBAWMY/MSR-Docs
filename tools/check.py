@@ -13,6 +13,9 @@ for p in sorted(root.rglob('*')):
  check(not any(i.startswith('.') for i in Path(name).parts),'Hidden path')
  check(p.suffix in ('.html','.js','.svg','.css','.webp','.stp','.glb','.png','.xlsx','.pdf','.csv','.zip'),'Unexpected file type '+name)
  paths[name]=hashlib.sha256(p.read_bytes()).hexdigest()
+for name in ('gui','gui_connect','gui_poweron','gui_panel','firmware','ams-menu','ams-id','process-data','plc-status','declare','attach','linked'):
+ image=root/'media/setup'/f'msr-{name}.png'
+ check(image.is_file() and image.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'),'Check setup screenshot '+name)
 for model in ('C6920','EK1100'):
  b=(root/'media'/(model+'-preview.glb')).read_bytes()
  magic,version,length,n,kind=struct.unpack_from('<4sIIII',b)
